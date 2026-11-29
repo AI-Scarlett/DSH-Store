@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "candidate-dispatch-throughput-plan-20261129",
+  "type": "repository-source-fix",
+  "createdAt": "2026-11-29",
+  "repository": "AI-Scarlett/DSH-Store",
+  "baseCommit": "786a3c6194ea412f82f7875221aea2c6e67b549f",
+  "authorization": {
+    "source": "direct-user-request",
+    "request": "The user directed completion of the plugin-radar/catalog fixes. A post-fix verification dispatch launched six probes in one minute; two merged and four were cancelled while waiting for the serialized Catalog admission lane. This narrowly scoped plan reduces dispatch batch and cadence to match the single-writer capacity.",
+    "githubWriteCredential": "short-lived-token-required",
+    "mutationRoute": "typed-source-plan-and-ci-checked-pull-request",
+    "deterministicPolicyVerdictRequired": true,
+    "confirmationScope": "Only the candidate probe dispatcher workflow and its regression assertion are changed. No Candidate Registry, Catalog, author-contact state, Profile, DSH source, or third-party source is directly modified by this plan."
+  },
+  "incident": {
+    "dispatchWorkflowRun": 46224619482,
+    "probeWorkflowRuns": [
+      46224635735,
+      46224641756,
+      46224645344,
+      46224654219,
+      46224655326,
+      46224662605
+    ],
+    "successfulAdmissions": 2,
+    "cancelledAdmissions": 4,
+    "cause": "six probes were dispatched in one minute while admissions serialize through concurrency group catalog-automation"
+  },
+  "scope": [
+    ".github/workflows/candidate-dispatch.yml",
+    "docs/ops/candidate-dispatch-throughput-plan-20261129.json",
+    "test/catalog-automation.test.mjs"
+  ],
+  "preconditions": {
+    ".github/workflows/candidate-dispatch.yml": "9bf74352f6ba6f95be21ca879c5a84bccef81365d5fd6b091ef7df35527fcc84",
+    "docs/ops/candidate-dispatch-throughput-plan-20261129.json": null,
+    "test/catalog-automation.test.mjs": "61927a64dd6879ae16d714c7a1ae120c77ad9fd212f9582a3b98215b14a10a01"
+  },
+  "postconditions": {
+    ".github/workflows/candidate-dispatch.yml": "4606e0af358a1d6db072b8369e45559590381ab7c50c2bd48521de73c4ccbcbc",
+    "test/catalog-automation.test.mjs": "4c71b03ed46999d5dad6209aaee900e834ab264df1e7ccc9c2c4846c4001ec68"
+  },
+  "change": {
+    "type": "single-writer-capacity-alignment",
+    "admissionConcurrencyGroup": "catalog-automation",
+    "dispatchIntervalMinutes": 45,
+    "probesPerCycle": 3,
+    "dispatchParallelism": 2,
+    "deterministicRotationPreserved": true,
+    "verification": {
+      "dispatchTest": "passed",
+      "fullStoreCheck": "703/703 passed"
+    },
+    "invariants": [
+      "Keep candidate probing read-only, ephemeral, and secret-free.",
+      "Keep at most one Catalog admission writer active at a time.",
+      "Avoid enqueueing a new batch faster than the serialized admission lane can process it.",
+      "Retain deterministic pool rotation so the oldest file entries cannot starve the queue."
+    ]
+  },
+  "verification": [
+    "YAML parsing",
+    "Dispatch selection regression test",
+    "npm run check",
+    "CI-checked pull request before merge",
+    "Observe subsequent schedule cycles and verify no cancellation backlog"
+  ],
+  "recovery": {
+    "history": "Revert the source-only PR through a separate signed, CI-checked PR if queue health worsens.",
+    "externalMutation": "No Candidate Registry, Catalog, author-contact state, Profile, or third-party source changes are directly included."
+  }
+}

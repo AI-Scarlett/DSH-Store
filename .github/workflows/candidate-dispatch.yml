@@ -1,8 +1,11 @@
 name: Dispatch candidate compatibility probes
 
 on:
+  # Admission writes serialize on `catalog-automation`; three probes per
+  # 45-minute cycle avoids filling the waiting concurrency queue with canceled
+  # work while preserving deterministic rotation across the full pool.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -33,14 +36,14 @@ jobs:
           // Selecting the head of the file kept re-probing the same oldest
           // candidates, so the rest of the backlog never received a probe.
           // Rotate the pool deterministically per dispatch cycle instead.
-          const cycle = Math.floor(Date.now() / (15 * 60 * 1000))
+          const cycle = Math.floor(Date.now() / (45 * 60 * 1000))
           const selected = pool
             .map(entry => ({
               entry,
               key: crypto.createHash('sha256').update(`${cycle}:${entry.id}`).digest('hex'),
             }))
             .sort((left, right) => (left.key < right.key ? -1 : left.key > right.key ? 1 : 0))
-            .slice(0, 6)
+            .slice(0, 3)
             .map(({ entry }) => ({ repository: entry.name, commit: entry.latestCommit }))
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include: selected })}\n`)
           console.log(`candidates awaiting probe: ${selected.length} (pool ${pool.length})`)
