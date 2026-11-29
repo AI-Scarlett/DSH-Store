@@ -25,24 +25,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "1fd89ddc722906689980c54bf224d51b32737f89",
-  "version": "0.12.0",
+  "commit": "c3da42e7889e471ab859dde587694b678e255808",
+  "version": "0.14.1",
   "categories": [
     "ui"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-28T06:29:32.000Z",
-    "observedAt": "2026-11-28T06:43:03.000Z",
+    "updatedAt": "2026-11-28T07:49:43.000Z",
+    "observedAt": "2026-11-29T06:03:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-28T06:43:03.000Z",
-      "evidenceUrl": "https://github.com/Jiyr0119/dsh-workspace-explorer/commit/1fd89ddc722906689980c54bf224d51b32737f89",
+      "checkedAt": "2026-11-29T06:03:19.000Z",
+      "evidenceUrl": "https://github.com/Jiyr0119/dsh-workspace-explorer/commit/c3da42e7889e471ab859dde587694b678e255808",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -81,7 +81,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "f335cc9dca2b568b2045fb1b8ec498dd98b7a9ef5d9a08d9205779370d60c5cb",
+    "binding": "d31f13da55c3381e65435f930d469df3d0822f4b542030e8991194a2530114cc",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "unverified",
@@ -95,9 +95,9 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; runtime or optional dependencies require a separate supply-chain review; runtime artifact pattern has targets outside the distributable surface: ./src/*; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal",
+  "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; runtime or optional dependencies require a separate supply-chain review; runtime artifact pattern has targets outside the distributable surface: ./src/*; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal",
   "compatibility": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -107,9 +107,9 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.2-rc.5": "unknown",
       "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown"
+      "0.2.3-alpha.2": "unknown",
+      "0.2.3-alpha.3": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -160,12 +160,6 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.2-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.2.3-alpha.1": {
         "install": "unknown",
         "start": "unknown",
@@ -173,6 +167,12 @@
         "rollback": "unknown"
       },
       "0.2.3-alpha.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.3-alpha.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
