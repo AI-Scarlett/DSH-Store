@@ -23,24 +23,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "eb891536fb4071f3e89df85f8cb810c483a1833c",
-  "version": "0.1.53",
+  "commit": "1490743f3b394589257b4568d2c4753f2c088d03",
+  "version": "0.1.54",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-21T10:08:18.000Z",
-    "observedAt": "2026-11-21T15:56:20.000Z",
+    "updatedAt": "2026-11-29T06:24:06.000Z",
+    "observedAt": "2026-11-29T16:29:49.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
-      "method": "automated-fixed-source-update-v3",
-      "checkedAt": "2026-11-21T15:56:20.000Z",
-      "evidenceUrl": "https://github.com/Anionex/dsh-vision-toolkit/commit/eb891536fb4071f3e89df85f8cb810c483a1833c",
+      "method": "automated-fixed-source-recheck-v1",
+      "checkedAt": "2026-11-29T16:29:49.000Z",
+      "evidenceUrl": "https://github.com/Anionex/dsh-vision-toolkit/commit/1490743f3b394589257b4568d2c4753f2c088d03",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,7 +79,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "8e2a5ec335e7a4dda4835b1d5f3928839bdcc369e6fa1331ab401fd0d2d96fac",
+    "binding": "a61557b5b92b500e2fc107abbe21758891fc78a5899735fadb59892ede2704f2",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
@@ -95,7 +95,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; package contains unsupported artifacts requiring review: patches/vision-tools-dsh.patch, runtime/requirements.lock, vendor/agent-vision-toolkit/bin/crop, vendor/agent-vision-toolkit/bin/detect, vendor/agent-vision-toolkit/bin/glance; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains",
   "compatibility": {
-    "dsh": ">=0.1.0-rc.8 <0.2.0 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3",
+    "dsh": ">=0.1.0-rc.8 <0.2.0 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "compatible",
@@ -118,11 +118,10 @@
       "0.2.2-rc.1": "compatible",
       "0.2.2-rc.2": "compatible",
       "0.2.2-rc.3": "compatible",
-      "0.2.2-rc.4": "unknown",
-      "0.2.2-rc.5": "unknown",
+      "0.2.2-rc.5": "compatible",
+      "0.2.3-alpha.3": "compatible",
       "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown"
+      "0.2.3-alpha.2": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -251,13 +250,13 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.2-rc.4": {
+      "0.2.2-rc.5": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.2-rc.5": {
+      "0.2.3-alpha.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -270,12 +269,6 @@
         "rollback": "unknown"
       },
       "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

@@ -21,7 +21,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "56452f799fb6cd374f4b7fda03efc4b38b436d6d",
+  "commit": "0af8a41b003e363c139d2ef51187e1b295028fa8",
   "version": "0.1.15",
   "categories": [
     "experimental"
@@ -29,16 +29,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-29T05:11:21.000Z",
-    "observedAt": "2026-11-29T06:03:19.000Z",
+    "updatedAt": "2026-11-29T12:51:26.000Z",
+    "observedAt": "2026-11-29T16:29:49.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-29T06:03:19.000Z",
-      "evidenceUrl": "https://github.com/Moraxyc/dsh-cpa/commit/56452f799fb6cd374f4b7fda03efc4b38b436d6d",
+      "checkedAt": "2026-11-29T16:29:49.000Z",
+      "evidenceUrl": "https://github.com/Moraxyc/dsh-cpa/commit/0af8a41b003e363c139d2ef51187e1b295028fa8",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -77,10 +77,10 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "a3f41f8280d6b90d8654a7fbf00f50dcf139197912ae6de3d5d2b0f8d7182d40",
+    "binding": "b4065e4439c6fb3514fe15f9aa793fd6bce6716a71db4d305862a5597fc4c90b",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
-    "sourceContract": "unverified",
+    "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
@@ -91,9 +91,9 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: DSH compatibility is not explicitly declared; runtime or optional dependencies require a separate supply-chain review; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/client.js; runtime artifact is missing from the distributable surface: ./lib/index.d.ts; fixed-source scan is incomplete; unobserved capability signals are unknown",
+  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/client.js; runtime artifact is missing from the distributable surface: ./lib/index.d.ts; fixed-source scan is incomplete; unobserved capability signals are unknown",
   "compatibility": {
-    "dsh": null,
+    "dsh": "0.2.3-alpha.3",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
