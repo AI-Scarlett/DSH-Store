@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "ranking-snapshot-capacity-fix-20261129",
+  "type": "repository-source-fix",
+  "createdAt": "2026-11-29",
+  "repository": "AI-Scarlett/DSH-Store",
+  "baseCommit": "803a9888d7402d6e3445c2d5aa51a1a1680675b1",
+  "authorization": {
+    "source": "direct-user-request",
+    "request": "The user explicitly directed the agent to resolve the four plugin-radar/catalog blockers and later requested completion of the entire objective. During that work a deterministic, production-affecting static build incident was discovered. This plan authorizes only the exact source repair needed to restore the public build, preserving every ranking entry and candidate record without changing admission or author state.",
+    "githubWriteCredential": "short-lived-token-required",
+    "mutationRoute": "typed-source-plan-and-ci-checked-pull-request",
+    "deterministicPolicyVerdictRequired": true,
+    "confirmationScope": "Only the exact source/test/bundle files in scope. No Catalog, Candidate Registry, Profile, author-contact ledger, or third-party source data mutations are authorized by this plan."
+  },
+  "incident": {
+    "workflowRuns": [
+      46204951219,
+      46203408069,
+      46176798552,
+      46171783049
+    ],
+    "failedStep": "Build public marketplace artifact / Catalog automation static marketplace build",
+    "error": "Rankings snapshot exceeds the 2 MiB bound",
+    "observedAt": "2026-11-29T10:25:00+08:00",
+    "baseCommit": "803a9888d7402d6e3445c2d5aa51a1a1680675b1",
+    "currentSnapshotBytes": 2151058,
+    "previousMaximumBytes": 2097152,
+    "currentCandidateEntries": 2293,
+    "publishedSnapshotUrl": "https://ai-scarlett.github.io/DSH-Store/marketplace/rankings/data.json",
+    "publishedSnapshotHttpStatus": 200,
+    "publishedSnapshotBytes": 2061304,
+    "evidence": {
+      "currentMainBuildReproduced": true,
+      "rankingSnapshotContainsAllCandidatesForCuration": true,
+      "candidateRegistryIsSeparatelyPublished": true,
+      "mainCandidateRegistryBytes": 2343898,
+      "candidateRegistrySchemaMaximumBytes": 5242880,
+      "discoveryIndexBytes": 8916370,
+      "standaloneBackendBundleEmbedsRankingModel": true
+    },
+    "currentSourceHead": "803a9888d7402d6e3445c2d5aa51a1a1680675b1"
+  },
+  "scope": [
+    ".github/workflows/pages.yml",
+    "deploy/setup-model-service.sh",
+    "docs/ops/ranking-snapshot-capacity-fix-20261129.json",
+    "marketplace/rankings/index.html",
+    "marketplace/rankings/model.js",
+    "marketplace/rankings/rankings.js",
+    "scripts/build-marketplace-static.mjs",
+    "test/candidates.test.mjs",
+    "test/marketplace-static-build.test.mjs"
+  ],
+  "preconditions": {
+    ".github/workflows/pages.yml": "b31dd08b7b895be94f20a89b64afdd0c3c4915a258376383e10e85416b857585",
+    "deploy/setup-model-service.sh": "992b67b3830cbdd69d451442c89009d38a98e56ec580c8d82adbd3ea8f78d6f3",
+    "docs/ops/ranking-snapshot-capacity-fix-20261129.json": null,
+    "marketplace/rankings/index.html": "1272dfbf65e06fc4e015bb401bec271f9bfed93ab0393471203ce29f7387c48f",
+    "marketplace/rankings/model.js": "9cf3b1925facb2caec95db6c5adf29b3a48cf96979a09bdee97fc6e82af4ef12",
+    "marketplace/rankings/rankings.js": "69cda1cc203ec41d70e0469e0297f5fe7d95466864487ac1f94bb871134c9b3b",
+    "scripts/build-marketplace-static.mjs": "5413bd06ff7140d3846c59722669f0ba3dbd146b48a04ebb226c27828031d549",
+    "test/candidates.test.mjs": "9839a9e590a33842940ad7f424a29f69b319e9e7f9bf39014ab289ae93677ca8",
+    "test/marketplace-static-build.test.mjs": "6314b1afe3bec82359083c1995b0f685dad5ae36825a5d7bcd031807229a603d"
+  },
+  "postconditions": {
+    ".github/workflows/pages.yml": "30fcfe41009252cf2c5d348517ade3e87bfe06e2f7cbee5ac046145111371536",
+    "deploy/setup-model-service.sh": "9574b35ef005c920d24c3b72d333f6ec490aca35bb4b4561f806be6133a4b29a",
+    "marketplace/rankings/index.html": "bc956f5b2dc3c8dbd0de53c569c27e2faaee0e1b5f536aa2bc47e4be64a8d0ea",
+    "marketplace/rankings/model.js": "2eec57bc25c98e0f268ab70e7fdd1488abbf7803266ffb6bf5d138d2a6608881",
+    "marketplace/rankings/rankings.js": "a4c2161f15a4f3a400ac286178559243a2b812d8b0ad106853809fee66bdd4be",
+    "scripts/build-marketplace-static.mjs": "a6a4725628173d8ac82d12dc51d83168bb64fb28842407bd41ec12af445b3dbf",
+    "test/candidates.test.mjs": "03a7221094dc70956027cbca95892813dbb3c419ac7c3f4010ecbe1776913e09",
+    "test/marketplace-static-build.test.mjs": "c6d9ade733079bbb90662414b223ac01040650ae9fd858c155c9763dc58c6dda"
+  },
+  "change": {
+    "type": "bounded-consumer-limit-alignment",
+    "maximumBytes": 4194304,
+    "measuredSnapshotBytes": 2151058,
+    "currentSourceHead": "803a9888d7402d6e3445c2d5aa51a1a1680675b1",
+    "verifiedGeneratedBytes": 2202921,
+    "measuredHeadroomBytes": 1991383,
+    "candidateEntriesPreserved": true,
+    "catalogEntriesPreserved": true,
+    "standaloneBackendBundleRefreshed": true,
+    "verification": {
+      "fullStoreCheck": "passed",
+      "tests": 703,
+      "staticBuild": "passed",
+      "generatedRankingBytes": 2202921,
+      "npmRunCheck": "703/703 passed",
+      "standaloneBundleByteMatch": true,
+      "previousSnapshotReuse": "passed",
+      "candidatePopulationPreserved": true
+    },
+    "invariants": [
+      "Preserve every Catalog and discovery candidate entry, identity, order, and field.",
+      "Use one exported byte bound for the builder, browser, Pages prior-snapshot reader, server reader, and backend bundle.",
+      "Bump the rankings module URL so browsers cannot retain the previous cached reader.",
+      "Reject empty, malformed, or over-bound prior snapshots; never reset chart history on invalid input.",
+      "Do not modify Catalog admission policy, Candidate Registry records, author contact state, DSH source, Profiles, or third-party source code.",
+      "Keep the bound below the existing 5 MiB Candidate Registry input and 12 MiB public discovery-index build bounds."
+    ]
+  },
+  "verification": [
+    "npm run check",
+    "Static marketplace build against current main Catalog and complete Candidate Registry",
+    "Valid prior rankings snapshot is reused and chart history is retained",
+    "Standalone backend bundle exactly matches source files",
+    "CI-checked pull request before merge",
+    "Pages deployment and independent GitHub, Pages, dsh.store, and dsh-store.cn readback"
+  ],
+  "recovery": {
+    "history": "The source change is committed on a GitHub-verified, CI-checked PR branch; revert the merged PR in a separate CI-checked PR if public health checks fail.",
+    "externalMutation": "This plan changes no Catalog, Candidate Registry, author-contact state, DSH Profile, or third-party repository."
+  }
+}
