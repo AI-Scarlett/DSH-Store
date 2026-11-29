@@ -135,11 +135,35 @@ test('ranking snapshot byte bound is shared by the build, browser, and Pages his
   const builder = await readFile(new URL('../scripts/build-marketplace-static.mjs', import.meta.url), 'utf8')
   const browser = await readFile(new URL('../marketplace/rankings/rankings.js', import.meta.url), 'utf8')
   const workflow = await readFile(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8')
-  assert.equal(MAX_RANKING_SNAPSHOT_BYTES, 2 * 1024 * 1024)
+  assert.equal(MAX_RANKING_SNAPSHOT_BYTES, 4 * 1024 * 1024)
   assert.match(builder, /MAX_RANKING_SNAPSHOT_BYTES/)
   assert.match(browser, /MAX_RANKING_SNAPSHOT_BYTES/)
   assert.match(workflow, /MAX_RANKING_SNAPSHOT_BYTES/)
   assert.doesNotMatch(workflow, /1048576|1 MiB bound/)
+  const index = await readFile(new URL('../marketplace/rankings/index.html', import.meta.url), 'utf8')
+  const version = /rankings\.js\?v=([0-9a-z-]+)/.exec(index)?.[1]
+  assert.ok(version, 'rankings script must have a cache-busting version')
+  assert.match(browser, new RegExp(`model\\.js\\?v=${version}`))
+})
+
+test('ranking snapshot capacity preserves the full Candidate Registry population', async () => {
+  // Current main snapshot is 2,151,058 bytes with 2,293 candidates. This
+  // regression test guards the measured incident population and proves no
+  // candidates need to be dropped to fit the public ranking artifact.
+  const candidates = JSON.parse(await readFile(new URL('../registry/candidates.json', import.meta.url), 'utf8'))
+  assert.ok(candidates.entries.length >= 2200)
+  const catalog = await loadCatalogFromFiles({ indexUrl: new URL('../registry/catalog.json', import.meta.url) })
+  const index = JSON.parse(await readFile(new URL('../registry/catalog-index.json', import.meta.url), 'utf8'))
+  const policy = JSON.parse(await readFile(new URL('../registry/automation-policy.json', import.meta.url), 'utf8'))
+  const recommendations = JSON.parse(await readFile(new URL('../registry/community-recommendations.json', import.meta.url), 'utf8'))
+  const snapshot = createRankingSnapshot(catalog, index, {
+    sourceCommit: 'a'.repeat(40), candidates, communityRecommendations: recommendations,
+    excludedRepositories: policy.search.excludedRepositories, automationPolicy: policy,
+  })
+  const bytes = Buffer.byteLength(JSON.stringify(snapshot) + '\n')
+  assert.ok(bytes > 2 * 1024 * 1024, `fixture must reproduce the retired bound: ${bytes}`)
+  assert.ok(bytes < MAX_RANKING_SNAPSHOT_BYTES, `full candidate population must fit without loss: ${bytes}`)
+  assert.equal(snapshot.entries.filter(entry => entry.source === 'candidate').length > 0, true)
 })
 
 test('manifest validation stays approved-only; ranking metadata is independent and read-only', async () => {
@@ -156,6 +180,30 @@ test('manifest validation stays approved-only; ranking metadata is independent a
   assert.match(builder, /enriched=\$\{snapshot\.generated\.githubEnriched\}/)
   assert.match(builder, /evidenceStatus \|\| entry\.assurance\?\.installability\?\.status/)
   assert.match(builder, /pnpm --config\.ignore-scripts=true dlx/)
+})
+
+test('static marketplace reuses a valid prior ranking snapshot and preserves chart history', async t => {
+  const output = await mkdtemp(new URL('.tmp-marketplace-prior-ranking-', root))
+  const outputArgument = relative(rootPath, output)
+  const build = args => execFileAsync(process.execPath, [staticBuilderPath, '--out', outputArgument, '--source-sha', 'test-prior-ranking-sha', ...args], { cwd: rootPath })
+  t.after(() => rm(output, { recursive: true, force: true }))
+  const first = await build([])
+  assert.match(first.stdout, /STATIC_MARKETPLACE_OK/)
+  const priorPath = join(output, 'marketplace/rankings/data.json')
+  const before = JSON.parse(await readFile(priorPath, 'utf8'))
+  const observed = before.starsObservedAt || '2026-11-01T00:00:00.000Z'
+  before.starsObservedAt = observed
+  before.weeklyStarsObservedAt = observed
+  for (const entry of before.entries) {
+    entry.stars = 123
+    entry.weeklyStars = entry.weeklySnapshotMember ? 123 : null
+  }
+  await writeFile(priorPath, JSON.stringify(before) + '\n')
+  const reuse = await build(['--previous-ranking-snapshot', relative(rootPath, priorPath)])
+  assert.match(reuse.stdout, /STATIC_MARKETPLACE_OK/)
+  const after = JSON.parse(await readFile(priorPath, 'utf8'))
+  assert.equal(after.starsObservedAt, observed)
+  assert.ok(after.entries.some(entry => entry.stars === 123), 'valid prior chart counters must be retained')
 })
 
 test('static marketplace derives manager identity and catalog cards without mutating the authority file', async () => {
