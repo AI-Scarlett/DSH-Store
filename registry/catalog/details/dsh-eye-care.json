@@ -27,8 +27,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "e242e3a836c64b9ed0e9411abd96b6d34478d2bf",
-  "version": "0.1.3",
+  "commit": "07b3cf77f836130e2ccd4457624eb5172f20cab3",
+  "version": "0.1.4",
   "categories": [
     "ui",
     "themes"
@@ -36,16 +36,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-10-18T02:26:34.000Z",
-    "observedAt": "2026-10-18T03:27:51.000Z",
+    "updatedAt": "2026-11-29T06:19:22.000Z",
+    "observedAt": "2026-11-29T16:29:49.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-10-18T03:27:51.000Z",
-      "evidenceUrl": "https://github.com/Anionex/dsh-eye-care/commit/e242e3a836c64b9ed0e9411abd96b6d34478d2bf",
+      "checkedAt": "2026-11-29T16:29:49.000Z",
+      "evidenceUrl": "https://github.com/Anionex/dsh-eye-care/commit/07b3cf77f836130e2ccd4457624eb5172f20cab3",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -84,14 +84,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "21a96f3861219e2fd399be909aaa7926bd0b80db5aaa1961abd24d60a8584eb3",
+    "binding": "af9563dcd4cd4a1428f8e8fcd7912fd2c00a514a4f337e0d8fb408db80bb79d4",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "a2d32abe37f2af34911a166b622ddb14de367e1ac9a3061f150aa2d22eb958c0"
+    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
   },
   "entryIds": [
     "dsh-eye-care"
@@ -100,7 +100,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: local module is missing from the distributable surface: lib/types/client/index.d.ts -> ./EyeCareRow.tsx; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal",
   "compatibility": {
-    "dsh": ">=0.1.0-rc.8 <0.2.0 || 0.2.0-rc.2 || 0.2.1-rc.2",
+    "dsh": ">=0.1.0-rc.8 <0.2.0 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.2-rc.5 || 0.2.3-alpha.3",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "compatible",
@@ -112,21 +112,10 @@
       "0.1.2-alpha.5": "compatible",
       "0.2.0-rc.2": "compatible",
       "0.2.1-rc.2": "compatible",
-      "0.2.1-alpha.5": "unknown",
-      "0.2.1-rc.1": "unknown",
-      "0.2.1-rc.3": "unknown",
-      "0.2.1-rc.4": "unknown",
-      "0.2.2-alpha.2": "unknown",
-      "0.2.1-rc.5": "unknown",
-      "0.2.2-alpha.3": "unknown",
-      "0.2.2-rc.1": "unknown",
-      "0.2.2-rc.2": "unknown",
-      "0.2.2-rc.3": "unknown",
-      "0.2.2-rc.4": "unknown",
-      "0.2.2-rc.5": "unknown",
+      "0.2.2-rc.5": "compatible",
+      "0.2.3-alpha.3": "compatible",
       "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown"
+      "0.2.3-alpha.2": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -189,73 +178,13 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.1-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-alpha.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.2.2-rc.5": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.3-alpha.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -268,12 +197,6 @@
         "rollback": "unknown"
       },
       "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

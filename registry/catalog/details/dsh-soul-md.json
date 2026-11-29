@@ -26,8 +26,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "ef04eca28d4e6e117f3283ba65f8bd5f233d004d",
-  "version": "0.12.6",
+  "commit": "78aa0760f20ff466201d0cb502e6f3f48e00fa9d",
+  "version": "0.13.0",
   "categories": [
     "tools",
     "memory"
@@ -35,16 +35,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-26T15:07:24.000Z",
-    "observedAt": "2026-11-26T17:12:51.000Z",
+    "updatedAt": "2026-11-29T16:26:07.000Z",
+    "observedAt": "2026-11-29T16:29:49.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-26T17:12:51.000Z",
-      "evidenceUrl": "https://github.com/Scorp1o117/dsh-soul-md/commit/ef04eca28d4e6e117f3283ba65f8bd5f233d004d",
+      "checkedAt": "2026-11-29T16:29:49.000Z",
+      "evidenceUrl": "https://github.com/Scorp1o117/dsh-soul-md/commit/78aa0760f20ff466201d0cb502e6f3f48e00fa9d",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -83,11 +83,11 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "7fb87720390baef5251ff75f7cb9010035cc7ed9d4329decc33a542c1e4f77c8",
+    "binding": "d93f36060c284f0c05baa5822ae2bfe7f5de102c1491acbee1ccb4591d358aa2",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
-    "state": "review-required",
+    "state": "incomplete",
     "sourceContract": "verified",
-    "coverage": "complete",
+    "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
     "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
@@ -97,7 +97,7 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime source contains the files permission signal",
+  "statusReason": "Automatic policy blocked installation: package contains unsupported artifacts requiring review: vendor/KUBAI-LICENSE; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal",
   "compatibility": {
     "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.1 || >=0.2.2-rc.1",
     "dshReleases": {
@@ -125,7 +125,6 @@
       "0.2.1-rc.5": "compatible",
       "0.2.2-rc.1": "compatible",
       "0.2.2-rc.2": "compatible",
-      "0.2.2-rc.5": "unknown",
       "0.2.3-alpha.1": "unknown",
       "0.2.3-alpha.2": "unknown",
       "0.2.3-alpha.3": "unknown"
@@ -270,12 +269,6 @@
         "rollback": "unknown"
       },
       "0.2.2-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
