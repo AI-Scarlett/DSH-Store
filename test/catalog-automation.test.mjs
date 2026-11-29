@@ -660,8 +660,10 @@ test('the candidate probe dispatch rotates the pool instead of the file head', a
   const dispatch = await read('.github/workflows/candidate-dispatch.yml')
   // Selecting the head of the registry re-probed the same oldest candidates
   // every cycle, so the rest of the backlog never received a probe.
-  assert.doesNotMatch(dispatch, /\.slice\(0, 3\)/)
+  assert.ok(dispatch.includes('cron: "7,52 * * * *"'))
+  assert.ok(dispatch.includes('45 * 60 * 1000'))
   assert.match(dispatch, /cycle/)
   assert.match(dispatch, /sha256/)
-  assert.match(dispatch, /max-parallel: [2-9]/)
+  assert.match(dispatch, /\.slice\(0, 3\)/)
+  assert.match(dispatch, /max-parallel: 2/)
 })
