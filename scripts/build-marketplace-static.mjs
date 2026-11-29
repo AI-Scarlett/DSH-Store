@@ -24,7 +24,7 @@ const previousRankingsPath = argValue('--previous-ranking-snapshot')
 let previousRankings = null
 if (previousRankingsPath) {
   const bytes = await readFile(resolve(projectRoot, previousRankingsPath))
-  if (bytes.length > MAX_RANKING_SNAPSHOT_BYTES) throw new Error('Previous rankings snapshot exceeds the 2 MiB bound')
+  if (bytes.length > MAX_RANKING_SNAPSHOT_BYTES) throw new Error('Previous rankings snapshot exceeds the byte bound')
   previousRankings = validateRankingSnapshot(JSON.parse(bytes.toString('utf8')))
 }
 const refreshRankingStars = ['daily', 'weekly', 'baseline'].includes(rankingRefreshMode)
@@ -1000,7 +1000,7 @@ if (refreshRankingStars) {
 }
 rankings = applyRankingRefreshState(rankings, previousRankings, rankingRefreshMode)
 const rankingsBytes = Buffer.from(JSON.stringify(rankings) + '\n')
-if (rankingsBytes.length > MAX_RANKING_SNAPSHOT_BYTES) throw new Error('Rankings snapshot exceeds the 2 MiB bound')
+if (rankingsBytes.length > MAX_RANKING_SNAPSHOT_BYTES) throw new Error('Rankings snapshot exceeds the byte bound')
 await writeFile(resolve(outputRoot, 'marketplace/rankings/data.json'), rankingsBytes)
 let rankingCuration = normalizeStorefrontCuration(null)
 if (storefrontCuration) {

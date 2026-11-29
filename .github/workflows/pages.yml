@@ -93,7 +93,7 @@ jobs:
           import { readFile } from 'node:fs/promises'
           import { MAX_RANKING_SNAPSHOT_BYTES, validateRankingSnapshot } from './marketplace/rankings/model.js'
           const bytes = await readFile(process.env.RANKING_FILE)
-          if (bytes.length === 0 || bytes.length > MAX_RANKING_SNAPSHOT_BYTES) throw new Error('Ranking snapshot is outside the 2 MiB bound')
+          if (bytes.length === 0 || bytes.length > MAX_RANKING_SNAPSHOT_BYTES) throw new Error('Ranking snapshot is outside the byte bound')
           validateRankingSnapshot(JSON.parse(bytes.toString('utf8')))
           NODE
             then
