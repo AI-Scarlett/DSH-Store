@@ -4,7 +4,13 @@ import { isWithdrawnRepository } from '../../src/author-exclusions.mjs'
 export const PAGE_SIZE = 30
 export const POPULAR_LIMIT = 100
 export const MAX_RANKING_DESCRIPTION_CHARS = 64
-export const MAX_RANKING_SNAPSHOT_BYTES = 2 * 1024 * 1024
+// The public snapshot contains the complete Catalog and discovery candidate
+// pool so editorial curation can select any eligible entry. The previous
+// 2 MiB bound was exceeded by the current population (2,151,058 bytes), which
+// broke both Pages and the Catalog automation build. Keep a single shared
+// limit below the existing 5 MiB Candidate Registry and 12 MiB discovery-index
+// bounds, preserving every entry rather than silently dropping candidates.
+export const MAX_RANKING_SNAPSHOT_BYTES = 4 * 1024 * 1024
 export const RANKING_TYPES = ['popular', 'listed', 'recommended', 'essential']
 // Editorial curation is allowed on every published board. The list limits keep
 // the committed storefront file small and match each board's public page size.
