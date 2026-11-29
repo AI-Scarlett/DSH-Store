@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-11-29T07:36:18.000Z",
+    "updatedAt": "2026-11-29T07:44:22.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -47752,9 +47752,9 @@
         "minimal-mode",
         "system-prompt"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "该候选此前的拒绝是商城固定 Commit 字段错误导致的误判，已在固定 Commit c0941a7d3901 重新开启，等待商城重新探测。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal; dynamic module loading or code evaluation requires separate review"
     },
     {
       "id": "qiqqqqq517-dsh-update-plus",
