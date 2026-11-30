@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-11-30T20:09:36.513Z",
+    "updatedAt": "2026-11-30T21:20:03.380Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -62644,6 +62644,534 @@
         "dsh",
         "dsh-plugin",
         "find"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "huangxp12-dsh-plugin-search",
+      "name": "huangxp12/dsh-plugin-search",
+      "description": "Keyword search for the DeepSeek Harness Plugins page: filter installed and official plugins by name, description, or package name. · 给 DSH「插件」页加上关键词搜索。",
+      "repositoryUrl": "https://github.com/huangxp12/dsh-plugin-search",
+      "defaultBranch": "main",
+      "latestCommit": "5e38646e66a1939f0c087ce55ca80298168f298a",
+      "sourceUpdatedAt": "2026-10-08T17:08:45.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5e38646e66a1"
+      ],
+      "topics": [
+        "cordis",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "whichwitchwin-dsh-power-button",
+      "name": "WhichWitchWin/dsh-power-button",
+      "description": "给 DSH 桌面版补一个可拖动的电源按钮：贴边自动收起，点开可重启或退出 DSH。Windows 专用、零依赖 · A draggable power button for DSH Desktop — latches to the window edge, click to restart or quit.",
+      "repositoryUrl": "https://github.com/WhichWitchWin/dsh-power-button",
+      "defaultBranch": "main",
+      "latestCommit": "c00fa18961ea894de3ac3f2e6514018c225ca493",
+      "sourceUpdatedAt": "2026-10-08T17:08:04.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:c00fa18961ea"
+      ],
+      "topics": [
+        "deepseek-harness-desktop",
+        "dsh",
+        "dsh-plugin",
+        "electron",
+        "javascript",
+        "power-button",
+        "powershell",
+        "restart",
+        "vibe-coding",
+        "windows"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jypjypjypjyp-dsh-notifier",
+      "name": "jypjypjypjyp/dsh-notifier",
+      "description": "审批/完成/错误事件通知：浏览器 Notification + 系统原生 toast（Windows PowerShell WinRT / macOS osascript / Linux notify-send，均无需额外安装）；提示音可配、每条通知独立显示不互相替换、非安全上下文自动降级横幅",
+      "repositoryUrl": "https://github.com/jypjypjypjyp/dsh-notifier",
+      "defaultBranch": "main",
+      "latestCommit": "bc8001b1a4d69470a96e605f59a74eb3adda2065",
+      "sourceUpdatedAt": "2026-10-08T16:32:26.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bc8001b1a4d6"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "notification",
+        "toast"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "o789real-dsh-usage-cost",
+      "name": "O789Real/dsh-usage-cost",
+      "description": "DSH 插件：在自带「用量」弹窗里把每个 token 环节折算成金额显示在 token 数字右边（DeepSeek 官方价目表 + 峰谷价，口径与 dsh-whale-widget 同源）",
+      "repositoryUrl": "https://github.com/O789Real/dsh-usage-cost",
+      "defaultBranch": "main",
+      "latestCommit": "acc0a5ccbc9689f1fd8c384bce2651dc60f25e4e",
+      "sourceUpdatedAt": "2026-10-08T14:41:49.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:acc0a5ccbc96"
+      ],
+      "topics": [
+        "cost",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "pricing"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "koking0-dsh-plugin-google",
+      "name": "koking0/dsh-plugin-google",
+      "description": "DeepSeek Harness plugin for Google Calendar & Google Tasks - 30 tools, natural-language scheduling, zero runtime dependencies",
+      "repositoryUrl": "https://github.com/koking0/dsh-plugin-google",
+      "defaultBranch": "main",
+      "latestCommit": "aea3ae6c8392b66c7721c50b13e13512b77194fe",
+      "sourceUpdatedAt": "2026-10-08T12:31:20.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:aea3ae6c8392"
+      ],
+      "topics": [
+        "calendar",
+        "deepseek-harness",
+        "dsh-plugin",
+        "google-calendar",
+        "google-tasks",
+        "oauth2",
+        "task-management"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "celebrate-w-dsh-topic-trail",
+      "name": "Celebrate-W/dsh-topic-trail",
+      "description": "会话工作线索悬浮窗：把和 AI 的长对话实时提炼成可跳转的「线索」，并用 DeepSeek 生成话题、进度与阶段历程",
+      "repositoryUrl": "https://github.com/Celebrate-W/dsh-topic-trail",
+      "defaultBranch": "main",
+      "latestCommit": "5a22c1f001f81289f3e577364cba943a0c7022a7",
+      "sourceUpdatedAt": "2026-10-08T12:08:39.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5a22c1f001f8"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "overlay",
+        "plugin",
+        "productivity"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "cnkids-dsh-palimpsest",
+      "name": "cnkids/dsh-palimpsest",
+      "description": "DSH 宿主插件：让 AI 智能体在新会话里按需检索同一工作目录下的历史会话记忆（只读、不落盘、不注入）｜ DSH host plugin: on-demand recall of past sessions in the same working directory for AI agents",
+      "repositoryUrl": "https://github.com/cnkids/dsh-palimpsest",
+      "defaultBranch": "main",
+      "latestCommit": "ee7fc92fcec611815242353706f022fb1c94088f",
+      "sourceUpdatedAt": "2026-10-08T10:11:54.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:ee7fc92fcec6"
+      ],
+      "topics": [
+        "context",
+        "conversation-memory",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-palimpsest",
+        "dsh-plugin",
+        "memory",
+        "recall",
+        "session-memory"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-image-gen-mcp",
+      "name": "bauerelizabeth07139/image-gen-mcp",
+      "description": "DeepSeek Harness plugin and Codex plugin: configurable, provider-agnostic image generation over MCP, plus a bundled image-generation skill. Exposes mcp__image_generation__image_generate.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/image-gen-mcp",
+      "defaultBranch": "master",
+      "latestCommit": "61a3098a7608d550348ee43b6e7c0b175c461690",
+      "sourceUpdatedAt": "2026-10-08T09:26:18.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:61a3098a7608"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "image-generation",
+        "mcp",
+        "skill",
+        "text-to-image"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-mcp-simple-image",
+      "name": "bauerelizabeth07139/mcp-simple-image",
+      "description": "DeepSeek Harness plugin and MCP server: text-to-image through a StepFun-compatible /images/generations endpoint, with the configurable base URL, key and model. Exposes mcp__simple_image__simple_image.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/mcp-simple-image",
+      "defaultBranch": "main",
+      "latestCommit": "0bcf3fd3d3059e503481a134c0dbc617c8536175",
+      "sourceUpdatedAt": "2026-10-08T09:26:14.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:0bcf3fd3d305"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "image-generation",
+        "mcp",
+        "stepfun",
+        "text-to-image"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-opencode-tokenrhythm-image-mcp",
+      "name": "bauerelizabeth07139/opencode-tokenrhythm-image-mcp",
+      "description": "DeepSeek Harness plugin and OpenCode MCP server: generate images with TokenRhythm (qwen-image-2.0, wan2.7-image) and save them to a directory you choose. Exposes mcp__tokenrhythm_image__generate_image.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/opencode-tokenrhythm-image-mcp",
+      "defaultBranch": "main",
+      "latestCommit": "9feb326c897817ae56c5945531ccf7a78741de35",
+      "sourceUpdatedAt": "2026-10-08T09:26:10.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:9feb326c8978"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "image-generation",
+        "mcp",
+        "text-to-image",
+        "tokenrhythm"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-opencode-ppocr-mcp",
+      "name": "bauerelizabeth07139/opencode-ppocr-mcp",
+      "description": "DeepSeek Harness plugin and OpenCode MCP server: local PP-OCRv6 Medium OCR (PaddleOCR on ONNX Runtime, CPU) for images and multi-page PDFs. Exposes mcp__ppocr__ocr_image and mcp__ppocr__ocr_pdf.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/opencode-ppocr-mcp",
+      "defaultBranch": "main",
+      "latestCommit": "3324dcf9d8e2babaf3d66bd81ae9ec8d8ace1aa4",
+      "sourceUpdatedAt": "2026-10-08T09:26:06.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:3324dcf9d8e2"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "mcp",
+        "ocr",
+        "onnxruntime",
+        "paddleocr",
+        "pdf"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-opencode-eyes-nvidia",
+      "name": "bauerelizabeth07139/opencode-eyes-nvidia",
+      "description": "DeepSeek Harness plugin and OpenCode MCP server: describe an image with any of seven NVIDIA NIM vision models, rotating several API keys. Exposes mcp__opencode_eyes_nvidia__describe_image.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/opencode-eyes-nvidia",
+      "defaultBranch": "main",
+      "latestCommit": "b06d0f3f10c6fa3b04c964617581c06b1ea9012b",
+      "sourceUpdatedAt": "2026-10-08T09:26:02.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b06d0f3f10c6"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "image",
+        "mcp",
+        "nim",
+        "nvidia",
+        "vision"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-opencode-eyes",
+      "name": "bauerelizabeth07139/opencode-eyes",
+      "description": "DeepSeek Harness plugin and OpenCode MCP server: describe an image with StepFun step-3.7-flash, so a text-only model can see. Exposes mcp__opencode_eyes__describe_image.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/opencode-eyes",
+      "defaultBranch": "main",
+      "latestCommit": "eedd192ad11e1d385a138314dbc7c048c283dbdc",
+      "sourceUpdatedAt": "2026-10-08T09:25:58.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:eedd192ad11e"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "describe-image",
+        "dsh",
+        "dsh-plugin",
+        "image",
+        "mcp",
+        "stepfun",
+        "vision"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-plan-guardian-skill",
+      "name": "bauerelizabeth07139/plan-guardian-skill",
+      "description": "DeepSeek Harness plugin: the plan-guardian skill — a mandatory 7-step plan with binary acceptance criteria, executed through worker subagents and validated by memoryless verifiers. The Codex original is kept.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/plan-guardian-skill",
+      "defaultBranch": "master",
+      "latestCommit": "d2072f5624bfef49cf50bf40c1ca0309d9d9e466",
+      "sourceUpdatedAt": "2026-10-08T09:25:54.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:d2072f5624bf"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-skill",
+        "planning",
+        "skill",
+        "subagent",
+        "verification"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bauerelizabeth07139-simple-plan",
+      "name": "bauerelizabeth07139/simple-plan",
+      "description": "DeepSeek Harness plugin: the simple-plan skill — plan 2-7 steps, execute with worker subagents, verify every deliverable with a memoryless verifier, fix in at most three cycles. The Codex original is kept.",
+      "repositoryUrl": "https://github.com/bauerelizabeth07139/simple-plan",
+      "defaultBranch": "master",
+      "latestCommit": "b9b40fbbb9c8747eaadcff13f0ddd14de85ef52d",
+      "sourceUpdatedAt": "2026-10-08T09:25:50.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b9b40fbbb9c8"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-skill",
+        "planning",
+        "skill",
+        "subagent",
+        "verification"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xhxnb123-dsh-plugin-archive-reader",
+      "name": "XHXnb123/dsh-plugin-archive-reader",
+      "description": "只读翻看 asar / zip 归档的 dsh 插件：列条目、读条目、正则搜内容（零依赖）",
+      "repositoryUrl": "https://github.com/XHXnb123/dsh-plugin-archive-reader",
+      "defaultBranch": "main",
+      "latestCommit": "e397066c6882d51cd95c4d3e74ef415a2f5079e5",
+      "sourceUpdatedAt": "2026-10-08T08:55:09.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:e397066c6882"
+      ],
+      "topics": [
+        "asar",
+        "cordis",
+        "deepseek-harness",
+        "dsh-plugin",
+        "zip"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "yj-liuzepeng-dsh-project-brain",
+      "name": "yj-liuzepeng/dsh-project-brain",
+      "description": "Persistent project intelligence and memory plugin for DSH: architecture analysis, cross-session context, TODOs, and optional hybrid retrieval",
+      "repositoryUrl": "https://github.com/yj-liuzepeng/dsh-project-brain",
+      "defaultBranch": "main",
+      "latestCommit": "978c2b6938f44e45ddd30a6bfbd45c6bec951cea",
+      "sourceUpdatedAt": "2026-10-08T08:50:13.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:978c2b6938f4"
+      ],
+      "topics": [
+        "ai-assistant",
+        "deepseek-harness",
+        "developer-tools",
+        "dsh-plugin",
+        "local-first",
+        "project-memory"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "aembers-dsh-adjudication",
+      "name": "AEmbers/dsh-adjudication",
+      "description": "Multi-domain adjudication engine for DeepSeek Harness — a deterministic pipeline (gate/bundle/anchor/critique) plus a registry of on-demand domain packs. Ported from Alibaba's open-code-review.",
+      "repositoryUrl": "https://github.com/AEmbers/dsh-adjudication",
+      "defaultBranch": "main",
+      "latestCommit": "5fdf0004e3a5d254e754936948988302aa0afdad",
+      "sourceUpdatedAt": "2026-10-08T08:15:01.000Z",
+      "discoveredAt": "2026-11-30T21:10:01.640Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5fdf0004e3a5"
+      ],
+      "topics": [
+        "adjudication",
+        "code-review",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "sodiumlayer-dsh-obscura",
+      "name": "SodiumLayer/dsh-obscura",
+      "description": "Obscura settings-page plugin for DeepSeek Harness: starts and health-checks the obscura MCP server, resolves its binary from PATH or bin/, and keeps the mcp-obscura entry in your profile in sync.",
+      "repositoryUrl": "https://github.com/SodiumLayer/dsh-obscura",
+      "defaultBranch": "main",
+      "latestCommit": "1456278766202998e6a67e7ac5296fb0af6d33e6",
+      "sourceUpdatedAt": "2026-10-08T07:27:37.000Z",
+      "discoveredAt": "2026-11-30T21:10:06.309Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:145627876620"
+      ],
+      "topics": [
+        "browser-automation",
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "headless-browser",
+        "mcp",
+        "model-context-protocol",
+        "nodejs",
+        "obscura",
+        "web-scraping"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "neuneed-dsh-shuorenhua",
+      "name": "neuneed/dsh-shuorenhua",
+      "description": "dsh-shuorenhua",
+      "repositoryUrl": "https://github.com/neuneed/dsh-shuorenhua",
+      "defaultBranch": "main",
+      "latestCommit": "a4f4476d97eddde947c09bfdcf2f8fcf8fce81c1",
+      "sourceUpdatedAt": "2026-10-08T07:17:28.000Z",
+      "discoveredAt": "2026-11-30T21:10:06.309Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:a4f4476d97ed"
+      ],
+      "topics": [
+        "cordis",
+        "cordis-plugin",
+        "deepseek",
+        "deepseek-harness",
+        "deepseek-harness-plugin",
+        "dsh-plugin",
+        "dsh-plugins",
+        "humanize-ai-text",
+        "humanize-text",
+        "humanizer",
+        "shuorenhua"
       ],
       "status": "discovered",
       "route": "direct-review",
