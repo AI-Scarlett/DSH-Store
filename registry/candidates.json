@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-11-30T21:20:03.380Z",
+    "updatedAt": "2026-11-30T22:29:51.956Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -63172,6 +63172,84 @@
         "humanize-text",
         "humanizer",
         "shuorenhua"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "linglanxin-dsh-aiagent-taskboard",
+      "name": "linglanxin/dsh-aiagent-taskboard",
+      "description": "Minimal live taskboard plugin for DSH (DeepSeek Harness): what Claude Code / Codex / DSH / Open Design are doing right now - list + swimlane timeline.",
+      "repositoryUrl": "https://github.com/linglanxin/dsh-aiagent-taskboard",
+      "defaultBranch": "main",
+      "latestCommit": "e59001825ca2c43eb9488766b7870a843840089e",
+      "sourceUpdatedAt": "2026-10-08T05:56:16.000Z",
+      "discoveredAt": "2026-11-30T22:20:30.365Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:e59001825ca2"
+      ],
+      "topics": [
+        "ai-agent",
+        "claude-code",
+        "codex",
+        "dsh",
+        "dsh-plugin",
+        "opendesign",
+        "taskboard"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xwide-dsh-draft-keeper",
+      "name": "XWIDE/dsh-draft-keeper",
+      "description": "DeepSeek Harness plugin: keeps the images you pasted or attached in the composer, per session; they are mirrored locally and put back when you return to that conversation, and forgotten once the message is sent or you remove them.",
+      "repositoryUrl": "https://github.com/XWIDE/dsh-draft-keeper",
+      "defaultBranch": "main",
+      "latestCommit": "21a733b6ec3150a5f1e883cca43d903a87f50cd4",
+      "sourceUpdatedAt": "2026-10-08T05:19:05.000Z",
+      "discoveredAt": "2026-11-30T22:20:30.365Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:21a733b6ec31"
+      ],
+      "topics": [
+        "clipboard",
+        "composer",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "image",
+        "ui"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "kkaporn-dsh-session-composer",
+      "name": "kkaporn/dsh-session-composer",
+      "description": "无限画布插件仓库：把第三方插件拖入画布脱离全局、组装成组合、开启后重新加入全局响应。",
+      "repositoryUrl": "https://github.com/kkaporn/dsh-session-composer",
+      "defaultBranch": "main",
+      "latestCommit": "ca7b384576c852e5ca6598b65bb09b3834973aaa",
+      "sourceUpdatedAt": "2026-10-07T14:49:35.000Z",
+      "discoveredAt": "2026-11-30T22:20:30.365Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:ca7b384576c8"
+      ],
+      "topics": [
+        "agent-preset",
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "plugin-composer",
+        "session"
       ],
       "status": "discovered",
       "route": "direct-review",
