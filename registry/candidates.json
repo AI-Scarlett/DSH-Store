@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-11-30T22:29:51.956Z",
+    "updatedAt": "2026-12-01T00:10:47.606Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -63250,6 +63250,549 @@
         "dsh-plugin",
         "plugin-composer",
         "session"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "wovenjunct-dsh-plugin-simple-delete-session",
+      "name": "WovenJunct/dsh-plugin-simple-delete-session",
+      "description": "一个简单的删除dsh会话的插件，简单可用。",
+      "repositoryUrl": "https://github.com/WovenJunct/dsh-plugin-simple-delete-session",
+      "defaultBranch": "main",
+      "latestCommit": "c71462cbd93ee0cc0bdc68aef3734a230318664b",
+      "sourceUpdatedAt": "2026-10-06T02:32:51.000Z",
+      "discoveredAt": "2026-11-30T23:40:52.898Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:c71462cbd93e"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ztyhehe-dsh-better-sidebar-svn",
+      "name": "ztyhehe/dsh-better-sidebar-svn",
+      "description": "DSH 插件：为 dsh-better-sidebar 添加 SVN 源代码管理 Tab——status/diff/log/commit/update/revert/冲突解决，与内置 Git 面板对称，纯 svn CLI（--xml 输出）驱动，git 直装免构建",
+      "repositoryUrl": "https://github.com/ztyhehe/dsh-better-sidebar-svn",
+      "defaultBranch": "main",
+      "latestCommit": "eb3b09dfea1bcbc3c803eb72a74e632cdc4e62ea",
+      "sourceUpdatedAt": "2026-10-05T14:47:48.000Z",
+      "discoveredAt": "2026-11-30T23:40:52.898Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:eb3b09dfea1b"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-better-sidebar",
+        "dsh-plugin",
+        "svn"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "walvez-dsh-codex-sync",
+      "name": "Walvez/dsh-codex-sync",
+      "description": "The ultimate 2-way bridge between OpenAI Codex and DSH: bidirectional chat sync, live Skills mount & auto MCP mirroring.",
+      "repositoryUrl": "https://github.com/Walvez/dsh-codex-sync",
+      "defaultBranch": "main",
+      "latestCommit": "75bbca80457eb5743a8fd293e1315f45a0771427",
+      "sourceUpdatedAt": "2026-10-05T12:44:34.000Z",
+      "discoveredAt": "2026-11-30T23:40:52.898Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:75bbca80457e"
+      ],
+      "topics": [
+        "codex",
+        "cordis",
+        "deepseek",
+        "deepseek-harness",
+        "developer-tools",
+        "dsh",
+        "dsh-plugin",
+        "import",
+        "mcp",
+        "model-context-protocol",
+        "openai-codex",
+        "sync"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bdydgz114514-dsh-free-media",
+      "name": "bdydgz114514/dsh-free-media",
+      "description": "DSH 免费多模态三件套：零 Key 文生图 + 零 Key 视频理解 + 免费文生视频/图生视频。三个工具 + 一份 skill，MIT。",
+      "repositoryUrl": "https://github.com/bdydgz114514/dsh-free-media",
+      "defaultBranch": "main",
+      "latestCommit": "2141a7f1678aae2e668f81a5e30112408423c187",
+      "sourceUpdatedAt": "2026-10-05T08:40:08.000Z",
+      "discoveredAt": "2026-11-30T23:40:56.342Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:2141a7f1678a"
+      ],
+      "topics": [
+        "cogvideox",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "ffmpeg",
+        "free",
+        "image-generation",
+        "multimodal",
+        "pollinations",
+        "video-generation",
+        "video-understanding"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jianyuepei-dsh-session-mindmap",
+      "name": "jianyuepei/dsh-session-mindmap",
+      "description": "DSH plugin: turn a session into a self-contained interactive HTML mind map.",
+      "repositoryUrl": "https://github.com/jianyuepei/dsh-session-mindmap",
+      "defaultBranch": "main",
+      "latestCommit": "184072f168b20f16f44b998e2b93222047bbbe72",
+      "sourceUpdatedAt": "2026-10-04T16:53:18.000Z",
+      "discoveredAt": "2026-11-30T23:40:56.343Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:184072f168b2"
+      ],
+      "topics": [
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "html",
+        "mindmap",
+        "session"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "quqing-future-dsh-jimeng",
+      "name": "Quqing-future/dsh-jimeng",
+      "description": "Quqing-future/dsh-jimeng（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/Quqing-future/dsh-jimeng",
+      "defaultBranch": "main",
+      "latestCommit": "a50e7b3db90f997ca16b758eee406a88421c0a6c",
+      "sourceUpdatedAt": "2026-10-02T16:10:30.000Z",
+      "discoveredAt": "2026-11-30T23:41:23.135Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:a50e7b3db90f"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "image-generation",
+        "image-to-image",
+        "jimeng",
+        "plugin",
+        "seedream",
+        "text-to-image",
+        "volcengine-ark"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jinsuperofficial-dsh-proxy-switcher",
+      "name": "JinSuperOfficial/dsh-proxy-switcher",
+      "description": "一款为 dsh 打造的代理热切换插件。支持在设置界面实时切换直连/系统/自定义代理，无需重启 dsh，彻底告别修改代理必须重启的烦恼",
+      "repositoryUrl": "https://github.com/JinSuperOfficial/dsh-proxy-switcher",
+      "defaultBranch": "main",
+      "latestCommit": "14e092231470b002bf04c4f7b1807adedc2928da",
+      "sourceUpdatedAt": "2026-10-02T15:28:30.000Z",
+      "discoveredAt": "2026-11-30T23:41:23.135Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:14e092231470"
+      ],
+      "topics": [
+        "cordis",
+        "deepseek",
+        "deepseek-harness",
+        "deepseek-harness-plugin",
+        "dsh",
+        "dsh-plugin",
+        "dsh-plugin-market",
+        "dsh-plugins",
+        "hot-switch",
+        "http-proxy",
+        "no-proxy",
+        "nodejs"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "mmd134312-dsh-cost-manager",
+      "name": "mmd134312/dsh-cost-manager",
+      "description": "mmd134312/dsh-cost-manager（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/mmd134312/dsh-cost-manager",
+      "defaultBranch": "main",
+      "latestCommit": "e152ad4a089b6771c60894b4387d0392f878945c",
+      "sourceUpdatedAt": "2026-10-02T12:13:30.000Z",
+      "discoveredAt": "2026-11-30T23:41:26.205Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:e152ad4a089b"
+      ],
+      "topics": [
+        "billing",
+        "cordis-plugin",
+        "cost-meter",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "token-usage"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "han-1413141-dsh-wsl-native",
+      "name": "Han-1413141/dsh-wsl-native",
+      "description": "DSH for WSL：在同一个 Windows DSH 桌面窗口中使用 Windows 与原生 Linux 对话，支持 WSL 标志、环境切换和双向系统互操作。",
+      "repositoryUrl": "https://github.com/Han-1413141/dsh-wsl-native",
+      "defaultBranch": "main",
+      "latestCommit": "d4a35ddcde3e39744fd9c9a7c43d1c6c39e922fe",
+      "sourceUpdatedAt": "2026-10-02T04:32:50.000Z",
+      "discoveredAt": "2026-11-30T23:41:26.206Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:d4a35ddcde3e"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "windows",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ck-rebi-dsh-preset-reload",
+      "name": "CK-Rebi/dsh-preset-reload",
+      "description": "Hot-reload a DeepSeek Harness agent preset: rebuild its revision and rebind running sessions, without restarting dsh.",
+      "repositoryUrl": "https://github.com/CK-Rebi/dsh-preset-reload",
+      "defaultBranch": "main",
+      "latestCommit": "df345f7a5682e6023f4cc7d4a904a0d1391fde26",
+      "sourceUpdatedAt": "2026-10-16T17:07:01.000Z",
+      "discoveredAt": "2026-11-30T23:41:29.019Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:df345f7a5682"
+      ],
+      "topics": [
+        "agent-preset",
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "hot-reload"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dushudou-dsh-rea",
+      "name": "dushudou/dsh-rea",
+      "description": "DeepSeek Harness (DSH) bundle that registers the REA (Reverse Engineer Anything) MCP server as mcp__rea__* tools — third-party adapter",
+      "repositoryUrl": "https://github.com/dushudou/dsh-rea",
+      "defaultBranch": "main",
+      "latestCommit": "2b543f265753c2a46fcdac8e9b18e313c0866ee1",
+      "sourceUpdatedAt": "2026-10-16T15:50:19.000Z",
+      "discoveredAt": "2026-11-30T23:41:29.019Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:2b543f265753"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "mcp",
+        "rea",
+        "reverse-engineering"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "mike-sl-ig-dsh-agent-bridge",
+      "name": "mike-sl-ig/dsh-agent-bridge",
+      "description": "Data-driven agent bridge plugin for DeepSeek Harness: JSON recipes, cross-platform launcher, recipe wizard, self-test, registry import",
+      "repositoryUrl": "https://github.com/mike-sl-ig/dsh-agent-bridge",
+      "defaultBranch": "main",
+      "latestCommit": "38603f4365b96aa7494d0d6d6d403d760028affb",
+      "sourceUpdatedAt": "2026-10-16T08:54:36.000Z",
+      "discoveredAt": "2026-11-30T23:41:29.019Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:38603f4365b9"
+      ],
+      "topics": [
+        "agent-bridge",
+        "ai-agent",
+        "ai-agents",
+        "claude-code",
+        "cli",
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "multi-agent",
+        "opencode",
+        "recipe"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "duhu2000-qcc-mcp-legal-oauth",
+      "name": "duhu2000/qcc-mcp-legal-oauth",
+      "description": "DeepSeek Harness 插件：一键 OAuth 授权连接企查查法律数据 MCP（法律产品：法规/案例） / One-click OAuth connect to Qichacha legal-data MCP (regulation & case) for DeepSeek Harness",
+      "repositoryUrl": "https://github.com/duhu2000/qcc-mcp-legal-oauth",
+      "defaultBranch": "main",
+      "latestCommit": "01865bb7f6194057ed133ebe24a22f41951a8ef1",
+      "sourceUpdatedAt": "2026-11-09T03:37:42.000Z",
+      "discoveredAt": "2026-11-30T23:41:29.019Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:01865bb7f619"
+      ],
+      "topics": [
+        "case-law",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "law",
+        "legal",
+        "legal-data",
+        "legal-tech",
+        "mcp",
+        "mcp-client",
+        "mcp-server",
+        "oauth"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "keleus-deepseek-pet",
+      "name": "keleus/deepseek-pet",
+      "description": "在你的deepseek-harness上养一只吃白饭的大蓝鲸",
+      "repositoryUrl": "https://github.com/keleus/deepseek-pet",
+      "defaultBranch": "main",
+      "latestCommit": "b9b61a35c3b2443ecdeab0ed442d6b33c603d343",
+      "sourceUpdatedAt": "2026-10-16T01:56:37.000Z",
+      "discoveredAt": "2026-11-30T23:41:32.191Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b9b61a35c3b2"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "deepseek-harness-plugin",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "wangzhanchao883-dsh-word-vault",
+      "name": "wangzhanchao883/dsh-word-vault",
+      "description": "DeepSeek Harness plugin: multi-user English vocabulary bank - copy text, pick the user in a popup at the mouse position, LLM translation, SQLite counting, plus printable cards and a quiz loop. 自研 DSH 插件：多用户英语生词库（复制后在鼠标处弹窗点选入库 / LLM 翻译 / SQLite 计次 / 可打印记忆卡与考试闭环）",
+      "repositoryUrl": "https://github.com/wangzhanchao883/dsh-word-vault",
+      "defaultBranch": "main",
+      "latestCommit": "f90b94e3a1cbb9dbb8a033fd2d2cad78206c223a",
+      "sourceUpdatedAt": "2026-10-15T08:32:54.000Z",
+      "discoveredAt": "2026-11-30T23:50:56.145Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:f90b94e3a1cb"
+      ],
+      "topics": [
+        "clipboard",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "english",
+        "plugin",
+        "powershell",
+        "quiz",
+        "sqlite",
+        "study-tool",
+        "vocabulary",
+        "word-bank"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dsh-plugin-collection-dsh-herdr-site",
+      "name": "dsh-plugin-collection/dsh-herdr-site",
+      "description": "让 Herdr 认识 DSH 面板：把 agent 的 working/idle/blocked 状态报给 Herdr，支持面板跳转与 --wait。状态上报 / 终端集成。｜ Teaches Herdr about DSH panes: reports agent working/idle/blocked state, enabling panel jump and --wait support.",
+      "repositoryUrl": "https://github.com/dsh-plugin-collection/dsh-herdr-site",
+      "defaultBranch": "main",
+      "latestCommit": "b5a5d927413ab42da749a5fc0aa01ecc1163fbbd",
+      "sourceUpdatedAt": "2026-10-15T07:19:22.000Z",
+      "discoveredAt": "2026-11-30T23:50:56.145Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b5a5d927413a"
+      ],
+      "topics": [
+        "agent-state",
+        "cc-tui",
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-tui",
+        "herdr",
+        "integration"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "mihjy12138-dsh-memory-lite",
+      "name": "MiHjy12138/dsh-memory-lite",
+      "description": "给 agent 的按需记忆库：会话日志提炼成分层 markdown 记忆，mem_query 只回命中片段（约 700 字符，而不是上万字符）。零依赖、不每轮注入、条条可溯源。既是 DSH 插件，也是独立 CLI。",
+      "repositoryUrl": "https://github.com/MiHjy12138/dsh-memory-lite",
+      "defaultBranch": "main",
+      "latestCommit": "0059d4c8d406959068e0678b5e552168aea9e499",
+      "sourceUpdatedAt": "2026-10-15T06:55:56.000Z",
+      "discoveredAt": "2026-11-30T23:50:56.145Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:0059d4c8d406"
+      ],
+      "topics": [
+        "agent-memory",
+        "ai-agent",
+        "cli",
+        "context-engineering",
+        "deepseek-harness",
+        "dsh-plugin",
+        "knowledge-base",
+        "llm",
+        "long-term-memory",
+        "markdown",
+        "memory",
+        "nodejs"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xiamubumu-dsh-composer-launcher",
+      "name": "xiamubumu/dsh-composer-launcher",
+      "description": "DSH 1.5 启动器：一个面板统管能力组合、插件清单、MCP 桥与浏览器标签页扩展。仅支持 DSH 1.5，后续会跟进更新。 / Launcher for DSH 1.5: one panel for the composer, the plugin inventory, the MCP bridge and the tab-bridge extension. DSH 1.5 only; newer releases will follow.",
+      "repositoryUrl": "https://github.com/xiamubumu/dsh-composer-launcher",
+      "defaultBranch": "main",
+      "latestCommit": "bcaac69d5d56a90467a7f618506eb33b24f8a202",
+      "sourceUpdatedAt": "2026-10-15T06:07:50.000Z",
+      "discoveredAt": "2026-11-30T23:50:56.145Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bcaac69d5d56"
+      ],
+      "topics": [
+        "ai-agent",
+        "browser-extension",
+        "controls",
+        "cordis",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "launcher",
+        "llm",
+        "mcp",
+        "plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "lpf20200901-dsh-memory-delta",
+      "name": "lpf20200901/dsh-memory-delta",
+      "description": "给 AI 编码助手的跨会话长期记忆：自动注入、只推变化。DSH 插件 + 零依赖 CLI。",
+      "repositoryUrl": "https://github.com/lpf20200901/dsh-memory-delta",
+      "defaultBranch": "master",
+      "latestCommit": "1a5af1662a0521ee2fde5975822c795d22d4d197",
+      "sourceUpdatedAt": "2026-10-15T01:09:15.000Z",
+      "discoveredAt": "2026-11-30T23:50:59.436Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:1a5af1662a05"
+      ],
+      "topics": [
+        "deepseek",
+        "deepseek-harness",
+        "dsh-better-sidebar",
+        "dsh-plugin",
+        "memory"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ame-choo-dsh-study-coach",
+      "name": "Ame-Choo/dsh-study-coach",
+      "description": "DSH 的学习教练插件：把一门课拆成知识地图，逐单元记掌握度、排每日任务，并给学生一个看得见进度的网页面板。",
+      "repositoryUrl": "https://github.com/Ame-Choo/dsh-study-coach",
+      "defaultBranch": "main",
+      "latestCommit": "7c2c2d3f71cb49508e567674882eddb1b3a689ba",
+      "sourceUpdatedAt": "2026-10-14T14:00:18.000Z",
+      "discoveredAt": "2026-11-30T23:50:59.437Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:7c2c2d3f71cb"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin"
       ],
       "status": "discovered",
       "route": "direct-review",
