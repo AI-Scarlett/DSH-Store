@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-02T00:38:53.000Z",
+    "updatedAt": "2026-12-02T22:12:31.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -48377,9 +48377,9 @@
         "dsh-plugin",
         "threejs"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: package contains unsupported artifacts requiring review: vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm, vendor/three/examples/jsm/libs/draco/draco_decoder.wasm, vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm; scanner budget source-total-bytes: package actual=14884870 maximum=8388608; store scanner review required; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime"
     },
     {
       "id": "stolyarovmn-dsh-schedule-tab",
