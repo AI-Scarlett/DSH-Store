@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "c7729ec8dc3dd6d37796a3bfd4c52ea4156dfbeb",
-  "version": "0.5.1",
+  "commit": "0249591fc96a3e83f224640f8f4a61f8e1e63c20",
+  "version": "0.5.2",
   "categories": [
     "themes"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-25T18:49:44.000Z",
-    "observedAt": "2026-11-25T23:17:11.000Z",
+    "updatedAt": "2026-12-02T16:41:51.000Z",
+    "observedAt": "2026-12-03T00:20:48.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-25T23:17:11.000Z",
-      "evidenceUrl": "https://github.com/Tkingxiao/dsh-any-background/commit/c7729ec8dc3dd6d37796a3bfd4c52ea4156dfbeb",
+      "checkedAt": "2026-12-03T00:20:48.000Z",
+      "evidenceUrl": "https://github.com/Tkingxiao/dsh-any-background/commit/0249591fc96a3e83f224640f8f4a61f8e1e63c20",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "277fb6f104a5ef6c2fb9cea1e09e66f84ae7493318f1e6a7da94d46a08281809",
+    "binding": "4087106dc4a0915587cf9d68b758f5613e6f6bc34312afc09add694372df7fdb",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "unverified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; runtime or optional dependencies require a separate supply-chain review; runtime source contains the files permission signal; runtime source contains the network permission signal",
   "compatibility": {
-    "dsh": "0.2.1-alpha.1 || 0.2.1-alpha.2 || 0.2.1-alpha.3 || 0.2.1-alpha.4 || 0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-alpha.2 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2 || >=0.2.1-alpha.1",
+    "dsh": "0.2.1-alpha.1 || 0.2.1-alpha.2 || 0.2.1-alpha.3 || 0.2.1-alpha.4 || 0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-alpha.2 || 0.2.2-alpha.3 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2 || 0.2.3-alpha.3 || >=0.2.1-alpha.1",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -115,6 +115,7 @@
       "0.2.1-rc.4": "compatible",
       "0.2.1-rc.5": "compatible",
       "0.2.2-alpha.2": "compatible",
+      "0.2.2-alpha.3": "compatible",
       "0.2.2-rc.1": "compatible",
       "0.2.2-rc.2": "compatible",
       "0.2.2-rc.3": "compatible",
@@ -122,7 +123,7 @@
       "0.2.2-rc.5": "compatible",
       "0.2.3-alpha.1": "compatible",
       "0.2.3-alpha.2": "compatible",
-      "0.2.3-alpha.3": "unknown"
+      "0.2.3-alpha.3": "compatible"
     },
     "dshOperations": {
       "rc.7": {
@@ -234,6 +235,12 @@
         "rollback": "unknown"
       },
       "0.2.2-alpha.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.2-alpha.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
