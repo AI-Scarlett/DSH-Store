@@ -18,24 +18,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "8a8502c52425fc245adc08ab8e35159d088d66f1",
-  "version": "1.10.0",
+  "commit": "e08c12dcce098265082c790081217db693718a19",
+  "version": "1.12.0",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-26T03:55:37.000Z",
-    "observedAt": "2026-11-26T07:14:09.000Z",
+    "updatedAt": "2026-12-03T05:44:04.000Z",
+    "observedAt": "2026-12-03T17:54:37.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-26T07:14:09.000Z",
-      "evidenceUrl": "https://github.com/zuwenyin/dsh-plugin-upgrader/commit/8a8502c52425fc245adc08ab8e35159d088d66f1",
+      "checkedAt": "2026-12-03T17:54:37.000Z",
+      "evidenceUrl": "https://github.com/zuwenyin/dsh-plugin-upgrader/commit/e08c12dcce098265082c790081217db693718a19",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -74,7 +74,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "3e706e67fd16401ccd46c3e0cab18cea84ac8f08e2ecb7e9d76500cd0702eb78",
+    "binding": "0daba2a97611d58e3f914e5505259f128f688f16a365b6631dce569f8dfedfe1",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -88,7 +88,7 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime source contains the files permission signal; runtime source contains the network permission signal",
+  "statusReason": "Automatic policy blocked installation: fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal",
   "compatibility": {
     "dsh": ">=0.2.1-rc.3 <0.3.0-0",
     "dshReleases": {
@@ -101,7 +101,6 @@
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
       "0.2.1-rc.5": "compatible",
-      "0.2.2-rc.5": "unknown",
       "0.2.3-alpha.1": "unknown",
       "0.2.3-alpha.2": "unknown",
       "0.2.3-alpha.3": "unknown"
@@ -156,12 +155,6 @@
         "rollback": "unknown"
       },
       "0.2.1-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
