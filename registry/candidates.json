@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-03T21:55:21.000Z",
+    "updatedAt": "2026-12-03T22:02:12.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -30639,9 +30639,9 @@
         "fixed-commit:4135a13b26f6"
       ],
       "topics": [],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: manifest repository does not match the canonical GitHub repository; DSH compatibility is not explicitly declared; package contains unsupported artifacts requiring review: lib/assets/line-1.mp3, lib/assets/line-2.mp3, lib/assets/line-3.mp3, lib/assets/line-4.mp3, lib/assets/line-5.mp3; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal"
     },
     {
       "id": "zroelin-dsh-keep-awake",
