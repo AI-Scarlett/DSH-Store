@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-04T19:34:16.000Z",
+    "updatedAt": "2026-12-04T19:40:38.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -50046,9 +50046,9 @@
         "web-notifications",
         "webhooks"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "CANDIDATE_PRECHECK_FAILED: entries[0].compatibility.dshReleases.0 is not a supported DSH release key"
     },
     {
       "id": "miniyang9-dsh-qq-bridge",
