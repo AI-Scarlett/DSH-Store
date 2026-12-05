@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-05T02:10:02.000Z",
+    "updatedAt": "2026-12-05T02:16:11.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -55626,9 +55626,9 @@
         "postgresql",
         "sqlite"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime dependencies do not have one unambiguous fixed lockfile for supply-chain review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal; dynamic module loading or code evaluation requires separate review"
     },
     {
       "id": "jinghuashuiyue2004-dsh-plugin-lol-companion",
