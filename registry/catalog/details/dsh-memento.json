@@ -22,7 +22,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "8fe0c5d33d079e550be64ab3475de4de6f40224a",
+  "commit": "707d695fe412b8e109490185f40da300cf460732",
   "version": "0.5.35",
   "categories": [
     "memory"
@@ -30,16 +30,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-01T11:39:03.000Z",
-    "observedAt": "2026-12-01T19:28:29.000Z",
+    "updatedAt": "2026-12-05T18:46:07.000Z",
+    "observedAt": "2026-12-06T06:15:37.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-01T19:28:29.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/8fe0c5d33d079e550be64ab3475de4de6f40224a",
+      "checkedAt": "2026-12-06T06:15:37.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/707d695fe412b8e109490185f40da300cf460732",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "e8a33e174e2491883b4f12bb6d8afc5d24a6927d6ecfdec9771e9f818df638bb",
+    "binding": "878e58c58a3c9336e76305cbac0fbe115c22674fa889e9ea5596b5cfebbfa9bb",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.2.0-0 <0.4.0-0",
+    "dsh": ">=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -104,7 +104,6 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.3-alpha.1": "unknown",
       "0.2.3-alpha.2": "unknown",
       "0.2.3-alpha.3": "unknown",
       "0.2.3-alpha.4": "unknown"
@@ -153,12 +152,6 @@
         "rollback": "unknown"
       },
       "0.1.2-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
