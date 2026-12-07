@@ -23,7 +23,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "2462a0dbe3ed323c22f782d6f375e10ed37a0a24",
+  "commit": "f945fe286251f722e6430f8788f169bb82840869",
   "version": "0.8.11",
   "categories": [
     "experimental"
@@ -31,16 +31,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-26T10:49:52.000Z",
-    "observedAt": "2026-11-26T17:12:51.000Z",
+    "updatedAt": "2026-12-07T09:13:49.000Z",
+    "observedAt": "2026-12-07T09:46:45.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-26T17:12:51.000Z",
-      "evidenceUrl": "https://github.com/omdsh-dev/dsh-llm-fallbacks/commit/2462a0dbe3ed323c22f782d6f375e10ed37a0a24",
+      "checkedAt": "2026-12-07T09:46:45.000Z",
+      "evidenceUrl": "https://github.com/omdsh-dev/dsh-llm-fallbacks/commit/f945fe286251f722e6430f8788f169bb82840869",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,7 +79,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "1dd9d4289e3d5b1068525d72af8f65bcbd80c3a25bbd22a78928bf5a27b057c8",
+    "binding": "89fb2d5274ec21807a550d89ec17b69e1d484afbcca847f721325df2e425acb6",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "unverified",
@@ -95,7 +95,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: manifest and GitHub repository license metadata conflict; install lifecycle scripts are present: prepare; runtime or optional dependencies require a separate supply-chain review; runtime artifact is missing from the distributable surface: ./dist/index.js; runtime artifact is missing from the distributable surface: ./dist/index.d.ts; runtime artifact is missing from the distributable surface: ./dist/client/index.d.ts; runtime artifact is missing from the distributable surface: ./dist/client/index.js; fixed-source scan is incomplete; unobserved capability s",
   "compatibility": {
-    "dsh": "^0.2.2-rc.5",
+    "dsh": "^0.2.3-alpha.4",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -105,8 +105,6 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.2-rc.5": "unknown",
-      "0.2.3-alpha.1": "unknown",
       "0.2.3-alpha.2": "unknown",
       "0.2.3-alpha.3": "unknown",
       "0.2.3-alpha.4": "unknown"
@@ -155,18 +153,6 @@
         "rollback": "unknown"
       },
       "0.1.2-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
