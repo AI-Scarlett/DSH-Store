@@ -22,7 +22,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "707d695fe412b8e109490185f40da300cf460732",
+  "commit": "068f32dc978a6908e8d2bc86dd0a5db9ac15a8bf",
   "version": "0.5.35",
   "categories": [
     "memory"
@@ -30,16 +30,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-05T18:46:07.000Z",
-    "observedAt": "2026-12-06T06:15:37.000Z",
+    "updatedAt": "2026-12-09T13:07:53.000Z",
+    "observedAt": "2026-12-09T15:01:41.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-06T06:15:37.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/707d695fe412b8e109490185f40da300cf460732",
+      "checkedAt": "2026-12-09T15:01:41.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/068f32dc978a6908e8d2bc86dd0a5db9ac15a8bf",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "878e58c58a3c9336e76305cbac0fbe115c22674fa889e9ea5596b5cfebbfa9bb",
+    "binding": "b97a57e48f7edb1c73f85d8172e0ae909f22366da50d50cd0bbc7d6a05a749f1",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0",
+    "dsh": ">=0.2.2-0 <0.3.0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -176,7 +176,7 @@
         "rollback": "unknown"
       }
     },
-    "node": "^22.19.0 || >=24.9.0",
+    "node": "^24.22.3 || >=26.13.1",
     "systems": [],
     "profiles": [
       "web"
