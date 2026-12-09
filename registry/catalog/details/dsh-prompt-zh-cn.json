@@ -19,24 +19,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "a47feb88dff97ace5b8951386cc067b7ebe58d8b",
-  "version": "0.2.1",
+  "commit": "3227125628dd7af03b8ab70474f1e0a022f28dbb",
+  "version": "0.2.2",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-26T18:16:28.000Z",
-    "observedAt": "2026-11-27T07:10:22.000Z",
+    "updatedAt": "2026-12-09T14:26:47.000Z",
+    "observedAt": "2026-12-09T15:01:41.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-27T07:10:22.000Z",
-      "evidenceUrl": "https://github.com/Reco1or/dsh-prompt-zh-cn/commit/a47feb88dff97ace5b8951386cc067b7ebe58d8b",
+      "checkedAt": "2026-12-09T15:01:41.000Z",
+      "evidenceUrl": "https://github.com/Reco1or/dsh-prompt-zh-cn/commit/3227125628dd7af03b8ab70474f1e0a022f28dbb",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -75,7 +75,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "b244f20e96d2f1e4317250ce98219c3451e7b2e937f4bc0b94c3b9c89de2b4b2",
+    "binding": "ab58c78b528e80b0280f8dc0770247997808b33fe08a082c5a5f3c288d1dd5f9",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "unverified",
@@ -89,9 +89,9 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: DSH compatibility is not explicitly declared; Node.js compatibility is not explicitly declared; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the credentials permission signal",
+  "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": null,
+    "dsh": ">=0.2.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -101,8 +101,6 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.2-rc.5": "unknown",
-      "0.2.3-alpha.1": "unknown",
       "0.2.3-alpha.2": "unknown",
       "0.2.3-alpha.3": "unknown",
       "0.2.3-alpha.4": "unknown"
@@ -151,18 +149,6 @@
         "rollback": "unknown"
       },
       "0.1.2-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

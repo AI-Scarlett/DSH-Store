@@ -22,7 +22,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "9e9677694fe0bb06b23c4223542cf5e3994c26fa",
+  "commit": "0d9b2d2b3b512b6609b28684055fc2d99152f71a",
   "version": "0.4.7",
   "categories": [
     "experimental"
@@ -30,16 +30,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-06T04:14:35.000Z",
-    "observedAt": "2026-12-06T06:15:37.000Z",
+    "updatedAt": "2026-12-09T13:07:53.000Z",
+    "observedAt": "2026-12-09T15:01:41.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-06T06:15:37.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-research-report/commit/9e9677694fe0bb06b23c4223542cf5e3994c26fa",
+      "checkedAt": "2026-12-09T15:01:41.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-research-report/commit/0d9b2d2b3b512b6609b28684055fc2d99152f71a",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "6bd714d42accb76f3bcfc022ea0d9c3395ddeffe6b94eb2625500d2788b05720",
+    "binding": "20ca6463fc828c3a3eb94bfe0ae077c59c11f84159ddae37b005e3da5c22e94f",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/types/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/cli.js; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal",
   "compatibility": {
-    "dsh": ">=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0",
+    "dsh": ">=0.2.2-0 <0.3.0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -176,7 +176,7 @@
         "rollback": "unknown"
       }
     },
-    "node": "^22.19.0 || >=24.9.0",
+    "node": "^24.22.3 || >=26.13.1",
     "systems": [],
     "profiles": []
   },
