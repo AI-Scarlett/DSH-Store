@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-09T16:35:51.000Z",
+    "updatedAt": "2026-12-10T06:32:18.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -62959,9 +62959,9 @@
         "nvidia",
         "vision"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: package contains unsupported artifacts requiring review: pyproject.toml; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal"
     },
     {
       "id": "bauerelizabeth07139-opencode-eyes",
