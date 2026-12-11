@@ -26,8 +26,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "b898e7d5e1e7a679ff7c331bb1a6847d16e18f12",
-  "version": "1.9.108",
+  "commit": "95958357ca6c7310b3955dfbd79f46c260a53359",
+  "version": "1.9.110",
   "categories": [
     "visualization",
     "tools"
@@ -35,16 +35,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-11T05:25:12.000Z",
-    "observedAt": "2026-12-11T07:46:06.000Z",
+    "updatedAt": "2026-12-11T15:48:04.000Z",
+    "observedAt": "2026-12-11T18:19:20.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-11T07:46:06.000Z",
-      "evidenceUrl": "https://github.com/Han-1413141/dsh-cost-meter/commit/b898e7d5e1e7a679ff7c331bb1a6847d16e18f12",
+      "checkedAt": "2026-12-11T18:19:20.000Z",
+      "evidenceUrl": "https://github.com/Han-1413141/dsh-cost-meter/commit/95958357ca6c7310b3955dfbd79f46c260a53359",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -83,7 +83,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "81b69280a63a833ecc44c5ee33e20d6674631d55f2fef067f9ccdcbb7bfa4a50",
+    "binding": "4cdc050d580ea4d9971cba81da459da7587fdc2552fcb82ccd8f9eafc903099e",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -99,7 +99,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal; dynamic module loading or code evaluation requires separate review",
   "compatibility": {
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+    "dsh": ">=0.2.0-rc.1 <0.3.0-0 || 0.3.0-alpha.1",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -118,6 +118,7 @@
       "0.2.2-rc.5": "compatible",
       "0.2.3-alpha.2": "compatible",
       "0.2.3-alpha.3": "compatible",
+      "0.3.0-alpha.1": "compatible",
       "0.2.3-alpha.4": "unknown"
     },
     "dshOperations": {
@@ -218,6 +219,12 @@
         "rollback": "unknown"
       },
       "0.2.3-alpha.3": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.3.0-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
