@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-12T06:21:17.000Z",
+    "updatedAt": "2026-12-12T22:50:52.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -38426,9 +38426,9 @@
         "rich-text-editor",
         "typescript"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: Node.js compatibility is not explicitly declared; runtime or optional dependencies require a separate supply-chain review; runtime artifact is missing from the distributable surface: ./dist/index.js; runtime artifact is missing from the distributable surface: ./dist/client.js; runtime artifact is missing from the distributable surface: ./dist/core.js; runtime artifact is missing from the distributable surface: ./dist/styles.css; package has too many fixed license/notice files for a bounded manual review; fixed-source scan"
     },
     {
       "id": "nickkupriyanov-dsh-plugin-composer-cost",
