@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-12T00:53:53.932Z",
+    "updatedAt": "2026-12-12T03:50:53.949Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -66665,6 +66665,257 @@
         "dsh",
         "dsh-plugin",
         "mcp"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xiciyang-inference-diagnose",
+      "name": "xiciyang/inference-diagnose",
+      "description": "Diagnose an inference service from evidence: generate a sanitized collection script, parse it offline, rank root causes with falsifiers, re-collect only what is missing. Hash-chained audit; five read-only DSH tools.",
+      "repositoryUrl": "https://github.com/xiciyang/inference-diagnose",
+      "defaultBranch": "main",
+      "latestCommit": "693515e94f9f762f74eaaca550109ece5e0e621f",
+      "sourceUpdatedAt": "2026-10-19T17:03:14.000Z",
+      "discoveredAt": "2026-12-12T03:15:14.667Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:693515e94f9f"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "diagnosis",
+        "dsh",
+        "dsh-plugin",
+        "inference",
+        "root-cause"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xiciyang-dsh-visual-memory",
+      "name": "xiciyang/dsh-visual-memory",
+      "description": "Lossless visual memory for DSH agents: store an image once, address it by sha256, read exact pixels, compare past frames, recall by text/tag/turn — no second vision model in the loop.",
+      "repositoryUrl": "https://github.com/xiciyang/dsh-visual-memory",
+      "defaultBranch": "master",
+      "latestCommit": "9c45f204a1feee402a124eb8b55965d678fdf46c",
+      "sourceUpdatedAt": "2026-10-19T15:08:08.000Z",
+      "discoveredAt": "2026-12-12T03:15:14.667Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:9c45f204a1fe"
+      ],
+      "topics": [
+        "agent-memory",
+        "deepseek-harness",
+        "dsh-plugin",
+        "image-memory",
+        "multimodal",
+        "visual-memory"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "yuanfeng637-cmyk-dsh-skill-router-and-gate",
+      "name": "yuanfeng637-cmyk/dsh-skill-router-and-gate",
+      "description": "yuanfeng637-cmyk/dsh-skill-router-and-gate（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/yuanfeng637-cmyk/dsh-skill-router-and-gate",
+      "defaultBranch": "main",
+      "latestCommit": "579d7196828e5965fb60b46a802e89c0ef84d4dd",
+      "sourceUpdatedAt": "2026-10-19T12:50:22.000Z",
+      "discoveredAt": "2026-12-12T03:15:17.829Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:579d7196828e"
+      ],
+      "topics": [
+        "cordis-plugin",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "guardrail",
+        "skill-router"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "home-river-dsh-opencode-cli-bridge",
+      "name": "home-river/dsh-opencode-cli-bridge",
+      "description": "DeepSeek Harness 插件，经本机 OpenCode CLI 使用 OpenCode 兼容模型——原生 LlmAdapter 透传桥，OC 会话持久续接",
+      "repositoryUrl": "https://github.com/home-river/dsh-opencode-cli-bridge",
+      "defaultBranch": "main",
+      "latestCommit": "80a1780feb81379f3a7ef5c777436428adaae07e",
+      "sourceUpdatedAt": "2026-10-19T09:40:33.000Z",
+      "discoveredAt": "2026-12-12T03:15:17.829Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:80a1780feb81"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-plugins"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "hustforever-dsh-thinking-summary",
+      "name": "HUSTforever/dsh-thinking-summary",
+      "description": "Codex-style per-step reasoning summaries inside DeepSeek Harness's native thinking disclosure",
+      "repositoryUrl": "https://github.com/HUSTforever/dsh-thinking-summary",
+      "defaultBranch": "main",
+      "latestCommit": "a368c0d14a1c8f19ad7aade41e59d9e9c4853d8d",
+      "sourceUpdatedAt": "2026-10-19T08:36:04.000Z",
+      "discoveredAt": "2026-12-12T03:15:17.829Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:a368c0d14a1c"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "reasoning-summary",
+        "thinking-summary"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "lxyztmds-dsh-plugin-deepseek-search",
+      "name": "lxyztmds/dsh-plugin-deepseek-search",
+      "description": "Official DeepSeek Search / Fetch API tools for DeepSeek Harness (DSH)",
+      "repositoryUrl": "https://github.com/lxyztmds/dsh-plugin-deepseek-search",
+      "defaultBranch": "main",
+      "latestCommit": "2e568716920e8a9f95b3ea490d895c108324b569",
+      "sourceUpdatedAt": "2026-10-19T07:17:53.000Z",
+      "discoveredAt": "2026-12-12T03:27:13.416Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:2e568716920e"
+      ],
+      "topics": [
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "web-search"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "yesang0924-beep-dsh-glass-skin",
+      "name": "yesang0924-beep/dsh-glass-skin",
+      "description": "Glass Skin · 玻璃肌肤 — 给 DeepSeek Harness Web UI 的玻璃材质主题：材质冻结、壁纸是唯一变量。",
+      "repositoryUrl": "https://github.com/yesang0924-beep/dsh-glass-skin",
+      "defaultBranch": "main",
+      "latestCommit": "88732342772b82a875333c0a1d298df838640220",
+      "sourceUpdatedAt": "2026-10-19T04:57:58.000Z",
+      "discoveredAt": "2026-12-12T03:27:13.416Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:88732342772b"
+      ],
+      "topics": [
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "glassmorphism",
+        "skin",
+        "theme",
+        "wallpaper"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jerry9692-dsh-workbuddy2api-panel",
+      "name": "jerry9692/dsh-workbuddy2api-panel",
+      "description": "DSH 插件：把 workbuddy2api-panel 的模型（倍率/国内国际/思考档位）同步进 DeepSeek Harness，并显示额度与用量",
+      "repositoryUrl": "https://github.com/jerry9692/dsh-workbuddy2api-panel",
+      "defaultBranch": "main",
+      "latestCommit": "b2d669f5a4937873147cdab4bc57068c10687448",
+      "sourceUpdatedAt": "2026-10-19T03:19:26.000Z",
+      "discoveredAt": "2026-12-12T03:27:13.416Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b2d669f5a493"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-plugins",
+        "workbuddy",
+        "workbuddy2api"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "simmon-clap-dsh-intelligent-ui",
+      "name": "simmon-clap/dsh-intelligent-ui",
+      "description": "DSH plugin for DeepSeek Harness — turns answers into interactive Paper Glass cards. 24 components, streaming + persistent turn cards.",
+      "repositoryUrl": "https://github.com/simmon-clap/dsh-intelligent-ui",
+      "defaultBranch": "main",
+      "latestCommit": "60f22c7967879cb82b436092037760ec249f312a",
+      "sourceUpdatedAt": "2026-10-19T03:13:58.000Z",
+      "discoveredAt": "2026-12-12T03:27:13.416Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:60f22c796787"
+      ],
+      "topics": [
+        "agent-ui",
+        "deepseek-harness",
+        "dsh-plugin",
+        "dsh-plugin-market",
+        "generative-ui",
+        "intelligent-ui",
+        "paper-glass",
+        "react"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "datuloar-dsh-computer-use-win",
+      "name": "datuloar/dsh-computer-use-win",
+      "description": "Windows computer use for DeepSeek Harness agents  screenshot, click, type, scroll, with an on-screen indicator the human can see",
+      "repositoryUrl": "https://github.com/datuloar/dsh-computer-use-win",
+      "defaultBranch": "main",
+      "latestCommit": "ddddc1500e9af66956170110f81438f7a44fa0f2",
+      "sourceUpdatedAt": "2026-10-19T03:03:15.000Z",
+      "discoveredAt": "2026-12-12T03:27:13.417Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:ddddc1500e9a"
+      ],
+      "topics": [
+        "computer-use",
+        "deepseek-harness",
+        "deepseek-harness-plugin",
+        "dsh",
+        "dsh-desktop",
+        "dsh-plugin",
+        "dsh-plugin-market",
+        "dsh-skill"
       ],
       "status": "discovered",
       "route": "direct-review",
