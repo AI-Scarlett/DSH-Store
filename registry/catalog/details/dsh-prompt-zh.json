@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "cfb01a468f8ca1dd74d9aa389be0a45dbaed4a42",
-  "version": "1.3.10",
+  "commit": "b6ed4ae36add9fc14022c3364c9de6a2fef7957b",
+  "version": "1.3.11",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-09T08:58:16.000Z",
-    "observedAt": "2026-12-09T15:01:41.000Z",
+    "updatedAt": "2026-12-11T22:00:52.000Z",
+    "observedAt": "2026-12-12T01:14:09.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-09T15:01:41.000Z",
-      "evidenceUrl": "https://github.com/KouzakiUmi/dsh-prompt-zh/commit/cfb01a468f8ca1dd74d9aa389be0a45dbaed4a42",
+      "checkedAt": "2026-12-12T01:14:09.000Z",
+      "evidenceUrl": "https://github.com/KouzakiUmi/dsh-prompt-zh/commit/b6ed4ae36add9fc14022c3364c9de6a2fef7957b",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "b5804ab6f962a84c175604c20e3b047e63ab6036e6bcc347432f36aa50d0cd80",
+    "binding": "76c121ed98a356a511ebc05706be36951676a03c86695fdd2b689d65e1cf78fc",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime source contains the files permission signal; runtime source contains the network permission signal",
   "compatibility": {
-    "dsh": ">=0.2.1-alpha.2 <0.3.0-0",
+    "dsh": ">=0.2.1-alpha.2 <0.3.1-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -115,8 +115,7 @@
       "0.2.2-rc.5": "compatible",
       "0.2.3-alpha.3": "compatible",
       "0.2.3-alpha.4": "compatible",
-      "0.2.3-alpha.2": "unknown",
-      "0.3.0-alpha.1": "unknown"
+      "0.3.0-alpha.1": "compatible"
     },
     "dshOperations": {
       "rc.7": {
@@ -228,12 +227,6 @@
         "rollback": "unknown"
       },
       "0.2.3-alpha.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
