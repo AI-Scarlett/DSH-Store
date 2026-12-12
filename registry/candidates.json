@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-11T12:31:04.000Z",
+    "updatedAt": "2026-12-12T00:53:53.932Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -66543,6 +66543,128 @@
         "resume",
         "session",
         "wake"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "epik7th-dsh-task-worktree",
+      "name": "epik7th/dsh-task-worktree",
+      "description": "DSH plugin: task-scoped git worktrees for the dsh 0.2.0 host line (fork of Letter2025/dsh-task-worktree)",
+      "repositoryUrl": "https://github.com/epik7th/dsh-task-worktree",
+      "defaultBranch": "main",
+      "latestCommit": "bddaa2cd24a601fbe6147aeea86e01992886d77b",
+      "sourceUpdatedAt": "2026-10-10T20:06:07.000Z",
+      "discoveredAt": "2026-12-12T00:43:57.470Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bddaa2cd24a6"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "git-worktree",
+        "worktree"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "pudge1996-dsh-composer-stretch",
+      "name": "Pudge1996/dsh-composer-stretch",
+      "description": "Pudge1996/dsh-composer-stretch（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/Pudge1996/dsh-composer-stretch",
+      "defaultBranch": "main",
+      "latestCommit": "f4f0aa06ceea9bc58ecf80854a693524a1f8e963",
+      "sourceUpdatedAt": "2026-10-10T16:33:37.000Z",
+      "discoveredAt": "2026-12-12T00:43:57.471Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:f4f0aa06ceea"
+      ],
+      "topics": [
+        "dsh-plugin",
+        "dsh-plugin-market",
+        "dsh-plugins"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "cyberqin-dsh-ohos-shell",
+      "name": "CyberQin/dsh-ohos-shell",
+      "description": "CyberQin/dsh-ohos-shell（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/CyberQin/dsh-ohos-shell",
+      "defaultBranch": "main",
+      "latestCommit": "f6a91d384dac4c2e81cb3224372d3d35ffe21f17",
+      "sourceUpdatedAt": "2026-10-10T11:59:27.000Z",
+      "discoveredAt": "2026-12-12T00:43:57.471Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:f6a91d384dac"
+      ],
+      "topics": [
+        "dsh-plugin",
+        "dsh-plugin-bundle",
+        "dsh-plugins",
+        "harmonyos",
+        "ohos",
+        "zsh"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "kee0012-dsh-sidebar-panel",
+      "name": "kee0012/dsh-sidebar-panel",
+      "description": "DSH 右侧栏页签插件：注册一个右栏页签（概览 / 文件 / 改动 / 工具），与内置的文件、文档预览、引导页签并存。概览含 DeepSeek 账户余额、上下文窗口与预算、会话指标与用量分析。",
+      "repositoryUrl": "https://github.com/kee0012/dsh-sidebar-panel",
+      "defaultBranch": "main",
+      "latestCommit": "17c73bc808d383fdeb817aa65ae5be9affe6e9bc",
+      "sourceUpdatedAt": "2026-10-10T05:22:54.000Z",
+      "discoveredAt": "2026-12-12T00:44:00.556Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:17c73bc808d3"
+      ],
+      "topics": [
+        "ai-agents",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-plugins",
+        "plugin",
+        "sidebar"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "hunterxing-jev-judge",
+      "name": "HunterXing/jev-judge",
+      "description": "A judgment kernel for coding agents: routine judgments go to a small Jev judge, and every verdict is recorded in a ledger.",
+      "repositoryUrl": "https://github.com/HunterXing/jev-judge",
+      "defaultBranch": "main",
+      "latestCommit": "97df1228952ac6dd670726ca2d45dcad262e5678",
+      "sourceUpdatedAt": "2026-10-10T03:51:34.000Z",
+      "discoveredAt": "2026-12-12T00:44:00.556Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:97df1228952a"
+      ],
+      "topics": [
+        "claude-code",
+        "codex",
+        "dsh",
+        "dsh-plugin",
+        "mcp"
       ],
       "status": "discovered",
       "route": "direct-review",
