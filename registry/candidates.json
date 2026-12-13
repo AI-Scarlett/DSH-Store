@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-12T22:56:52.000Z",
+    "updatedAt": "2026-12-13T04:31:12.890Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -66916,6 +66916,33 @@
         "dsh-plugin",
         "dsh-plugin-market",
         "dsh-skill"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "nisew2-dsh-whale-dive",
+      "name": "nisew2/dsh-whale-dive",
+      "description": "Read Bilibili and Douyin from inside DeepSeek Harness: paced signed Bilibili API reads plus Douyin pages rendered through a real Edge browser over CDP.",
+      "repositoryUrl": "https://github.com/nisew2/dsh-whale-dive",
+      "defaultBranch": "main",
+      "latestCommit": "c5bef9cf4d212cef8dc6ca6d1c9b5984dcf4f182",
+      "sourceUpdatedAt": "2026-10-17T05:16:25.000Z",
+      "discoveredAt": "2026-12-13T04:06:52.429Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:c5bef9cf4d21"
+      ],
+      "topics": [
+        "bilibili",
+        "cdp",
+        "danmaku",
+        "deepseek-harness",
+        "douyin",
+        "dsh",
+        "dsh-plugin",
+        "wbi"
       ],
       "status": "discovered",
       "route": "direct-review",
