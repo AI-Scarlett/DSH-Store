@@ -193,9 +193,11 @@ test('automatic policy runs every eight hours and fails closed on permission or 
 
 test('scheduled automation uses a policy PR and never executes third-party package code', async () => {
   const reviewSource = await read('src/fixed-source-review.mjs')
-  const [workflow, source] = await Promise.all([
+  const [workflow, source, verifier, runtimeTest] = await Promise.all([
     read('.github/workflows/catalog-automation.yml'),
     read('scripts/automate-catalog.mjs'),
+    read('scripts/verify-marketplace-public.mjs'),
+    read('scripts/test-disposable-upgrade.mjs'),
   ])
   assert.match(workflow, /cron: "5 \*\/8 \* \* \*"/)
   assert.match(workflow, /pull-requests: write/)
@@ -214,6 +216,10 @@ test('scheduled automation uses a policy PR and never executes third-party packa
   assert.match(workflow, /Publish the merged Catalog immediately/)
   assert.match(workflow, /EXPECTED_MAIN_SHA: \$\{\{ steps\.pull_request\.outputs\.merge_sha \}\}/)
   assert.match(workflow, /gh workflow run pages\.yml --ref main/)
+  assert.match(verifier, /pagesStale: false/)
+  assert.match(verifier, /report\.pagesStale = !pagesMatchesMain/)
+  assert.match(verifier, /report\.pagesStale = true/)
+  assert.match(runtimeTest, /new URL\('\/connect', launch\)/)
   assert.match(workflow, /gh run watch "\$pages_run_id" --exit-status/)
   assert.match(workflow, /CATALOG_BRANCH="\$branch" node scripts\/create-catalog-commit\.mjs/)
   assert.match(workflow, /--match-head-commit "\$commit_oid"/)
@@ -504,6 +510,8 @@ test('watchdog waits for its exact repair run, invokes its report, and checks ev
     read('AGENTS.md'),
   ])
   assert.match(workflow, /cron: "10,40 \* \* \* \*"/)
+  assert.match(workflow, /steps\.public\.outputs\.pagesStale == 'true'/)
+  assert.match(workflow, /steps\.public\.outputs\.pagesStale == 'true' && steps\.pages_repair\.outcome == 'success'/)
   assert.match(workflow, /cancel-in-progress: false/)
   assert.match(workflow, /jobs:\s+cadence:[\s\S]*actions: read[\s\S]*contents: read/)
   assert.match(workflow, /needs: cadence[\s\S]*needs\.cadence\.outputs\.due == 'true'/)

@@ -155,7 +155,9 @@ test('runtime workflow has one timeout and keeps the expensive disposable smoke 
   assert.equal(workflow.match(/DSH_TEST_PLUGIN_SPEC: github:AI-Scarlett\/DSH-Store#/g)?.length, 3)
   const smoke = await readFile(new URL('../scripts/test-disposable-upgrade.mjs', import.meta.url), 'utf8')
   assert.match(smoke, /assert\.equal\(after, baselineConfig/)
-  assert.match(smoke, /signal: AbortSignal\.timeout\(60000\)/)
+  assert.match(smoke, /timeout: 60000/)
+  assert.match(smoke, /host: authorityHost/)
+  assert.match(smoke, /new URL\('\/connect', launch\)/)
   const nextChannel = workflow.split('\n  next-channel:\n')[1]
   assert.ok(nextChannel)
   assert.match(nextChannel, /needs\.resolve\.outputs\.next_version != ''/)

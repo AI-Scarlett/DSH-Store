@@ -217,7 +217,7 @@ jobs:
         run: node scripts/verify-marketplace-public.mjs --attempts 3 --report "$RUNNER_TEMP/marketplace-watchdog-report.json"
       - name: Repair the public build and wait for its exact deployment
         id: pages_repair
-        if: steps.public.outcome != 'success'
+        if: steps.public.outcome != 'success' && steps.public.outputs.pagesStale == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -248,7 +248,7 @@ jobs:
           echo "run_url=$(jq -r .html_url <<<"$pages_run")" >> "$GITHUB_OUTPUT"
       - name: Reverify the public surfaces after repair
         id: public_after_repair
-        if: steps.public.outcome != 'success' && steps.pages_repair.outcome == 'success'
+        if: steps.public.outcome != 'success' && steps.public.outputs.pagesStale == 'true' && steps.pages_repair.outcome == 'success'
         continue-on-error: true
         run: node scripts/verify-marketplace-public.mjs --attempts 3 --report "$RUNNER_TEMP/marketplace-watchdog-report.json"
       - name: Select the final public verification result

@@ -322,14 +322,13 @@ test('manager routes publish the directory route under its documented path', asy
   try {
     const routes = []
     registerManagerRoutes({ register: route => routes.push(route) }, {
-      connection: { requestRejection: () => undefined },
       discoveryService: createDiscoveryService({ dshHome: root, fetchImpl: async () => jsonResponse(document()) }),
     })
     const route = routes.find(item => item.path === DIRECTORY_ROUTE_PATH)
     assert.ok(route)
     assert.equal(DIRECTORY_ROUTE_PATH, '/api2/dsh-safe-plugin-manager/directory')
     const res = response()
-    await route.handler(getRequest(), res)
+    await route.handler(getRequest(), res, { principal: { kind: 'owner' } })
     assert.equal(res.status, 200)
     assert.equal(JSON.parse(res.body).entries.length, 1)
   } finally {

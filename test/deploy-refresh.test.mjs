@@ -13,6 +13,12 @@ import { COMPATIBILITY_HOLD_PREFIX } from '../src/catalog-compatibility-policy.m
 const execFileAsync = promisify(execFile)
 const root = fileURLToPath(new URL('../', import.meta.url))
 
+test('domestic release health check uses the exact published guide route independently of site prefix', async () => {
+  const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
+  assert.match(script, /domestic_public_check="usage-guide \/dsh-store-guide\/"/)
+  assert.doesNotMatch(script, /domestic_public_check="usage-guide \$site_prefix\/dsh-store-guide\/"/)
+})
+
 test('production refresher obtains the server article builder from the pinned GitHub API commit first', async () => {
   const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
   const apiUrl = 'https://api.github.com/repos/AI-Scarlett/DSH-Store/contents/scripts/build-server-articles.py?ref=$source_sha'

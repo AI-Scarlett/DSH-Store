@@ -385,22 +385,29 @@ export function registerInventoryRoute(webServer, options = {}) {
 // WebServer dispatches exact routes before Connection's /api prefix. Every
 // route therefore delegates to the public Connection authority explicitly.
 function authenticated(options, handler) {
-  return async (req, res) => {
-    let rejection = 503
+  return async (req, res, peer) => {
+    // Current Host WebServer performs source checks and credential admission
+    // before invoking an authenticated route, then passes the live Peer as the
+    // third argument. Never attempt to re-authenticate the raw request here.
+    if (peer !== undefined && peer !== null) return handler(req, res, peer)
+
+    // Compatibility for older Host contracts that invoke the handler with only
+    // (request, response). A missing or failed authority remains fail-closed.
     try {
       if (typeof options.connection?.requestRejection === 'function') {
-        rejection = await options.connection.requestRejection(req)
+        const rejection = await options.connection.requestRejection(req)
+        if (rejection === undefined) return handler(req, res)
+        const status = rejection === 401 || rejection === 403 ? rejection : 503
+        sendJson(res, status, { ok: false, error: {
+          code: status === 503 ? 'AUTHORITY_UNAVAILABLE' : 'AUTHENTICATION_REQUIRED',
+          message: status === 503 ? 'DSH authentication is unavailable' : 'DSH browser authentication required',
+        } })
+        return
       }
-    } catch { /* Missing or failed authority never permits a request. */ }
-    if (rejection !== undefined) {
-      const status = rejection === 401 || rejection === 403 ? rejection : 503
-      sendJson(res, status, { ok: false, error: {
-        code: status === 503 ? 'AUTHORITY_UNAVAILABLE' : 'AUTHENTICATION_REQUIRED',
-        message: status === 503 ? 'DSH authentication is unavailable' : 'DSH browser authentication required',
-      } })
-      return
-    }
-    return handler(req, res)
+    } catch { /* Missing or failed legacy authority never permits a request. */ }
+    sendJson(res, 401, { ok: false, error: {
+      code: 'AUTHENTICATION_REQUIRED', message: 'DSH browser authentication required',
+    } })
   }
 }
 

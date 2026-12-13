@@ -1,64 +1,105 @@
 {
   "schemaVersion": 1,
-  "type": "production-store-refresh-transport-fix",
-  "planId": "domestic-refresh-gzip-20261028",
-  "createdAt": "2026-10-28T12:35:28Z",
-  "baseCommit": "420c5289a29fe625312891790c3a2263e3a3e893",
+  "type": "production-store-refresh-repair",
+  "planId": "domestic-refresh-path-rollback-20261213",
+  "createdAt": "2026-12-13T17:30:00+08:00",
+  "status": "planned-awaiting-ci-checked-pull-request",
+  "baseCommit": "0c538599197c289cbc60b57c539cb871681a58d0",
+  "followupCommits": ["f759d95ff1977d31e83f496a731c44ed0a8793b7"],
   "authorization": {
     "source": "direct-user-request",
     "request": "codex的 github是授权的吧，该上线上线",
     "githubWriteCredential": "short-lived-token-required",
     "mutationRoute": "auditable-ci-checked-pull-request"
   },
+  "sourceBranch": "fix/domestic-guide-refresh-20261213",
   "scope": [
     "deploy/refresh-from-pages.sh",
+    "test/deploy-refresh.test.mjs",
+    "src/panel.mjs",
+    "test/manager-auth.test.mjs",
+    "scripts/test-disposable-upgrade.mjs",
     "test/catalog-automation.test.mjs",
+    "scripts/verify-marketplace-public.mjs",
+    ".github/workflows/marketplace-watchdog.yml",
+    "test/marketplace-public-verifier.test.mjs",
     "docs/ops/domestic-refresh-gzip-20261028.json"
   ],
   "preconditions": {
-    "deploy/refresh-from-pages.sh": "f7ccdb7cbe58fa727f545d7dfd7054d627c3e0fcaa3d88b0ed6e950b5715c961",
-    "test/catalog-automation.test.mjs": "0d8b79be49362a19031f6b0809e847fec48dd5fd05a4d1ae28bb034b305a701d",
-    "docs/ops/domestic-refresh-gzip-20261028.json": null,
-    "remoteScriptSha256": "f7ccdb7cbe58fa727f545d7dfd7054d627c3e0fcaa3d88b0ed6e950b5715c961",
-    "remoteCurrentRelease": "/opt/dsh-store/releases/20261028T094854Z-pages-5dfa5241eea4",
-    "remoteCurrentReleaseManifestSha256": "74964f01ba1ee9a785aecef6d394b81c40fcfeec6c25c0b113d9339e9561d15a"
+    "deploy/refresh-from-pages.sh": "06deab3c3c99e71b46413c2948d62e9267cf90df12469a963a50c23ca8f70ee3",
+    "test/deploy-refresh.test.mjs": "0fd6722030a1407569fbf63ec1aa0fea04be011dd1d2844b75319f96831c4de6",
+    "test/discovery.test.mjs": "71276b7448c7e55300e7ccbf961eacfdff6509e3eafa104d1ed239de24d1b60c",
+    "src/panel.mjs": "8bdf4ebb6e529db5a727869a6003244fa192c90f4b479850f2cc8be850551671",
+    "test/manager-auth.test.mjs": "27ff0f708ac1ebeccad558173566b0e524c10c28c83424e844337f51545eca42",
+    "scripts/test-disposable-upgrade.mjs": "90242f52b73d05bc371eaee6eb64d721a32c1a2f98328960e109e53491a21dc4",
+    "test/upgrade-matrix.test.mjs": "8ccaf617c84c18866d2ab2044b78d5b2088fbc7849394a7db29f98d9c1ae72c4",
+    "test/catalog-automation.test.mjs": "4c71b03ed46999d5dad6209aaee900e834ab264df1e7ccc9c2c4846c4001ec68",
+    "scripts/verify-marketplace-public.mjs": "a92bc36613e04f585de00ebe3bfd6dcf728beac3327c437d5842cec5b2c87101",
+    ".github/workflows/marketplace-watchdog.yml": "1f122bddb5a8db063a5cf3aa234ae152d55371610672cc031d76d41f4be068bc",
+    "test/marketplace-public-verifier.test.mjs": "0653a0ae5e811039e0db807e62da5dfee233ec597c43cd0af73eb768b09d686c",
+    "docs/ops/domestic-refresh-gzip-20261028.json": "71972833fbef0f04f3938a7d5979ee5e30f2f4c98506a3b2620d98d2f2106260",
+    "remoteScriptSha256": "06deab3c3c99e71b46413c2948d62e9267cf90df12469a963a50c23ca8f70ee3",
+    "remoteCurrentRelease": "/opt/dsh-store-cn/releases/20261124T004930Z-pages-42a55fb0a7ad",
+    "remoteCurrentReleaseManifestSha256": "ba873bbf7e133d7ba6d43da25ce33b89c5eca5f4f2ed1de0ba7e2bf6188396ce",
+    "failedCandidateRelease": "/opt/dsh-store-cn/releases/20261213T034957Z-pages-a2aa1a56d893",
+    "backupPathMustBeAbsent": "/opt/dsh-store-cn/backups/domestic-refresh-path-rollback-20261213-before"
   },
   "expectedPostconditions": {
-    "deploy/refresh-from-pages.sh": "0a1e6fc0a78f49d0914662c943d594bd639be844c605c4fe0a6126b90f224d5d",
-    "test/catalog-automation.test.mjs": "4244ea2b2441b42ff70583488bb8bcb85612264f989715657e2188540b65b39e",
+    "deploy/refresh-from-pages.sh": "6ccd4b4d578e53e30fd909293fcd4e64890337239cd8577fb3043f5c239ba813",
+    "test/deploy-refresh.test.mjs": "6359e6a54505d646848d11ca8b8d6b31fa3bbe2af4a50c118e30fad4a2c7b61a",
+    "test/catalog-automation.test.mjs": "52e390bf2b1a047b4eb491ba7297fa6a9bcedc2027869c9b60dd80ace4dc6978",
+    "scripts/verify-marketplace-public.mjs": "955b706d31a9731c751295156f662a479e5d3b2c9532650a5807850c154475df",
+    ".github/workflows/marketplace-watchdog.yml": "1fe200df787e4b93a4c33f0ccae51c7ad4f3cb1371cf3d584fb2a6e1daf8fea5",
+    "test/marketplace-public-verifier.test.mjs": "5e918b0fa056ac93283889a7e25a1462712223316e80240943c173f08a1c0f6a",
+    "src/panel.mjs": "b0b4fe2d0f3da2938136c56234aa34138a997ff3b1350cc8c65867efd59461cd",
+    "test/manager-auth.test.mjs": "6a9dd141ddffd55d24dc2233f5f745573f7c617f6644f834ce0f17d56f59bef4",
+    "test/discovery.test.mjs": "bfe367cb1f3f127cd99084159f6727f8ed38457122cc3ab5220b2686c9fcdf2b",
+    "scripts/test-disposable-upgrade.mjs": "10ebc11795fbbe5c04106f85edb985de766d77af489a16b311da25265274c9aa",
+    "test/upgrade-matrix.test.mjs": "66c10e34b99269fc94aff9d5fbec65d5ab3f2011ba00bc148e1ba2fa924be6b2",
+    "test/manager-auth.test.mjs": "27ff0f708ac1ebeccad558173566b0e524c10c28c83424e844337f51545eca42",
+    "test/discovery.test.mjs": "71276b7448c7e55300e7ccbf961eacfdff6509e3eafa104d1ed239de24d1b60c",
+    "src/panel.mjs": "8bdf4ebb6e529db5a727869a6003244fa192c90f4b479850f2cc8be850551671",
+    "post-merge-production-deployment": "required-policy-ci-and-operator-deploy-plan",
+    "domesticGuideHealthPath": "/dsh-store-guide/",
+    "pagesRepairDispatchCondition": "only when steps.public.outputs.pagesStale is true",
     "transport": "request gzip for bounded fixed-source artifacts; retry from byte zero; keep release-manifest SHA-256 checks"
   },
   "diagnosis": {
     "failedUnit": "dsh-store-refresh@domestic.service",
-    "failure": "Pages catalog-index.json transfer stalled after 360448-391889 of 652117 identity-encoded bytes; service exited 123 before changing the current release.",
-    "compressedEvidence": {
-      "endpoint": "https://ai-scarlett.github.io/DSH-Store/registry/catalog-index.json",
-      "gzipBytes": 77803,
-      "decodedBytes": 652117,
-      "decodedSha256": "a839741c500dcde23eba7e1b7d9784b5c873e8c981831a08018b13dd449900ff"
+    "failure": "The new release passed fixed-source integrity, Candidate Registry, native index and article checks. It rolled back only because the domestic-only guide health check returned HTTP 404 for a wrongly constructed URL.",
+    "rootCause": "DSH_STORE_SITE_PREFIX is empty on the domestic host. Concatenating the domestic guide route with the prefix expression made the operational check target differ from the already-published /dsh-store-guide/ path; the validated route is /dsh-store-guide/.",
+    "independentOldFailure": "Older journald records include transient TLS resets/timeouts. The latest candidate reached the public checks before the deterministic guide-path 404 caused rollback.",
+
+    "correctRouteEvidence": {
+      "route": "/dsh-store-guide/",
+      "localOriginResolvedStatus": 200,
+      "wrongPrefixedRoute": "/marketplace/dsh-store-guide/",
+      "wrongPrefixedStatus": 301
     }
   },
   "remoteMutation": {
     "serverId": "dsh-store-cn-814823065",
     "environment": "production",
     "scriptPath": "/opt/dsh-store/bin/refresh-from-pages.sh",
-    "backupPath": "/opt/dsh-store/backups/20261028T123528Z-before/refresh-from-pages.sh",
-    "installMethod": "download the PR-merged script at its immutable Commit; verify the expected SHA-256; copy the current script to backup; atomically replace the installed script",
+    "backupPath": "/opt/dsh-store-cn/backups/domestic-refresh-path-rollback-20261213-before/refresh-from-pages.sh",
+    "installMethod": "After the CI-checked change merges, verify the installed helper still equals the captured precondition, create the planned backup without replacing an existing backup, install the merged helper using a same-directory temporary file and atomic rename, then run the existing domestic refresh unit.",
     "runUnit": "dsh-store-refresh@domestic.service",
     "healthCheck": [
-      "systemd unit succeeds",
-      "release-manifest and all artifact hashes validate before symlink switch",
-      "service health checks pass after switch",
-      "public dsh-store.cn Catalog, native index and repair surface match GitHub main 0.9.11"
+      "systemd unit reports success and DSH_STORE_REFRESH_OK for current Pages sourceCommit",
+      "release-manifest and all artifact hashes validate before the atomic current-symlink switch",
+      "the active release includes the domestic guide and the health check queries /dsh-store-guide/ exactly",
+      "public dsh-store.cn Catalog, Candidate Registry, native index, guide and repair surface match current GitHub Pages"
     ],
-    "rollback": "On health failure the refresh script restores the previous current symlink. If the script installation itself fails, restore the backup script through a same-filesystem temporary file and atomic rename; retain all release backups."
+    "rollback": "The refresh service preserves and automatically restores the prior current symlink if any post-switch health check fails. Preserve the helper backup and previous release; restore the helper only from that exact backup by same-directory temporary write and atomic rename."
   },
   "gates": [
-    "Verify base Commit and exact file precondition hashes",
-    "Add deterministic assertions for gzip negotiation and no compressed-byte resume",
-    "Run npm run check and inspect the exact three-file diff",
-    "Submit a CI-checked PR and merge only after required checks pass",
-    "Install the merged fixed-Commit script only after checking its SHA-256",
-    "Run the existing domestic refresh systemd unit and verify public readback"
+    "Bind current main Commit and exact file hashes in this plan and verify before creating the PR",
+    "Add a disposable regression test asserting the domestic guide endpoint path and the watchdog Pages-stale decision",
+    "Run npm run check, registry validation, and git diff --check",
+    "Submit an auditable CI-checked PR and merge only after exact-head required checks pass",
+    "Confirm domestic host identity, helper precondition hash, current release and manifest hash, timer state, and backup absence immediately before mutation",
+    "Install the merged helper atomically and run only the existing domestic refresh systemd unit",
+    "Require unit success, exact Pages source Commit in the active release, all manifest hashes, public readback, and watchdog verification",
+    "Do not mutate the international host while its registered Tailscale peer is offline; leave that site pending its own active timer and verified readback"
   ]
 }
