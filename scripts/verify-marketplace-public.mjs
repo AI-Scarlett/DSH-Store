@@ -155,6 +155,7 @@ const report = {
   schemaVersion: 2,
   checkedAt,
   status: 'passed',
+  pagesStale: false,
   authority: null,
   candidateAuthority: null,
   surfaces: [],
@@ -265,9 +266,11 @@ try {
   const manifest = JSON.parse(manifestText)
   const pagesMatchesMain = /^[0-9a-f]{40}$/.test(commit ?? '') && manifest?.sourceCommit === commit
   report.pages = { status: pagesMatchesMain ? 'passed' : 'failed', mainCommit: commit ?? null, sourceCommit: manifest?.sourceCommit ?? null }
+  report.pagesStale = !pagesMatchesMain
   if (!pagesMatchesMain) report.failures.push('GitHub Pages release manifest does not match the current main Commit')
 } catch (error) {
   report.pages = { status: 'failed' }
+  report.pagesStale = true
   report.failures.push(`Pages release identity: ${error instanceof Error ? error.message : String(error)}`)
 }
 

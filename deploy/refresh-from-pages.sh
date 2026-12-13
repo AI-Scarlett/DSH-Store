@@ -101,7 +101,9 @@ trap cleanup_incoming EXIT
 check_public() {
   local domestic_public_check=''
   if test "$store_domain" = dsh-store.cn; then
-    domestic_public_check="usage-guide $site_prefix/dsh-store-guide/"
+    # The domestic bundle route is rooted at /dsh-store-guide/ even when the
+    # host-level site prefix is empty or set for another deployment topology.
+    domestic_public_check="usage-guide /dsh-store-guide/"
   fi
   while read -r label path; do
     test -n "$label" || continue
