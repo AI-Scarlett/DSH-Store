@@ -23,24 +23,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "4e91b6664dea2a640f22cf0fe89639001207e97b",
-  "version": "3.0.6",
+  "commit": "d720bf6640f4de2345d50e450dd49eff973fcf73",
+  "version": "3.0.9",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-14T06:30:58.000Z",
-    "observedAt": "2026-11-14T07:07:10.000Z",
+    "updatedAt": "2026-12-13T07:29:45.000Z",
+    "observedAt": "2026-12-13T09:15:41.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-14T07:07:10.000Z",
-      "evidenceUrl": "https://github.com/dhicoc/dsh-theme-mineradio/commit/4e91b6664dea2a640f22cf0fe89639001207e97b",
+      "checkedAt": "2026-12-13T09:15:41.000Z",
+      "evidenceUrl": "https://github.com/dhicoc/dsh-theme-mineradio/commit/d720bf6640f4de2345d50e450dd49eff973fcf73",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,23 +79,23 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "5e545379e5607c35657e55f1ad93725cc2cfefd28bd8699667a80750e8b400bd",
+    "binding": "fe24dadb9c18b7cf52085c8a167c8e4c26ce73a31b3001bfe8256d8b73134a74",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
-    "sourceContract": "unverified",
+    "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "f40e4a10a2ae7f8d8dadbbde3a7a03e9f7d967caf114a14d6a7bbfe46a93efbf"
+    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
   },
   "entryIds": [
     "ui-mineradio"
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: DSH compatibility is not explicitly declared; runtime artifact pattern has targets outside the distributable surface: ./src/*; local module is missing from the distributable surface: lib/types/client/index.d.ts -> ./mineradio.module.css; local module is missing from the distributable surface: lib/types/client/index.d.ts -> ./role-layer.module.css; local module is missing from the distributable surface: lib/types/client/index.d.ts -> ./fonts.module.css; fixed-source scan is incomplete; unobserved capability signals are unknown",
+  "statusReason": "Automatic policy blocked installation: runtime artifact pattern has targets outside the distributable surface: ./src/*; local module is missing from the distributable surface: lib/types/client/index.d.ts -> ./mineradio.module.css; local module is missing from the distributable surface: lib/types/client/index.d.ts -> ./role-layer.module.css; local module is missing from the distributable surface: lib/types/client/index.d.ts -> ./fonts.module.css; fixed-source scan is incomplete; unobserved capability signals are unknown",
   "compatibility": {
-    "dsh": null,
+    "dsh": ">=0.2.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -105,20 +105,14 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.1.7-rc.2": "compatible",
+      "0.1.7-rc.2": "incompatible",
       "0.2.0-rc.1": "incompatible",
       "0.2.0-rc.2": "compatible",
-      "0.2.2-rc.1": "unknown",
-      "0.2.2-rc.2": "unknown",
-      "0.2.2-rc.3": "unknown",
-      "0.2.2-rc.4": "unknown",
-      "0.2.2-rc.5": "unknown",
-      "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown",
+      "0.2.2-rc.3": "compatible",
+      "0.2.3-alpha.2": "compatible",
+      "0.3.0-rc.1": "compatible",
       "0.2.3-alpha.4": "unknown",
-      "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown"
+      "0.3.0-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -187,37 +181,7 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.2-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.2.2-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -229,7 +193,7 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.3-alpha.3": {
+      "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -242,12 +206,6 @@
         "rollback": "unknown"
       },
       "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
