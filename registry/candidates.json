@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-13T04:31:12.890Z",
+    "updatedAt": "2026-12-13T09:52:40.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -42493,9 +42493,9 @@
       "topics": [
         "dsh-plugin"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: DSH compatibility is not explicitly declared; package contains unsupported artifacts requiring review: sign/disable-library-validation.entitlements; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal"
     },
     {
       "id": "jwe24-code-dsh-jev-loop",
