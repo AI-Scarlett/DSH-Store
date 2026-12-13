@@ -25,24 +25,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "61d25fe094695d89e7814a44eeef2458b529ec0c",
-  "version": "0.1.16",
+  "commit": "3188429792c92dd88f45c7f95d4ebbdb736b2fc5",
+  "version": "0.1.17",
   "categories": [
     "tools"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-10T02:22:14.000Z",
-    "observedAt": "2026-12-10T10:47:44.000Z",
+    "updatedAt": "2026-12-13T09:43:18.000Z",
+    "observedAt": "2026-12-13T12:02:35.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-10T10:47:44.000Z",
-      "evidenceUrl": "https://github.com/jiesou/dsh-commandcode-go-provider/commit/61d25fe094695d89e7814a44eeef2458b529ec0c",
+      "checkedAt": "2026-12-13T12:02:35.000Z",
+      "evidenceUrl": "https://github.com/jiesou/dsh-commandcode-go-provider/commit/3188429792c92dd88f45c7f95d4ebbdb736b2fc5",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -81,7 +81,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "5c52e580e3bd015fecbf91e6837825ab1013b14fddea8da4180aeef0e2cb1b02",
+    "binding": "f051d2d4ac0cd4b714353856bb1f849d2b752d83978e47a68b8a8bea90ea136f",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -95,9 +95,9 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime source contains the network permission signal; runtime source contains the credentials permission signal",
+  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime dependencies do not have one unambiguous fixed lockfile for supply-chain review; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.2.0-rc.2 <0.3",
+    "dsh": ">=0.3.0-rc.1 <0.4.0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -107,12 +107,9 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.0-rc.2": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown",
+      "0.3.0-rc.1": "compatible",
       "0.2.3-alpha.4": "unknown",
-      "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown"
+      "0.3.0-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -163,19 +160,7 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.0-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
+      "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -188,12 +173,6 @@
         "rollback": "unknown"
       },
       "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -220,7 +199,9 @@
         "unknown"
       ]
     },
-    "externalDependencies": [],
+    "externalDependencies": [
+      "undici"
+    ],
     "reviewStatus": "automated-scan"
   },
   "risk": {

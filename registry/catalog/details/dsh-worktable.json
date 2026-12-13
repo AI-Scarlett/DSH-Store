@@ -18,24 +18,24 @@
   "manifestPath": "01_content/package.json",
   "installPath": "01_content",
   "updatePolicy": "external-only",
-  "commit": "0f8cd2d5a1a4f67e9607883108e6d881a25367de",
-  "version": "0.6.0",
+  "commit": "4fa4c9ffbcd06486d045c171e50f9f929b1462af",
+  "version": "0.6.1",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-19T18:14:58.000Z",
-    "observedAt": "2026-11-20T02:28:55.000Z",
+    "updatedAt": "2026-12-13T10:32:12.000Z",
+    "observedAt": "2026-12-13T12:02:35.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-20T02:28:55.000Z",
-      "evidenceUrl": "https://github.com/Aisland-SJL/dsh-worktable/commit/0f8cd2d5a1a4f67e9607883108e6d881a25367de",
+      "checkedAt": "2026-12-13T12:02:35.000Z",
+      "evidenceUrl": "https://github.com/Aisland-SJL/dsh-worktable/commit/4fa4c9ffbcd06486d045c171e50f9f929b1462af",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -74,7 +74,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "f9edb41d45abd751b9acb42cc8f4606409dcbe924cd326339f36cc9bf4f9b3db",
+    "binding": "3adbadd378aa74d3812d65f31a77dc3f74b348f14d1019bf6dc466b91378c173",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -90,7 +90,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": "0.2.0-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.5",
+    "dsh": "0.2.0-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.5 || 0.3.0-rc.1",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -105,14 +105,9 @@
       "0.2.1-rc.5": "compatible",
       "0.2.2-rc.1": "compatible",
       "0.2.2-rc.5": "compatible",
-      "0.2.2-rc.3": "unknown",
-      "0.2.2-rc.4": "unknown",
-      "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown",
+      "0.3.0-rc.1": "compatible",
       "0.2.3-alpha.4": "unknown",
-      "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown"
+      "0.3.0-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -193,31 +188,7 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.2-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
+      "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -230,12 +201,6 @@
         "rollback": "unknown"
       },
       "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
