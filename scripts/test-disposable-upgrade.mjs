@@ -1,4 +1,5 @@
 import { execFile, spawn } from 'node:child_process'
+import { request as httpRequest } from 'node:http'
 import { mkdtemp, rm, mkdir, readFile } from 'node:fs/promises'
 import { join, resolve, dirname } from 'node:path'
 import { createServer } from 'node:net'
@@ -59,18 +60,49 @@ try {
     child.once('exit', code => { clearTimeout(timer); reject(new Error(`startup-exited-${code}`)) })
   })
   const base = `http://127.0.0.1:${port}`
-  const request = (path, cookie, method = 'POST') => fetch(base + path, { method, headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, ...(method === 'POST' ? { body: '{}' } : {}), signal: AbortSignal.timeout(60000) })
+  const authorityHost = new URL(launch).host
+  // Fetch forbids overriding Host and silently rewrites it to the socket URL,
+  // which is invalid when the signed DSH cookie is audience-bound to the
+  // printed launch URL's authority. Use Node's HTTP client to preserve Host.
+  const request = (path, cookie, method = 'POST') => new Promise((resolveRequest, rejectRequest) => {
+    const request = httpRequest({ hostname: '127.0.0.1', port, path, method, headers: {
+      host: authorityHost,
+      'content-type': 'application/json',
+      ...(cookie ? { cookie } : {}),
+      ...(method === 'POST' ? { 'content-length': '2' } : {}),
+    }, timeout: 60000 }, response => {
+      const chunks = []
+      response.on('data', chunk => chunks.push(chunk))
+      response.on('end', () => resolveRequest({ status: response.statusCode, headers: response.headers, json: async () => JSON.parse(Buffer.concat(chunks).toString('utf8')) }))
+    })
+    request.on('timeout', () => request.destroy(new Error('request-timeout')))
+    request.on('error', rejectRequest)
+    if (method === 'POST') request.end('{}')
+    else request.end()
+  })
   const denied = await request('/api2/dsh-safe-plugin-manager/runtime'); assert.equal(denied.status, 401)
-  const login = await fetch(launch, { redirect: 'manual', signal: AbortSignal.timeout(10000) })
-  assert.ok([302, 303].includes(login.status))
-  const cookie = login.headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
+  // The printed application URL has already exchanged the root launch token
+  // for the session cookie in the browser. API tests must use the authenticated
+  // /connect exchange, not the index URL (which intentionally no longer mints a
+  // cookie by replaying a root query token).
+  const connectUrl = new URL('/connect', launch)
+  connectUrl.searchParams.set('token', new URL(launch).searchParams.get('token') ?? '')
+  const login = await fetch(connectUrl, { redirect: 'manual', headers: { host: new URL(launch).host }, signal: AbortSignal.timeout(10000) })
+  assert.equal(login.status, 302)
+  const cookies = login.headers.getSetCookie().map(value => value.split(';')[0])
+  assert.equal(cookies.length, 1, 'connect must issue exactly one session cookie')
+  const cookie = cookies.join('; ')
   let runtime
   for (let attempt=0; attempt<15; attempt++) {
     const res = await request('/api2/dsh-safe-plugin-manager/runtime', cookie)
     if (res.status === 200) { runtime = await res.json(); break }
+    if (res.status >= 400) {
+      const failure = await res.json().catch(() => null)
+      throw new Error(`runtime route rejected authenticated request: HTTP ${res.status} (${failure?.error?.code ?? 'unknown'})`)
+    }
     await new Promise(done => setTimeout(done, 500))
   }
-  assert.equal(runtime?.ok, true); assert.equal(runtime.value.profile, 'web'); assert.ok(runtime.value.bootId)
+  assert.equal(runtime?.ok, true, 'runtime endpoint must return a successful envelope'); assert.equal(runtime.value.profile, 'web'); assert.ok(runtime.value.bootId)
   const inventory = await request('/api2/dsh-safe-plugin-manager/inventory', cookie); assert.equal(inventory.status, 200)
   const data = await inventory.json(); assert.ok(data.value.plugins.some(item => item.packageName === 'dsh-safe-plugin-manager'))
   const operations = await request('/api2/dsh-safe-plugin-manager/operations', cookie, 'GET'); assert.equal(operations.status, 200)

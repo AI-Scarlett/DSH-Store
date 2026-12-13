@@ -193,10 +193,11 @@ test('automatic policy runs every eight hours and fails closed on permission or 
 
 test('scheduled automation uses a policy PR and never executes third-party package code', async () => {
   const reviewSource = await read('src/fixed-source-review.mjs')
-  const [workflow, source, verifier] = await Promise.all([
+  const [workflow, source, verifier, runtimeTest] = await Promise.all([
     read('.github/workflows/catalog-automation.yml'),
     read('scripts/automate-catalog.mjs'),
     read('scripts/verify-marketplace-public.mjs'),
+    read('scripts/test-disposable-upgrade.mjs'),
   ])
   assert.match(workflow, /cron: "5 \*\/8 \* \* \*"/)
   assert.match(workflow, /pull-requests: write/)
@@ -218,6 +219,7 @@ test('scheduled automation uses a policy PR and never executes third-party packa
   assert.match(verifier, /pagesStale: false/)
   assert.match(verifier, /report\.pagesStale = !pagesMatchesMain/)
   assert.match(verifier, /report\.pagesStale = true/)
+  assert.match(runtimeTest, /new URL\('\/connect', launch\)/)
   assert.match(workflow, /gh run watch "\$pages_run_id" --exit-status/)
   assert.match(workflow, /CATALOG_BRANCH="\$branch" node scripts\/create-catalog-commit\.mjs/)
   assert.match(workflow, /--match-head-commit "\$commit_oid"/)
