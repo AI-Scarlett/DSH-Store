@@ -12,7 +12,7 @@ test('client peer declarations match the official Host pre-install contract', as
   assert.ok(!clients.includes('@deepseek-ai/dsh-client-runtime'),
     'the standalone dsh-client-runtime line stopped publishing after 0.1.1-rc.2')
   assert.equal(manifest.peerDependencies['@deepseek-ai/dsh-client-runtime'], undefined)
-  for (const release of ['0.2.1-alpha.1', '0.2.1-alpha.2', '0.2.1-alpha.3', '0.2.1-alpha.4', '0.2.1-alpha.5', '0.2.1-rc.1', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.4', '0.2.2-rc.5']) {
+  for (const release of ['0.2.1-alpha.1', '0.2.1-alpha.2', '0.2.1-alpha.3', '0.2.1-alpha.4', '0.2.1-alpha.5', '0.2.1-rc.1', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.4', '0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1']) {
     assert.ok(manifest.peerDependencies[remotes].split(' || ').includes(release),
       `the remote service provider must explicitly support published ${release}`)
   }
@@ -30,7 +30,7 @@ test('client peer declarations match the official Host pre-install contract', as
 test('every declared client dependency publishes every version its peer range names', async () => {
   const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   const fixture = JSON.parse(await readFile(new URL('fixtures/official-client-packages.json', import.meta.url), 'utf8'))
-  const latestThree = ['0.2.2-rc.3', '0.2.2-rc.4', '0.2.2-rc.5']
+  const latestThree = ['0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1']
   for (const name of manifest.dsh.client.inject) {
     const published = new Set(fixture.packages[name])
     assert.ok(published.size > 0, `${name} must be a known official client package`)
@@ -61,12 +61,23 @@ test('the remote service the client injects is provided by a declared package', 
   assert.equal(fixture.serviceProviders['remote.pluginManager'].package, '@deepseek-ai/dsh-api-remotes')
 })
 
+test('Host Connection authentication dependency is declared and actually injected', async () => {
+  const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+  const patch = await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
+  const host = await readFile(new URL('../src/index.mjs', import.meta.url), 'utf8')
+  const fixture = JSON.parse(await readFile(new URL('fixtures/official-client-packages.json', import.meta.url), 'utf8'))
+  assert.equal(manifest.peerDependencies['@deepseek-ai/dsh-client-connection'], '0.3.0-rc.1')
+  assert.ok(fixture.packages['@deepseek-ai/dsh-client-connection'].includes('0.3.0-rc.1'))
+  assert.match(patch, /inject:\s*\n\s*- connection\s*\n\s*- connection\.authentication/)
+  assert.match(host, /export const inject = \['connection', 'connection\.authentication'\]/)
+})
+
 test('RC support is exact across the host and published UI peers without future prerelease claims', async () => {
   const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   const uiClients = manifest.dsh.client.inject
   for (const range of [manifest.dsh.compatibility.dsh, manifest.engines.dsh,
     ...uiClients.map(name => manifest.peerDependencies[name])]) {
-    for (const release of ['0.2.1-rc.1', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.4', '0.2.2-rc.5']) assert.ok(range.split(' || ').includes(release))
+    for (const release of ['0.2.1-rc.1', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.4', '0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1']) assert.ok(range.split(' || ').includes(release))
     assert.ok(!range.includes('*'))
     assert.ok(!range.split(' || ').some(part => /^>=0\.2\./.test(part)))
   }

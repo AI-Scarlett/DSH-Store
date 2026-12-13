@@ -15,7 +15,7 @@ import { createDshVersionService } from './dsh-version.mjs'
 import { isAbsolute, join } from 'node:path'
 
 export const name = 'dsh-safe-plugin-manager'
-export const inject = []
+export const inject = ['connection', 'connection.authentication']
 
 function normalizeConfig(config = {}) {
   return {

@@ -14,6 +14,7 @@ import {
   handleExecuteRequest, handleGuardianExecuteRequest, handleGuardianPlanRequest,
   handleGuardianRequest, handleInventoryRequest, handlePlanRequest,
   handleRestartExecuteRequest, handleRestartPlanRequest, handleRuntimeRequest,
+  registerManagerRoutes,
 } from '../src/panel.mjs'
 
 function request(body = {}, intent = null) {
@@ -69,6 +70,38 @@ test('Desktop rejects every Store write endpoint before calling a mutation servi
     assert.equal(res.status, 409)
     assert.equal(JSON.parse(res.body).error.code, 'DESKTOP_MUTATION_UNSUPPORTED')
   }
+})
+
+test('Host Connection admission fails closed and admits authorized Web routes', async () => {
+  const deniedRoutes = []
+  let deniedCalls = 0
+  registerManagerRoutes({ register: route => deniedRoutes.push(route) }, {
+    defaultProfile: 'web', connection: { admit: request => { deniedCalls += 1; assert.equal(request.headers.cookie, 'fixture'); return { rejection: 401 } } },
+  })
+  const deniedResponse = response()
+  await deniedRoutes.find(route => route.path === '/api2/dsh-safe-plugin-manager/runtime').handler({ method: 'POST', headers: { cookie: 'fixture' } }, deniedResponse)
+  assert.equal(deniedResponse.status, 401)
+  assert.equal(JSON.parse(deniedResponse.body).error.code, 'AUTHENTICATION_REQUIRED')
+  assert.equal(deniedCalls, 1)
+
+  const admittedRoutes = []
+  registerManagerRoutes({ register: route => admittedRoutes.push(route) }, {
+    defaultProfile: 'web', runtimeStatus: createRuntimeStatus({ profile: 'web' }),
+    connection: { admit: () => ({ peer: { principal: { kind: 'owner' } } }) },
+  })
+  const admittedResponse = response()
+  const admittedRequest = request()
+  admittedRequest.socket = { remoteAddress: '127.0.0.1' }
+  await admittedRoutes.find(route => route.path === '/api2/dsh-safe-plugin-manager/runtime').handler(admittedRequest, admittedResponse)
+  assert.equal(admittedResponse.status, 200)
+  assert.equal(JSON.parse(admittedResponse.body).value.profile, 'web')
+
+  const unavailableRoutes = []
+  registerManagerRoutes({ register: route => unavailableRoutes.push(route) }, { defaultProfile: 'web' })
+  const unavailable = response()
+  await unavailableRoutes.find(route => route.path === '/api2/dsh-safe-plugin-manager/runtime').handler({ method: 'POST', headers: {} }, unavailable)
+  assert.equal(unavailable.status, 503)
+  assert.equal(JSON.parse(unavailable.body).error.code, 'AUTHORITY_UNAVAILABLE')
 })
 
 test('Desktop inventory reads its own Profile and refuses a forged Web Profile', async () => {

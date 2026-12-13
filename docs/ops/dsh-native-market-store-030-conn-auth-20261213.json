@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "type": "dsh-native-market-upgrade",
+  "planId": "dsh-native-market-store-030-conn-auth-20261213",
+  "planFile": "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json",
+  "createdAt": "2026-12-13T22:36:00Z",
+  "baseCommit": "941d5cea885c927b1dbfde8bb553ee02415403b7",
+  "scope": [
+    ".github/workflows/registry.yml",
+    "README.md",
+    "SECURITY.md",
+    "cordis.patch.yml",
+    "deploy/setup-model-service.sh",
+    "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json",
+    "package.json",
+    "src/index.mjs",
+    "src/panel.mjs",
+    "test/contracts.test.mjs",
+    "test/desktop-compat.test.mjs",
+    "test/discovery.test.mjs",
+    "test/fixtures/official-client-packages.json",
+    "test/manager-auth.test.mjs",
+    "test/upgrade-matrix.test.mjs"
+  ],
+  "preconditions": {
+    ".github/workflows/registry.yml": "2e46bfa6f833dcef097fefe4425a1feb980c5233efa29a06b814d6e0618c102b",
+    "README.md": "2bc13d8901d76bae582fb958ba74307e90304526728b73d686a35032b55a7ec5",
+    "SECURITY.md": "de511e3dd8adc715d2feb23bca85a6e77274339ffdade5cc871f874e991cdb97",
+    "cordis.patch.yml": "5262cac893356db84aaf1c8a2a4af1dc8f0fc9f20efb982d102b3fa6724ce083",
+    "deploy/setup-model-service.sh": "9574b35ef005c920d24c3b72d333f6ec490aca35bb4b4561f806be6133a4b29a",
+    "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json": null,
+    "package.json": "86d96222c82f5507214c086e137855988e7e9c5be08895706bf1c85a76f39330",
+    "src/index.mjs": "d5e16f4b2777b1b4441f637596f4085795de9a54813faeb57f613644d65ce6b9",
+    "src/panel.mjs": "b0b4fe2d0f3da2938136c56234aa34138a997ff3b1350cc8c65867efd59461cd",
+    "test/contracts.test.mjs": "aa228570f626fb85c83a5a8a1f7b643d8c6a81a1f8af1306c4d4bab53e2f4909",
+    "test/desktop-compat.test.mjs": "11f62b8ab723e5ecb3f749f744144db7e5188282c13fbc2ed4ea7931a14334a9",
+    "test/discovery.test.mjs": "bfe367cb1f3f127cd99084159f6727f8ed38457122cc3ab5220b2686c9fcdf2b",
+    "test/fixtures/official-client-packages.json": "4144e19ebf3b89a52d98c42a630b86f1cd3115db82854f6145a6f9f8f9f5af69",
+    "test/manager-auth.test.mjs": "6a9dd141ddffd55d24dc2233f5f745573f7c617f6644f834ce0f17d56f59bef4",
+    "test/upgrade-matrix.test.mjs": "66c10e34b99269fc94aff9d5fbec65d5ab3f2011ba00bc148e1ba2fa924be6b2"
+  },
+  "postconditions": {
+    ".github/workflows/registry.yml": "2e46bfa6f833dcef097fefe4425a1feb980c5233efa29a06b814d6e0618c102b",
+    "README.md": "b88d27970024f679bb150be39345f484d10c98b9bb92ef3664ebbba647a62f07",
+    "SECURITY.md": "828c7edeb33adbd890bb40afa9a0909636382ff2b9dbb60b8aaf12e64599fa5a",
+    "cordis.patch.yml": "1651224daaeeb8158f7d3d22c2baf9eacf74f68d909dab8bc69af1c62036a23b",
+    "deploy/setup-model-service.sh": "5203ee0265b0df3d13c44ad4be447fc8c804353bf017d18193576ef0301d117f",
+    "package.json": "34893220e6be0e5dd17ac34ad39ea985df7082a3fcdabf68b5b1cc2c4240fcad",
+    "src/index.mjs": "fdf857dbb79f6aa4f5fe5a5d208affc9aac3d5f11d37d8decd10451993cdea33",
+    "src/panel.mjs": "7a7f672208145bbbdf9a412f9e87770b7570e254cf639f40d1bec8f813da486d",
+    "test/contracts.test.mjs": "b371a683dbf0cddc715ec527166f80b1c6b212ef590bdb3750c952d9bcc01236",
+    "test/desktop-compat.test.mjs": "7ca15c6756eb766cc3423443e2e9ed2ac0cfbd08eb76aed6fb4137fa189fe576",
+    "test/discovery.test.mjs": "ae546ed9be98915e190ab68420e761efec39322010d0f89daa17fb7afc840a80",
+    "test/fixtures/official-client-packages.json": "8a767ff8de50d7a32d92e2b4e82b36f73086528b4b360b81537c96e16bbd6bb2",
+    "test/manager-auth.test.mjs": "56fb7f1057afa90ff4322c1579b4c8b5b86e8c76dbb474725a2f9c4f9a6c8cb0",
+    "test/upgrade-matrix.test.mjs": "2be3f29930aef14093fa61f39cd82ee4ebbd74052e73c1db2743c8ca6d45563a"
+  },
+  "authorization": {
+    "source": "direct-user-request",
+    "request": "继续修复 DSH Store 与当前 DSH 版本不兼容导致商城不可用、异常退出及配置受损风险；先修复和隔离验收，真实 Profile 更新需单独确认。",
+    "githubWriteCredential": "short-lived-token-required",
+    "publication": "auditable-ci-checked-pull-request-only"
+  },
+  "objective": "修复 DSH Store 0.9.50 在 DSH 0.3.0-rc.1 下 Connection 授权 API 调用与 Host 服务注入不匹配的问题；声明已通过的精确兼容版本；保持 fail-closed 鉴权和真实 Profile 不变。",
+  "change": {
+    "packageVersion": "0.9.50",
+    "testedDshWindow": [
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
+    ],
+    "compatibility": {
+      "0.2.3-alpha.4": "unknown",
+      "0.3.0-alpha.1": "unknown",
+      "0.3.0-rc.1": "compatible"
+    },
+    "targetDshRelease": "0.3.0-rc.1",
+    "rootCause": "旧 Store 路由使用已移除的 requestRejection API；迁移到官方 connection.admit 后还必须注入 connection 与 connection.authentication。",
+    "runtimeEvidence": "官方 CLI disposable E3: install, dump-config, startup, unauthenticated 401, authenticated runtime/inventory/activation, cross-origin 403, journal, uninstall and exact fixture composition restoration passed.",
+    "nonGoals": "不修改真实 Profile、不重启、不改 DSH 核心、不发布 Catalog、不声明 rollback 或真实 Desktop UI 已验证。"
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "expected": "REGISTRY_OK and full test suite passes"
+    },
+    {
+      "argv": [
+        "DSH_VERSION=0.3.0-rc.1",
+        "node scripts/test-disposable-upgrade.mjs",
+        "<official DSH CLI>"
+      ],
+      "expected": "E3 disposable Store install/start/API/uninstall and exact fixture restoration pass"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "expected": "exit 0"
+    }
+  ],
+  "gates": [
+    "Plan base remains ancestor and all scoped preconditions are current.",
+    "Compatibility exact declarations cover the live latest-three window; only 0.3.0-rc.1 is compatible, untested releases remain unknown.",
+    "No real DSH_HOME/Profile paths are written by acceptance tests.",
+    "Source merge, Catalog pin and real Profile update remain independent gates."
+  ],
+  "rollback": {
+    "source": "Revert via CI-checked PR; do not reset Catalog/contact ledgers.",
+    "profile": "No real Profile mutation is part of source plan."
+  },
+  "healthCheck": "Full npm run check and disposable DSH 0.3.0-rc.1 acceptance pass; real Profile files remain unchanged.",
+  "verification": {
+    "sourceChecks": {
+      "npmRunCheck": "passed",
+      "fullTests": "702/702 passed",
+      "disposableE3": "passed",
+      "gitDiffCheck": "passed"
+    },
+    "latestThree": [
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
+    ],
+    "sourceHead": "941d5cea885c927b1dbfde8bb553ee02415403b7",
+    "sourcePublished": false,
+    "catalogPin": "0.9.50 at previous commit; unchanged",
+    "realProfile": "unchanged"
+  }
+}

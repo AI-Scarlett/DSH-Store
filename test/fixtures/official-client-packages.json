@@ -2,9 +2,10 @@
   "schemaVersion": 1,
   "id": "official-client-packages",
   "authority": "npm-registry-published-versions",
-  "resolvedAt": "2026-11-20",
+  "resolvedAt": "2026-12-13",
   "note": "Published version sets of the official @deepseek-ai client packages this bundle declares. Resolved from the npm registry, not from memory, and re-verified whenever the official latest-three window changes.",
   "packages": {
+    "@deepseek-ai/dsh-client-connection": ["0.3.0-rc.1"],
     "@deepseek-ai/dsh-api-remotes": [
       "0.0.1-rc.5",
       "0.1.0-rc.6",
@@ -47,7 +48,10 @@
       "0.2.2-rc.2",
       "0.2.2-rc.3",
       "0.2.2-rc.4",
-      "0.2.2-rc.5"
+      "0.2.2-rc.5",
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
     ],
     "@deepseek-ai/dsh-client-ui-primitives": [
       "0.0.1-rc.5",
@@ -91,7 +95,10 @@
       "0.2.2-rc.2",
       "0.2.2-rc.3",
       "0.2.2-rc.4",
-      "0.2.2-rc.5"
+      "0.2.2-rc.5",
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
     ],
     "@deepseek-ai/dsh-client-ui-slots": [
       "0.0.1-rc.5",
@@ -135,7 +142,10 @@
       "0.2.2-rc.2",
       "0.2.2-rc.3",
       "0.2.2-rc.4",
-      "0.2.2-rc.5"
+      "0.2.2-rc.5",
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
     ],
     "@deepseek-ai/dsh-client-ui-settings": [
       "0.0.1-rc.5",
@@ -179,7 +189,10 @@
       "0.2.2-rc.2",
       "0.2.2-rc.3",
       "0.2.2-rc.4",
-      "0.2.2-rc.5"
+      "0.2.2-rc.5",
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
     ],
     "@deepseek-ai/dsh-client-ui-layout": [
       "0.0.1-rc.5",
@@ -223,7 +236,10 @@
       "0.2.2-rc.2",
       "0.2.2-rc.3",
       "0.2.2-rc.4",
-      "0.2.2-rc.5"
+      "0.2.2-rc.5",
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
     ],
     "@deepseek-ai/dsh-client-ui-sidebar": [
       "0.0.1-rc.5",
@@ -267,7 +283,10 @@
       "0.2.2-rc.2",
       "0.2.2-rc.3",
       "0.2.2-rc.4",
-      "0.2.2-rc.5"
+      "0.2.2-rc.5",
+      "0.2.3-alpha.4",
+      "0.3.0-alpha.1",
+      "0.3.0-rc.1"
     ],
     "@deepseek-ai/dsh-client-runtime": [
       "0.0.1-rc.1",
@@ -301,6 +320,10 @@
       "package": null,
       "seed": "react",
       "evidence": "The official @deepseek-ai/dsh-client-ui-plugin-manager@0.2.2-rc.1 client declares react as an external module dependency rather than an injected service. The web frontend seed table publishes react, react/jsx-runtime, react-dom and react-dom/client as platform seed modules."
+    },
+    "connection": {
+      "package": "@deepseek-ai/dsh-client-connection",
+      "evidence": "DSH 0.3.0-rc.1 Connection exposes HostConnectionService.admit(request), and the Host manager injects connection.authentication before invoking admit."
     }
   },
   "platformSeedModules": [
