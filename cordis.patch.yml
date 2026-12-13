@@ -3,6 +3,9 @@
 - insert:
     - id: dsh-safe-plugin-manager
       name: dsh-safe-plugin-manager
+      inject:
+        - connection
+        - connection.authentication
       config:
         defaultProfile: web
         mutationsEnabled: true

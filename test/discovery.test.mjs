@@ -322,6 +322,7 @@ test('manager routes publish the directory route under its documented path', asy
   try {
     const routes = []
     registerManagerRoutes({ register: route => routes.push(route) }, {
+      connection: { admit: () => ({ peer: {} }) },
       discoveryService: createDiscoveryService({ dshHome: root, fetchImpl: async () => jsonResponse(document()) }),
     })
     const route = routes.find(item => item.path === DIRECTORY_ROUTE_PATH)

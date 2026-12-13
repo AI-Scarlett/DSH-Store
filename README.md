@@ -1,4 +1,6 @@
 # DSH STORE | DeepSeek Harness Plugin Marketplace
+
+> DSH Store 0.9.50 has a tested Host compatibility repair for DSH 0.3.0-rc.1: its authenticated Web API now injects the official `connection` and `connection.authentication` services and uses `connection.admit()`. Disposable official-CLI install/start/API/uninstall and exact fixture restoration passed. Rollback and real Desktop UI/Profile acceptance remain unknown; no real Profile has been changed.
 <img width="900" height="383" alt="cover_dsh_plugin_market_900x383" src="https://github.com/user-attachments/assets/2b03ff48-a39b-427d-87c1-62190560a496" />
 
 DSH STORE is a third-party DeepSeek Harness (DSH) plugin marketplace and guarded lifecycle manager. It is the canonical project behind [dsh.store](https://dsh.store/), where users discover plugins, inspect pinned sources and permissions, and follow a recoverable access path.

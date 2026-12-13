@@ -393,21 +393,28 @@ function authenticated(options, handler) {
 
     // Compatibility for older Host contracts that invoke the handler with only
     // (request, response). A missing or failed authority remains fail-closed.
+    if (typeof options.connection?.admit !== 'function') {
+      return sendJson(res, 503, { ok: false, error: { code: 'AUTHORITY_UNAVAILABLE', message: 'DSH authentication is unavailable' } })
+    }
+    let decision
     try {
-      if (typeof options.connection?.requestRejection === 'function') {
-        const rejection = await options.connection.requestRejection(req)
-        if (rejection === undefined) return handler(req, res)
-        const status = rejection === 401 || rejection === 403 ? rejection : 503
-        sendJson(res, status, { ok: false, error: {
-          code: status === 503 ? 'AUTHORITY_UNAVAILABLE' : 'AUTHENTICATION_REQUIRED',
-          message: status === 503 ? 'DSH authentication is unavailable' : 'DSH browser authentication required',
-        } })
-        return
-      }
-    } catch { /* Missing or failed legacy authority never permits a request. */ }
-    sendJson(res, 401, { ok: false, error: {
-      code: 'AUTHENTICATION_REQUIRED', message: 'DSH browser authentication required',
-    } })
+      decision = options.connection.admit({ method: req.method, url: req.url, headers: req.headers, remoteAddress: req.socket?.remoteAddress })
+    } catch { /* Missing or failed authority never permits a request. */ }
+    if (!decision || typeof decision !== 'object') {
+      return sendJson(res, 503, { ok: false, error: { code: 'AUTHORITY_UNAVAILABLE', message: 'DSH authentication is unavailable' } })
+    }
+    if (Object.hasOwn(decision, 'rejection')) {
+      const status = decision.rejection === 401 || decision.rejection === 403 ? decision.rejection : 503
+      sendJson(res, status, { ok: false, error: {
+        code: status === 503 ? 'AUTHORITY_UNAVAILABLE' : 'AUTHENTICATION_REQUIRED',
+        message: status === 503 ? 'DSH authentication is unavailable' : 'DSH browser authentication required',
+      } })
+      return
+    }
+    if (!decision.peer || typeof decision.peer !== 'object') {
+      return sendJson(res, 503, { ok: false, error: { code: 'AUTHORITY_UNAVAILABLE', message: 'DSH authentication is unavailable' } })
+    }
+    return handler(req, res, decision.peer)
   }
 }
 
