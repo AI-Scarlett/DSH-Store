@@ -23,7 +23,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "cbfdff33d2f191bd401b621aa668e1bd642e8023",
+  "commit": "3c5856c8e516e5c571b60a09bc087cf1fcc88039",
   "version": "0.6.44",
   "categories": [
     "tools"
@@ -31,16 +31,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-13T16:24:22.000Z",
-    "observedAt": "2026-12-13T18:23:55.000Z",
+    "updatedAt": "2026-12-14T13:52:47.000Z",
+    "observedAt": "2026-12-14T17:34:36.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-13T18:23:55.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-checkpoint-rewind/commit/cbfdff33d2f191bd401b621aa668e1bd642e8023",
+      "checkedAt": "2026-12-14T17:34:36.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-checkpoint-rewind/commit/3c5856c8e516e5c571b60a09bc087cf1fcc88039",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,7 +79,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "3a9070fc7a34a44ed8865cf2589dfc90d01128a9d453f2efd999e5bd49ef3e60",
+    "binding": "b59bd44c70b37565912449be1260bf3a30b22f91436b3763b13b8abc9064d4d4",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -95,7 +95,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime dependencies do not have one unambiguous fixed lockfile for supply-chain review; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
+    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -105,7 +105,6 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.3-alpha.4": "unknown",
       "0.3.0-alpha.1": "unknown",
       "0.3.0-rc.1": "unknown",
       "0.3.0-rc.2": "unknown"
@@ -154,12 +153,6 @@
         "rollback": "unknown"
       },
       "0.1.2-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.4": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
