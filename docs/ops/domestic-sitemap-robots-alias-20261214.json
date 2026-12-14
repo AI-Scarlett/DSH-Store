@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "type": "production-nginx-metadata-alias-repair",
+  "planId": "domestic-sitemap-robots-alias-20261214",
+  "createdAt": "2026-12-14T13:40:00+08:00",
+  "status": "planned-awaiting-ci-checked-pull-request",
+  "repository": "AI-Scarlett/DSH-Store",
+  "sourceBranch": "fix/domestic-sitemap-robots-route-20261214",
+  "baseCommit": "e5db36fa40608b34bbb2cfacb7979f6b4c886b5c",
+  "existingRoutePlan": "docs/ops/domestic-articles-nginx-route-20261213.json",
+  "existingRoutePR": 2398,
+  "sitemapVerifierPR": 2401,
+  "authorization": {
+    "source": "direct-user-request-to-fix-domestic-watchdog-and-publish-the-current-store",
+    "productionMutation": "existing-direct-user-publish-request",
+    "sourceChangePath": "audit-and-exact-head-CI-checked-PR-before-server-config-change",
+    "prMergeDoesNotImplyProductionDeployment": true
+  },
+  "sourceScope": [
+    "deploy/dsh-store.cn-metadata-aliases.conf",
+    "test/dsh-store-cn-metadata-aliases.test.mjs",
+    "docs/ops/domestic-sitemap-robots-alias-20261214.json"
+  ],
+  "baseFileHashes": {
+    "deploy/dsh-store.cn-metadata-aliases.conf": null,
+    "test/dsh-store-cn-metadata-aliases.test.mjs": null,
+    "docs/ops/domestic-sitemap-robots-alias-20261214.json": null
+  },
+  "production": {
+    "serverId": "dsh-store-cn-814823065",
+    "domain": "dsh-store.cn",
+    "configPath": "/etc/nginx/sites-available/dsh-store.cn.conf",
+    "configSha256": "a8608279cf17bf00a337702acc35c3f952f48a98b3ee6b8842240d5a0c7af3c4",
+    "enabledConfigRealPath": "/etc/nginx/sites-available/dsh-store.cn.conf",
+    "configMode": "0644 root:root",
+    "configBackup": "/opt/dsh-store-cn/backups/domestic-articles-route-20261213-before/dsh-store.cn.conf",
+    "configBackupSha256": "32322a6bc1ce6b11d3d3b8ed45a5c20bc4a30f4c35f576b64029d16d1c7a9a7f",
+    "additionalBackup": "/opt/dsh-store-cn/backups/domestic-sitemap-robots-alias-20261214-before/dsh-store.cn.conf",
+    "additionalBackupPrecondition": "absent",
+    "currentRelease": "/opt/dsh-store-cn/releases/20261124T004930Z-pages-42a55fb0a7ad",
+    "releaseManifestSha256": "ba873bbf7e133d7ba6d43da25ce33b89c5eca5f4f2ed1de0ba7e2bf6188396ce",
+    "refreshHelperSha256": "f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14",
+    "timer": "dsh-store-refresh@domestic.timer",
+    "timerState": "inactive temporarily, enabled"
+  },
+  "evidence": {
+    "productionNginxRoot": "/opt/dsh-store-cn/local-site/current/marketplace",
+    "PagesReleaseRobotsSha256": "8fd61f74abbcc24d6376d31dff3cd419b2f18419347624a85a448b7b8b2700c2",
+    "publicRobotsSha256": "03c8fd594544b46bf1230933846b7970e835c30d474a973654d7354d340c61d0",
+    "PagesReleaseRootSitemapSha256": "d0965cf70e1daec95a9a190e6c25d88b0ac14bc4dcd70af329a662d103f13e03",
+    "publicRootSitemapSha256": "d0965cf70e1daec95a9a190e6c25d88b0ac14bc4dcd70af329a662d103f13e03",
+    "robotsDifference": "Public robots.txt comes from old local-site release and lacks Sitemap: https://dsh-store.cn/articles/sitemap.xml.",
+    "refresh": "The candidate passed DSH_STORE_CANDIDATE_OK and SERVER_ARTICLES_OK then rolled back after the origin read of /robots.txt failed the article-sitemap discovery check.",
+    "rootSitemap": "14 <loc> values, zero URLs under /articles/; the separate article sitemap has 13 <loc> values (index plus 12 articles)."
+  },
+  "exactAliases": [
+    "location = /robots.txt { alias /opt/dsh-store-cn/current/marketplace/robots.txt; default_type text/plain; }",
+    "location = /sitemap.xml { alias /opt/dsh-store-cn/current/marketplace/sitemap.xml; default_type application/xml; }"
+  ],
+  "deployment": {
+    "preflight": [
+      "The production config real path/hash, server ID, strict SSH host key, current release/manifest, helper SHA, Nginx, enabled article aliases and timer enabled state match the plan.",
+      "The backup path is absent and no robots/sitemap aliases have been concurrently added.",
+      "There is no running domestic refresher; keep timer inactive until one controlled refresh succeeds."
+    ],
+    "apply": "Only after this PR passes exact-head CI and merges, create the exact absent backup, write a same-directory root:root 0644 candidate config inserting exactly these aliases before the generic static location, run nginx -t, verify the candidate hash equals the planned postimage, atomically rename, run nginx -t and reload nginx. Roll back the config if any gate fails.",
+    "then": "Run the existing dsh-store-refresh@domestic.service once with the merged helper f59a3bc1071f5ac337578a3238cf9f3877fb8; it uses Pages-first with fixed-source Raw transport fallback and validates every file against the Pages manifest before switching current.",
+    "success": "Require unit success; current release sourceCommit is exact Pages source; all files pass SHA-256/size; 12 article details, article index and sitemap pass; public robots and root sitemap hashes equal the Pages artifacts.",
+    "rollback": "The refresh service preserves the existing current symlink on failure; restore the exact Nginx backup atomically if nginx validation, reload or public routes fail. Keep all failed release backups."
+  },
+  "gates": [
+    "Test exact two Nginx aliases, source target paths, route specificity, and no unintended location changes.",
+    "npm run check and git diff --check pass.",
+    "All required checks pass on the PR's exact head before production edits.",
+    "Capture hash and enabled-path preconditions immediately before applying the merged config.",
+    "nginx -t, reload, /robots.txt, /sitemap.xml and all article routes pass before the controlled refresh.",
+    "After refresh, compare public robots and root sitemap hashes to the Pages release manifest and verify watchdog readback."
+  ]
+}
