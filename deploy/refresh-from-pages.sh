@@ -438,20 +438,17 @@ download_artifact() {
     "$pages_base/${pages_path_prefix}$path" -o "$candidate/$path"; then
     return 0
   fi
+  # Pages and Raw carry the same immutable main source tree. This is only a
+  # transport fallback: the already-pinned Pages release manifest remains the
+  # authority, and the final full-file size/SHA-256 gate rejects any mismatch.
+  # Limit fallback to ordinary content files, never the source authority itself.
   case "$path" in
-    registry/catalog.json|registry/catalog-index.json)
-      # These two source files are also available at the exact Commit. Keep the
-      # Pages manifest as the authority and let the final hash gate reject any
-      # raw response that differs from the signed public artifact.
-      rm -f -- "$candidate/$path"
-      curl -4 --http1.1 --compressed -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors --retry-delay 2 \
-        "https://raw.githubusercontent.com/AI-Scarlett/DSH-Store/$source_sha/$path" -o "$candidate/$path"
-      printf 'DSH_STORE_REFRESH_RAW_FALLBACK path=%s source=%s\n' "$path" "$source_sha"
-      ;;
-    *)
-      return 1
-      ;;
+    release-manifest.json|*.lock|../*|/*) return 1 ;;
   esac
+  rm -f -- "$candidate/$path"
+  curl -4 --http1.1 --compressed -fsSL --connect-timeout 10 --max-time 180 --retry 5 --retry-all-errors --retry-delay 2 \
+    "https://raw.githubusercontent.com/AI-Scarlett/DSH-Store/$source_sha/$path" -o "$candidate/$path"
+  printf 'DSH_STORE_REFRESH_RAW_FALLBACK path=%s source=%s\n' "$path" "$source_sha"
 }
 
 export pages_base pages_path_prefix candidate source_sha

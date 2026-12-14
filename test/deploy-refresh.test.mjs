@@ -61,6 +61,21 @@ test('production refresher obtains the server article builder from the pinned Gi
   assert.match(script, /DSH_STORE_REFRESH_RAW_FALLBACK source=/)
 })
 
+test('all non-authority artifact downloads fall back to immutable Raw source, final manifest remains the hash authority', async () => {
+  const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
+  const start = script.indexOf('download_artifact() {')
+  const end = script.indexOf('\n}\n\nexport pages_base', start)
+  assert.ok(start >= 0 && end > start)
+  const helper = script.slice(start, end)
+  assert.match(helper, /\$pages_base\/\$\{pages_path_prefix\}\$path/)
+  assert.match(helper, /raw\.githubusercontent\.com\/AI-Scarlett\/DSH-Store\/\$source_sha\/\$path/)
+  assert.match(helper, /release-manifest\.json\|\*\.lock\|\.\.\/\*\|\/\*/)
+  assert.match(script, /sha256sum.*expectedSha|sha256.*metadata\['sha256'\]/)
+  assert.match(script, /size.*metadata\['size'\]/)
+  assert.match(script, /DSH_STORE_REFRESH_RAW_FALLBACK path=%s source=%s/)
+  assert.match(script, /release-manifest\.json.*sourceCommit/s)
+})
+
 test('production candidate gate accepts a held manager but rejects an exposed install action',
   { skip: process.platform === 'win32' }, async () => {
     const fixture = await mkdtemp(join(tmpdir(), 'dsh-store-refresh-fixture-'))
