@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-14T01:29:46.000Z",
+    "updatedAt": "2026-12-14T01:35:37.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -37910,9 +37910,9 @@
         "tracing",
         "visualization"
       ],
-      "status": "discovered",
-      "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "status": "rejected",
+      "route": "blocked",
+      "statusReason": "Candidate auto-admission blocked: Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; local module is missing from the distributable surface: lib/client/index.d.ts -> ./TraceCompareTrigger.tsx; local module is missing from the distributable surface: lib/client/index.d.ts -> ./TraceCompareSurface.tsx; local module is missing from the distributable surface: lib/client/index.d.ts -> ./TraceLiveView.tsx; local module is missing from the distributable surface: lib/client/live-data.d.ts -> ./verdict.js; fixed-source scan is incomplete; unob"
     },
     {
       "id": "nakie-zjm-dsh-session-delete",
