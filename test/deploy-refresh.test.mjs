@@ -76,6 +76,14 @@ test('all non-authority artifact downloads fall back to immutable Raw source, fi
   assert.match(script, /release-manifest\.json.*sourceCommit/s)
 })
 
+test('article sitemap discovery does not confuse robots Sitemap directive with root sitemap URLs', async () => {
+  const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
+  assert.match(script, /root_urls=re\.findall\(r'<loc>\(\[\^<\]\+\)<\/loc>',root_sitemap\)/)
+  assert.match(script, /origin\+'\/articles\/sitemap\.xml' not in robots/)
+  assert.match(script, /any\('\/articles\/' in url for url in root_urls\)/)
+  assert.doesNotMatch(script, /if origin\+'\/articles\/sitemap\.xml' not in robots or '\/articles\/' in root_sitemap/)
+})
+
 test('production candidate gate accepts a held manager but rejects an exposed install action',
   { skip: process.platform === 'win32' }, async () => {
     const fixture = await mkdtemp(join(tmpdir(), 'dsh-store-refresh-fixture-'))
