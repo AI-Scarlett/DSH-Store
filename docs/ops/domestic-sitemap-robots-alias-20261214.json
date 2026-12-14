@@ -3,10 +3,27 @@
   "type": "production-nginx-metadata-alias-repair",
   "planId": "domestic-sitemap-robots-alias-20261214",
   "createdAt": "2026-12-14T13:40:00+08:00",
-  "status": "planned-awaiting-ci-checked-pull-request",
+  "status": "superseded-by-exact-robots-location-replacement-plan",
+  "supersededBy": "docs/ops/domestic-robots-location-replacement-20261214.json",
+  "supersededReason": "Production contains one existing exact /robots.txt location; this plan covered additive aliases only and safely aborted before mutation.",
+  "replacementPlanSha256": "TBD",
+  "followUpRequired": {
+    "type": "production-config-location-replacement-plan",
+    "reason": "The live HTTPS server block already contains location = /robots.txt { default_type text/plain; try_files $uri =404; }. Its existence is absent from the prior alias plan, so inserting a second exact location would fail nginx -t and replacing it was not authorized by that plan.",
+    "requiredChange": "Replace only that exact robots location with the merged-release alias; add the exact /sitemap.xml alias. Preserve existing /articles aliases and every other config byte.",
+    "noProductionChangesUntil": "A fresh CI-checked plan binds the current full config hash, exact old location block, expected candidate hash, atomic backup and rollback, nginx validation and public health gates."
+  },
+  "approvedSourceScopeSha256": {
+    "deploy/dsh-store.cn-metadata-aliases.conf": "b1013087b36e989060a5d24825992a0b81c98845fe22192a22cb469f008a822b",
+    "test/dsh-store-cn-metadata-aliases.test.mjs": "9f0134a8984694cb1f561898babc2864964122009b9415372e3a73c038cfda68",
+    "docs/ops/domestic-sitemap-robots-alias-20261214.json": "80cad85e39364b6c916926689aa84fef939cf969fccf47c64b8790b43fd556b3"
+  },
+  "productionPostimageSha256": "3f9738288deeca59d6ca717c20485cd56ecb64890af8702c8f3ebd56c12f03dd",
   "repository": "AI-Scarlett/DSH-Store",
   "sourceBranch": "fix/domestic-sitemap-robots-route-20261214",
   "baseCommit": "e5db36fa40608b34bbb2cfacb7979f6b4c886b5c",
+  "metadataAliasPR": 2402,
+  "metadataAliasMergeCommit": "209e463d4585bcc6bfe31a7d21cd73eecc51c22c",
   "existingRoutePlan": "docs/ops/domestic-articles-nginx-route-20261213.json",
   "existingRoutePR": 2398,
   "sitemapVerifierPR": 2401,
@@ -41,7 +58,7 @@
     "releaseManifestSha256": "ba873bbf7e133d7ba6d43da25ce33b89c5eca5f4f2ed1de0ba7e2bf6188396ce",
     "refreshHelperSha256": "f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14",
     "timer": "dsh-store-refresh@domestic.timer",
-    "timerState": "inactive temporarily, enabled"
+    "timerState": "inactive temporarily and enabled; resume only after one controlled refresh passes"
   },
   "evidence": {
     "productionNginxRoot": "/opt/dsh-store-cn/local-site/current/marketplace",

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "type": "production-nginx-exact-location-replacement",
+  "planId": "domestic-robots-location-replacement-20261214",
+  "createdAt": "2026-12-14T15:58:00+08:00",
+  "status": "planned-awaiting-exact-head-ci",
+  "repository": "AI-Scarlett/DSH-Store",
+  "branch": "fix/domestic-robots-location-replacement-20261214",
+  "baseCommit": "2211daab8725af9280697fd45cce415c07cca5fb",
+  "followUpSourcePR": 2402,
+  "followUpSourceMergeCommit": "209e463d4585bcc6bfe31a7d21cd73eecc51c22c",
+  "priorPlan": "docs/ops/domestic-sitemap-robots-alias-20261214.json",
+  "priorPlanStatus": "blocked: the exact production /robots.txt location existed but was not in the approved replacement scope",
+  "sourceScope": [
+    "deploy/dsh-store.cn-metadata-aliases.conf",
+    "test/domestic-robots-location-replacement.test.mjs",
+    "docs/ops/domestic-robots-location-replacement-20261214.json",
+    "docs/ops/domestic-sitemap-robots-alias-20261214.json"
+  ],
+  "baseCommitNote": "This PR branch must contain this plan and the superseded-plan update on the exact current main base.",
+  "supersededPlanSha256": "57a5f799b9ac678c66b71ee66b57870cb6cf2d75de3128e09c0e17d182d01389",
+  "expectedPostconditionSha256": {
+    "deploy/dsh-store.cn-metadata-aliases.conf": "449fb3a8b6713fd02ff79fedd4bb274ecbbd7180fba2f27205ecb758e27a18ce",
+    "test/domestic-robots-location-replacement.test.mjs": "60984a4c1ac898a0c69db7ca67fea208edb1251b5e6edc164d23c792b70b6aec",
+    "docs/ops/domestic-robots-location-replacement-20261214.json": "787ecc181d3d839e712e7d5b7e02b1c02487f2dd87e84e8039a2542c5a33db76"
+  },
+  "baseFileHashes": {
+    "deploy/dsh-store.cn-metadata-aliases.conf": "449fb3a8b6713fd02ff79fedd4bb274ecbbd7180fba2f27205ecb758e27a18ce",
+    "test/domestic-robots-location-replacement.test.mjs": "60984a4c1ac898a0c69db7ca67fea208edb1251b5e6edc164d23c792b70b6aec",
+    "docs/ops/domestic-robots-location-replacement-20261214.json": null,
+    "docs/ops/domestic-sitemap-robots-alias-20261214.json": "80cad85e39364b6c916926689aa84fef939cf969fccf47c64b8790b43fd556b3"
+  },
+  "authorization": {
+    "basis": "user said continue the explicitly requested domestic Store repair",
+    "productionChange": "only the precise robots.txt location replacement plus one root sitemap alias; no duplicate locations",
+    "sourcePRMergeIsNotProductionAuthorization": true
+  },
+  "production": {
+    "serverId": "dsh-store-cn-814823065",
+    "domain": "dsh-store.cn",
+    "configPath": "/etc/nginx/sites-available/dsh-store.cn.conf",
+    "configSha256": "a8608279cf17bf00a337702acc35c3f952f48a98b3ee6b8842240d5a0c7af3c4",
+    "enabledConfigRealPath": "/etc/nginx/sites-available/dsh-store.cn.conf",
+    "modeOwnerGroup": "0644 root:root",
+    "exactOldRobotsBlock": "    location = /robots.txt {\n        default_type text/plain;\n        try_files $uri =404;\n    }",
+    "oldRobotsBlockOccurrences": 1,
+    "expectedCandidateConfigSha256": "cbd633c2657d2e4947d26db3fce52e51109d30e59badcbee6c0eba2d74d86e30",
+    "backupPath": "/opt/dsh-store-cn/backups/domestic-robots-location-replacement-20261214-before/dsh-store.cn.conf",
+    "backupPathMustBeAbsent": true,
+    "existingArticleRoutesRemain": [
+      "location = /articles/sitemap.xml { alias /opt/dsh-store-cn/current/marketplace/articles/sitemap.xml; default_type application/xml; }",
+      "location ^~ /articles/ { alias /opt/dsh-store-cn/current/marketplace/articles/; }"
+    ],
+    "currentRelease": "/opt/dsh-store-cn/releases/20261124T004930Z-pages-42a55fb0a7ad",
+    "releaseManifestSha256": "ba873bbf7e133d7ba6d43da25ce33b89c5eca5f4f2ed1de0ba7e2bf6188396ce",
+    "serverArticlesManifestSha256": "f0023b627a8b7db5922408e591b4e199ec2caed4bb1c47cc820bf3f3ffdd1569",
+    "persistentArticleSourceManifestSha256": "adb102bdea2de8534029eef692dcf037434c58a87065b57f0ef8024edf41c019",
+    "refreshHelperSha256": "f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14",
+    "refreshTimer": "dsh-store-refresh@domestic.timer",
+    "timerPrecondition": "inactive and enabled",
+    "refreshServicePrecondition": "no running process; failed state may be reset only after Nginx health validation"
+  },
+  "evidence": {
+    "previousFailedRelease": "20261214T045135Z-pages-0b89e117390d",
+    "previousFailureMarkers": ["DSH_STORE_CANDIDATE_OK", "SERVER_ARTICLES_OK", "DSH_STORE_PUBLIC_OK", "article sitemap discovery or root sitemap separation is invalid", "DSH_STORE_REFRESH_ROLLBACK"],
+    "publicRobotsWasServedFrom": "/opt/dsh-store-cn/local-site/current/marketplace/robots.txt",
+    "pagesRobotsContainsArticleSitemapDeclaration": true,
+    "localSiteRobotsContainsArticleSitemapDeclaration": false,
+    "candidateRootSitemapArticleUrls": 0,
+    "candidateArticleSitemapLocCount": 13,
+    "candidateArticleCount": 12
+  },
+  "exactResultingLocations": [
+    "location = /robots.txt { alias /opt/dsh-store-cn/current/marketplace/robots.txt; default_type text/plain; }",
+    "location = /sitemap.xml { alias /opt/dsh-store-cn/current/marketplace/sitemap.xml; default_type application/xml; }"
+  ],
+  "deterministicGeneration": {
+    "robotsReplacement": "Replace exactly the single literal exactOldRobotsBlock with the indented /robots.txt alias block. Fail if the block count is not exactly one.",
+    "sitemapInsertion": "Insert the indented exact /sitemap.xml alias block immediately before the unique domestic server's generic location / { try_files $uri $uri/ =404; } anchor, after existing /articles aliases.",
+    "scopeInvariant": "The candidate must equal the captured config with only the specified exact location replacement and sitemap insertion; verify its full SHA-256 equals expectedCandidateConfigSha256."
+  },
+  "deployment": {
+    "preflight": [
+      "After exact-head required CI and PR merge, recheck host identity, current enabled config path/hash/mode/owner, exact prior robots location occurrence, and absence of backup.",
+      "Recheck current release and all three article source/manifests, helper SHA, timer enabled+inactive state, and no running refresh process.",
+      "Recompute the candidate from the then-live config; require exact expected hash before mutation. Any mismatch aborts without writing."
+    ],
+    "apply": "Create root-owned 0750 backup directory and exact 0644 root:root config backup without overwrite. Stage candidate beside config as root:root 0644. Run nginx -t against candidate. Atomically rename candidate, run nginx -t against live config, reload Nginx, then verify local-origin /robots.txt, /sitemap.xml, /articles/, /articles/sitemap.xml and guide all return 200. Never create a second exact /robots.txt location.",
+    "refresh": "Only after public aliases are verified, run the existing dsh-store-refresh@domestic.service once with helper SHA f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14. It validates the pinned Pages manifest and per-file hashes before atomic current switch.",
+    "success": "Require DSH_STORE_REFRESH_OK, unit success, target sourceCommit, all release-manifest hashes/sizes, article index+sitemap+12 routes, and public robots/root sitemap SHA parity with the active Pages release. Then resume the timer and verify it is active+enabled.",
+    "rollback": "On Nginx candidate/live validation, reload or alias health failure, restore exact backup by same-directory temporary file plus atomic rename, retest and reload. On refresh failure, service preserves previous current; keep failed release backup. Timer remains inactive until a controlled success."
+  },
+  "gates": [
+    "Plan-specific regression tests enforce one old robots block and exact postimage generation.",
+    "npm run check and git diff --check pass before commit.",
+    "Required exact-head PR checks pass before touching production.",
+    "Live host preconditions and candidate hash match exactly before backup/replacement.",
+    "Nginx syntax/reload and all public route checks pass before refresh.",
+    "Refresh manifest and public parity checks pass before re-enabling the timer."
+  ]
+}
