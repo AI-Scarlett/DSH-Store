@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "type": "international-production-refresh-preflight",
+  "planId": "international-refresh-runtime-guard-20261214",
+  "createdAt": "2026-12-14T23:35:00+08:00",
+  "status": "planned-awaiting-exact-head-ci",
+  "repository": "AI-Scarlett/DSH-Store",
+  "branch": "fix/international-article-metadata-routes-20261214",
+  "baseCommit": "4d17da88693179fca5624392b17177d00f8f85bb",
+  "priorPlan": "docs/ops/international-refresh-gzip-20261028.json",
+  "priorPlanScope": "International refresh helper only; excludes the missing Nginx article/metadata routes and currently has an expired status window.",
+  "authorization": {
+    "basis": "user resumed the Store repair and restored international Tailscale access",
+    "scope": "exact robots/root-sitemap/article aliases and revalidation of the known guide-path conditional",
+    "prMergeIsNotProductionAuthorization": true,
+    "authorOutreach": "none"
+  },
+  "sourceScope": [
+    "deploy/dsh-store.intl-article-metadata-locations.conf",
+    "test/international-article-metadata-routes.test.mjs",
+    "docs/ops/international-refresh-runtime-guard-20261214.json"
+  ],
+  "baseFileHashes": {
+    "deploy/dsh-store.intl-article-metadata-locations.conf": "2af05ccf542afcbc192f4a0421456246f854314133845ae364218b8b2a5cd40f",
+    "test/international-article-metadata-routes.test.mjs": "76bf3ac56f29d587a36391318cac5723a06a87a87e6dd1b445daba73755d6005",
+    "docs/ops/international-refresh-runtime-guard-20261214.json": null
+  },
+  "expectedPostconditionSha256": {
+    "deploy/dsh-store.intl-article-metadata-locations.conf": "2af05ccf542afcbc192f4a0421456246f854314133845ae364218b8b2a5cd40f",
+    "test/international-article-metadata-routes.test.mjs": "76bf3ac56f29d587a36391318cac5723a06a87a87e6dd1b445daba73755d6005",
+    "docs/ops/international-refresh-runtime-guard-20261214.json": "c919333e6673ea4cf39174375425010ff17a11c612554d2f6efa9051e7d8aa07"
+  },
+  "production": {
+    "serverId": "dsh-store-intl",
+    "domain": "dsh.store",
+    "host": "100.119.62.98",
+    "port": 22,
+    "hostKeyPolicy": "StrictHostKeyChecking",
+    "configPath": "/etc/nginx/sites-available/dsh-store.conf",
+    "configSha256": "f5226046c4234210d1f92031a93b8aa2481c35c0730d32f75632e19da4742410",
+    "enabledConfigRealPath": "/etc/nginx/sites-available/dsh-store.conf",
+    "configMode": "0644 root:root",
+    "backupDirectory": "/opt/dsh-store/backups/international-article-metadata-routes-20261214-before",
+    "configBackup": "/opt/dsh-store/backups/international-article-metadata-routes-20261214-before/dsh-store.conf",
+    "configBackupMustBeAbsent": true,
+    "expectedConfigPostimageSha256": "788f9f4418221692880b8e060af5d0f4bd9bb3436b68db7cb7d48cdeae8a1720",
+    "currentRelease": "/opt/dsh-store/releases/20261124T004902Z-pages-42a55fb0a7ad",
+    "releaseManifestSha256": "ea1e863b425803c3bb178c6b3a822220849d619f39e753ed24fcf5968eee1ae3",
+    "refreshHelperPath": "/opt/dsh-store/bin/refresh-from-pages.sh",
+    "installedRefreshHelperSha256": "06deab3c3c99e71b46413c2948d62e9267cf90df12469a963a50c23ca8f70ee3",
+    "installedRefreshHelperModeOwnerGroup": "0755 root:root",
+    "refreshHelperBackup": "/opt/dsh-store/backups/international-article-metadata-routes-20261214-before/refresh-from-pages.sh",
+    "expectedMergedRefreshHelperSha256": "f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14",
+    "timerPrecondition": "active and enabled",
+    "timer": "dsh-store-refresh@intl-public.timer",
+    "unitPrecondition": "failed; no active main process before reset/start"
+  },
+  "evidence": {
+    "lastFailedRelease": "/opt/dsh-store/backups/20261214T124909Z-pages-4d17da886931-before",
+    "lastFailedSourceCommit": "4d17da88693179fca5624392b17177d00f8f85bb",
+    "failureMarkers": [
+      "DSH_STORE_CANDIDATE_OK",
+      "SERVER_ARTICLES_OK",
+      "DSH_STORE_PUBLIC_OK",
+      "curl 404",
+      "DSH_STORE_REFRESH_ROLLBACK"
+    ],
+    "publicFailures": [
+      "/articles/",
+      "/articles/sitemap.xml"
+    ],
+    "wronglyAppliedDomesticGuideCheck": "No: guide check is explicitly limited to dsh-store.cn in the merged helper.",
+    "builderChanges": "Latest release declares the pinned server-article builder; it adds the /articles route files and adds the separate article sitemap declaration to robots.txt."
+  },
+  "exactLocationDirectives": [
+    "location = /robots.txt { alias /opt/dsh-store/current/marketplace/robots.txt; default_type text/plain; }",
+    "location = /sitemap.xml { alias /opt/dsh-store/current/marketplace/sitemap.xml; default_type application/xml; }",
+    "location = /articles/sitemap.xml { alias /opt/dsh-store/current/marketplace/articles/sitemap.xml; default_type application/xml; }",
+    "location ^~ /articles/ { alias /opt/dsh-store/current/marketplace/articles/; }"
+  ],
+  "checks": {
+    "internationalGuideConditionalTest": "Only dsh-store.cn queues the /dsh-store-guide/ route health check; dsh.store does not.",
+    "routeScopeTest": "Four exact/specific aliases map only to current marketplace paths; no broad proxy change or registry route change."
+  },
+  "deterministicCandidate": {
+    "generation": "Require the unique existing HTTPS proxy `location / { gzip... proxy_pass http://127.0.0.1:31980; ... }` anchor. Insert exactly the four aliases immediately before it. Fail if any alias already exists or any anchor is ambiguous.",
+    "postimageHash": "788f9f4418221692880b8e060af5d0f4bd9bb3436b68db7cb7d48cdeae8a1720",
+    "invariant": "Candidate bytes equal the live file with only the four exact alias blocks inserted; preserve all other proxy/security/location bytes."
+  },
+  "deployment": {
+    "preflight": [
+      "After exact-head CI and PR merge, verify registered host identity, host key, config path/hash/mode, release manifest/current path, helper hash, timer state and backup absence.",
+      "Recompute candidate from current live config and require exact postimage hash; require the proxy location anchor to occur once and all four aliases be absent.",
+      "Require no current intl refresh process; keep timer active but observe its next firing window before manual start to avoid concurrency."
+    ],
+    "apply": "Back up the exact config into the absent planned path, stage same-directory root:root 0644 candidate, test via nginx -t, require expected postimage hash, atomically replace, nginx -t and reload. Probe all four routes locally over HTTPS. Roll back config atomically to exact backup on any gate failure.",
+    "refresh": "Install the exact merged main helper f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14 only after a separate source PR binds its source and tests the four route requirements; back up the old helper and atomic replace. Run existing dsh-store-refresh@intl-public.service once with timer scheduling held to prevent overlap.",
+    "success": "Require DSH_STORE_REFRESH_OK, release manifest sourceCommit equals Pages main, all manifest files verified, the 12 articles plus index/sitemap and metadata aliases pass, public Catalog/Candidates/native/repair hashes match Pages, timer active+enabled.",
+    "rollback": "Service preserves/restores previous current on failure. Restore helper/config only from the exact newly created backups using same-directory temp + atomic rename; retest nginx and health; leave timer in its prior state."
+  },
+  "gates": [
+    "Plan-specific tests validate guide health check is domestic-only, international routes are required, and exact alias source paths are constrained.",
+    "Run npm run check and git diff --check.",
+    "Required CI passes on exact PR head before production changes.",
+    "Recheck host and candidate full hashes immediately before mutation.",
+    "Nginx test/reload and local route health pass before service start.",
+    "Verify public international parity with Pages and then re-run watchdog."
+  ]
+}
