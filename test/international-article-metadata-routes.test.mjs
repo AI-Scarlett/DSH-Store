@@ -27,3 +27,14 @@ test('international guide check does not require the domestic-only route', async
   assert.match(helper, /if test "\$store_domain" = dsh-store\.cn; then\s+# The domestic bundle route[\s\S]*?domestic_public_check="usage-guide \/dsh-store-guide\/"\s+fi/)
   assert.match(helper, /\$domestic_public_check/)
 })
+
+test('refresh manifest permits the store guide only on the domestic host', async () => {
+  const helper = await readFile(new URL('../deploy/refresh-from-pages.sh', import.meta.url), 'utf8')
+  const start = helper.indexOf('required = {', helper.indexOf('python3 - "$incoming/release-manifest.json"'))
+  const end = helper.indexOf("if not required.issubset(files):", start)
+  assert.ok(start >= 0 && end > start)
+  const gate = helper.slice(start, end)
+  assert.match(gate, /'marketplace\/about\/deepseek-harness-guide\/index\.html'/)
+  assert.match(gate, /if domain == 'dsh-store\.cn':[\s\S]*required\.add\('marketplace\/dsh-store-guide\/index\.html'\)/)
+  assert.doesNotMatch(gate, /required\.add\('marketplace\/about\/deepseek-harness-guide\/index\.html'\)/)
+})

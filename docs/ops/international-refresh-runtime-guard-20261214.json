@@ -17,18 +17,23 @@
   },
   "sourceScope": [
     "deploy/dsh-store.intl-article-metadata-locations.conf",
-    "test/international-article-metadata-routes.test.mjs",
-    "docs/ops/international-refresh-runtime-guard-20261214.json"
+    "deploy/refresh-from-pages.sh",
+    "docs/ops/international-refresh-runtime-guard-20261214.json",
+    "test/international-article-metadata-routes.test.mjs"
   ],
   "baseFileHashes": {
     "deploy/dsh-store.intl-article-metadata-locations.conf": "2af05ccf542afcbc192f4a0421456246f854314133845ae364218b8b2a5cd40f",
-    "test/international-article-metadata-routes.test.mjs": "76bf3ac56f29d587a36391318cac5723a06a87a87e6dd1b445daba73755d6005",
-    "docs/ops/international-refresh-runtime-guard-20261214.json": null
+    "test/international-article-metadata-routes.test.mjs": "919cc47bd28bbcb8f4787159efbe03f0d9d28194739d428092658d6938ddfdbf",
+    "test/deploy-refresh.test.mjs": "dcc4ba48c952eeb67a4b78bb884849f51978c620669b04409b228b3c0279477d",
+    "docs/ops/international-refresh-runtime-guard-20261214.json": null,
+    "deploy/refresh-from-pages.sh": "f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14"
   },
   "expectedPostconditionSha256": {
     "deploy/dsh-store.intl-article-metadata-locations.conf": "2af05ccf542afcbc192f4a0421456246f854314133845ae364218b8b2a5cd40f",
-    "test/international-article-metadata-routes.test.mjs": "76bf3ac56f29d587a36391318cac5723a06a87a87e6dd1b445daba73755d6005",
-    "docs/ops/international-refresh-runtime-guard-20261214.json": "c919333e6673ea4cf39174375425010ff17a11c612554d2f6efa9051e7d8aa07"
+    "test/international-article-metadata-routes.test.mjs": "919cc47bd28bbcb8f4787159efbe03f0d9d28194739d428092658d6938ddfdbf",
+    "test/deploy-refresh.test.mjs": "dcc4ba48c952eeb67a4b78bb884849f51978c620669b04409b228b3c0279477d",
+    "docs/ops/international-refresh-runtime-guard-20261214.json": "7fbaafd2284971eda92db6feb6ce9bf256233bdc18e74b5a21e4dc5e64970446",
+    "deploy/refresh-from-pages.sh": "1d7701210d73ce7bcacdb146e37d5593a73dacda8938a5bf7c57aa7d7e714be4"
   },
   "production": {
     "serverId": "dsh-store-intl",
@@ -50,7 +55,7 @@
     "installedRefreshHelperSha256": "06deab3c3c99e71b46413c2948d62e9267cf90df12469a963a50c23ca8f70ee3",
     "installedRefreshHelperModeOwnerGroup": "0755 root:root",
     "refreshHelperBackup": "/opt/dsh-store/backups/international-article-metadata-routes-20261214-before/refresh-from-pages.sh",
-    "expectedMergedRefreshHelperSha256": "f59a3bc1071f5ac337578a3238cf9f387a697437c5c3f0074ba60371824ae14",
+    "expectedMergedRefreshHelperSha256": "1d7701210d73ce7bcacdb146e37d5593a73dacda8938a5bf7c57aa7d7e714be4",
     "timerPrecondition": "active and enabled",
     "timer": "dsh-store-refresh@intl-public.timer",
     "unitPrecondition": "failed; no active main process before reset/start"
