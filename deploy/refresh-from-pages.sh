@@ -245,7 +245,8 @@ if digest.hexdigest()!=state.get('sourceSetSha256'):
     raise SystemExit('current release was not generated from the current server article source')
 if len(slugs)!=state.get('articleCount') or len(re.findall(r'<loc>',article_sitemap))!=len(slugs)+1:
     raise SystemExit('article sitemap count does not match the server article source')
-if origin+'/articles/sitemap.xml' not in robots or '/articles/' in root_sitemap:
+root_urls=re.findall(r'<loc>([^<]+)</loc>',root_sitemap)
+if origin+'/articles/sitemap.xml' not in robots or any('/articles/' in url for url in root_urls):
     raise SystemExit('article sitemap discovery or root sitemap separation is invalid')
 if not re.search(r'<b id="article-count">'+str(len(slugs))+r'</b>',index):
     raise SystemExit('public article index count does not match the server article source')

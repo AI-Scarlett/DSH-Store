@@ -13,6 +13,14 @@ import { COMPATIBILITY_HOLD_PREFIX } from '../src/catalog-compatibility-policy.m
 const execFileAsync = promisify(execFile)
 const root = fileURLToPath(new URL('../', import.meta.url))
 
+test('root sitemap separation ignores the robots article-sitemap declaration', async () => {
+  const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
+  assert.match(script, /root_urls=re\.findall\(r'<loc>\(\[\^<\]\+\)<\/loc>',root_sitemap\)/)
+  assert.match(script, /origin\+'\/articles\/sitemap\.xml' not in robots/)
+  assert.match(script, /any\('\/articles\/' in url for url in root_urls\)/)
+  assert.doesNotMatch(script, /origin\+'\/articles\/sitemap\.xml' not in robots or '\/articles\/' in root_sitemap/)
+})
+
 test('domestic release health check uses the exact published guide route independently of site prefix', async () => {
   const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
   assert.match(script, /domestic_public_check="usage-guide \/dsh-store-guide\/"/)
