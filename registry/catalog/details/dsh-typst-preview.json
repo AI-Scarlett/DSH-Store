@@ -21,24 +21,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "63c92691326598bdcb88a57704097f5454451f7e",
-  "version": "0.4.0",
+  "commit": "a501328cc4eafd8ea749b1c9c423e1dffcd9f637",
+  "version": "0.4.1",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-10-31T16:19:31.000Z",
-    "observedAt": "2026-10-31T19:45:17.000Z",
+    "updatedAt": "2026-12-14T18:47:51.000Z",
+    "observedAt": "2026-12-14T19:50:00.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-10-31T19:45:17.000Z",
-      "evidenceUrl": "https://github.com/Limbo-137/dsh-typst-preview/commit/63c92691326598bdcb88a57704097f5454451f7e",
+      "checkedAt": "2026-12-14T19:50:00.000Z",
+      "evidenceUrl": "https://github.com/Limbo-137/dsh-typst-preview/commit/a501328cc4eafd8ea749b1c9c423e1dffcd9f637",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -77,14 +77,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "fdcfd63f3fc15964a71ec17d797cb395c89dbb4aa0126ec9ffbf9fa6265a3931",
+    "binding": "6b2cd603663b6e76fe67e018fe46ece86f0c128cceb16ecda5a9857cbb17d016",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "3ee824a897b999908d49e4102dc999a725cb096fc7b70eca0db7022561e73c07"
+    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
   },
   "entryIds": [
     "typst-preview"
@@ -93,7 +93,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: local module is missing from the distributable surface: src/client/index.tsx -> ./address; local module is missing from the distributable surface: src/client/index.tsx -> ./preview-client; local module is missing from the distributable surface: src/client/index.tsx -> ./source-client; local module is missing from the distributable surface: src/host/highlight.ts -> ./tinymist; local module is missing from the distributable surface: src/index.ts -> ./host/tinymist; local module is missing from the distributable surface: src/index.ts -> ./host/highlight; loc",
   "compatibility": {
-    "dsh": ">=0.1.5-rc.1 <0.1.6-0 || >=0.1.7-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0",
+    "dsh": ">=0.1.5-rc.1 <0.1.6-0 || >=0.1.7-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -108,21 +108,9 @@
       "0.1.7-rc.2": "compatible",
       "0.2.0-rc.1": "compatible",
       "0.2.1-rc.5": "compatible",
-      "0.2.1-rc.4": "unknown",
-      "0.2.2-alpha.2": "unknown",
-      "0.2.2-alpha.3": "unknown",
-      "0.2.2-rc.1": "unknown",
-      "0.2.2-rc.2": "unknown",
-      "0.2.2-rc.3": "unknown",
-      "0.2.2-rc.4": "unknown",
-      "0.2.2-rc.5": "unknown",
-      "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown",
-      "0.2.3-alpha.4": "unknown",
+      "0.3.0-rc.2": "compatible",
       "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.2": "unknown"
+      "0.3.0-rc.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -203,73 +191,7 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.1-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-alpha.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.4": {
+      "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -282,12 +204,6 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
