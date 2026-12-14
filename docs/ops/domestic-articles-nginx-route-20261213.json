@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "type": "production-nginx-route-repair",
+  "planId": "domestic-articles-nginx-route-20261213",
+  "createdAt": "2026-12-14T09:20:00+08:00",
+  "status": "planned-awaiting-ci-checked-pull-request",
+  "preconditions": {
+    "deploy/snippets/domestic-articles-locations.conf": null,
+    "test/domestic-nginx-routes.test.mjs": null,
+    "test/deploy-refresh.test.mjs": "6359e6a54505d646848d11ca8b8d6b31fa3bbe2af4a50c118e30fad4a2c7b61a",
+    "docs/ops/domestic-articles-nginx-route-20261213.json": null
+  },
+  "expectedPostconditions": {
+    "deploy/snippets/domestic-articles-locations.conf": "704b2d1b214ab03f30a6dbb5ad343796853580f2fe35aeade793bd149d94980b",
+    "test/domestic-nginx-routes.test.mjs": "958af0d23b55cb9859e02596d8ba155a759245af5ae674f715824ab1a25927b0",
+    "test/deploy-refresh.test.mjs": "cc4c95c50f51498eb7c9f0d7315d44c39439dc749e8701f2b63368fa646fb1fb",
+    "sourceScope": [
+      "deploy/snippets/domestic-articles-locations.conf",
+      "test/domestic-nginx-routes.test.mjs",
+      "test/deploy-refresh.test.mjs",
+      "docs/ops/domestic-articles-nginx-route-20261213.json"
+    ]
+  },
+  "repository": "AI-Scarlett/DSH-Store",
+  "baseCommit": "f242f4d1225c8affd33f89acf2b2a65e9cdd28d9",
+  "sourceBranch": "fix/domestic-articles-nginx-route-20261213",
+  "authorization": {
+    "source": "direct-user-request-to-fix-the-marketplace-watchdog-and-production-refresh",
+    "productionMutation": "existing-user-request-to-bring-the-marketplace-online",
+    "mutationRoute": "CI-checked-source-PR-then-exact-host-precondition-and-atomic-Nginx-config-replacement",
+    "noProfileOrPackageMutation": true
+  },
+  "productionTarget": {
+    "serverId": "dsh-store-cn-814823065",
+    "domain": "dsh-store.cn",
+    "configPath": "/etc/nginx/sites-available/dsh-store.cn.conf",
+    "configSha256": "32322a6bc1ce6b11d3d3b8ed45a5c20bc4a30f4c35f576b64029d16d1c7a9a7f",
+    "enabledConfigRealPath": "/etc/nginx/sites-available/dsh-store.cn.conf",
+    "configMode": "0644 root:root",
+    "backupPath": "/opt/dsh-store-cn/backups/domestic-articles-route-20261213-before/dsh-store.cn.conf",
+    "backupPathPrecondition": "absent",
+    "currentPagesRelease": "/opt/dsh-store-cn/releases/20261124T004930Z-pages-42a55fb0a7ad",
+    "currentPagesManifestSha256": "ba873bbf7e133d7ba6d43da25ce33b89c5eca5f4f2ed1de0ba7e2bf6188396ce",
+    "currentServerArticlesManifestSha256": "f0023b627a8b7db5922408e591b4e199ec2caed4bb1c47cc820bf3f3ffdd1569",
+    "persistentArticleSourceManifestSha256": "adb102bdea2de8534029eef692dcf037434c58a87065b57f0ef8024edf41c019",
+    "refreshHelperSha256": "6ccd4b4d578e53e30fd909293fcd4e64890337239cd8577fb3043f5c239ba813",
+    "refreshTimer": "dsh-store-refresh@domestic.timer",
+    "refreshTimerState": "active and enabled"
+  },
+  "sourceScope": [
+    "deploy/snippets/domestic-articles-locations.conf",
+    "test/domestic-nginx-routes.test.mjs",
+    "test/deploy-refresh.test.mjs",
+    "docs/ops/domestic-articles-nginx-route-20261213.json"
+  ],
+  "baseFileHashes": {
+    "test/deploy-refresh.test.mjs": "6359e6a54505d646848d11ca8b8d6b31fa3bbe2af4a50c118e30fad4a2c7b61a",
+    "test/domestic-nginx-routes.test.mjs": null,
+    "docs/ops/domestic-articles-nginx-route-20261213.json": null
+  },
+  "proposedPostconditions": {
+    "deploy/snippets/domestic-articles-locations.conf": "a new tracked snippet containing exactly the two read-only aliases below",
+    "test/deploy-refresh.test.mjs": "fdb2294df6be7e9be8d992bb38fe06871f5051fc154fe3bc551bdb2db3c3fe1b",
+    "test/domestic-nginx-routes.test.mjs": "36ee4e07085c9dfff3f6e88f9cddb0b786fe8d8e2ed7f076f997a1c9f4780681",
+    "domesticNginxSourceHash": "to-be-bound-to-exact-merged-PR-head"
+  },
+  "verifiedFailure": {
+    "refreshFailure": "Candidate release validated; standard refresh rolled back because the existing domestic Nginx root points to local-site/current/marketplace and no /articles routes are declared.",
+    "generatedArticleRoot": "/opt/dsh-store-cn/current/marketplace/articles",
+    "persistentSourceRoot": "/opt/dsh-store-cn/content/articles/source",
+    "nginxRoot": "/opt/dsh-store-cn/local-site/current/marketplace",
+    "originStatuses": {"/articles/":404,"/articles/sitemap.xml":404,"/articles/procurement-quote-comparison-with-dsh/":404}
+  },
+  "exactRouteDirectives": [
+    "location = /articles/sitemap.xml { alias /opt/dsh-store-cn/current/marketplace/articles/sitemap.xml; default_type application/xml; }",
+    "location ^~ /articles/ { alias /opt/dsh-store-cn/current/marketplace/articles/; }"
+  ],
+  "sourceTemplate": {
+    "file": "deploy/snippets/domestic-articles-locations.conf",
+    "sha256": "to-be-bound-before-PR-commit"
+  },
+  "deployment": {
+    "preflight": [
+      "registered server ID, address, SSH host key and config enabled path are unchanged",
+      "config SHA-256, file mode/ownership, Pages release, article manifests and timer state match this plan",
+      "backupPath is still absent",
+      "no /articles route has been added by another deploy"
+    ],
+    "apply": "After exact-head CI success and PR merge, back up the exact root-owned config; stage a same-directory root:root 0644 candidate with only the two aliases before the general static fallback; run nginx -t on candidate; atomically replace config; nginx -t and reload.",
+    "refresh": "Run existing dsh-store-refresh@domestic.service once. It validates all Pages artifact hashes, generates articles from the unchanged persistent source, verifies each local-origin route and content hash, then switches current atomically.",
+    "rollback": "Restore the exact Nginx backup atomically if config validation/reload fails. The refresh service restores the prior current symlink if any release health check fails. Preserve all backups and failure artifacts.",
+    "international": "Not touched; registered Tailscale host was offline."
+  },
+  "acceptance": [
+    "nginx -t succeeds and /articles index, sitemap and all 12 slugs return HTTP 200 from local origin",
+    "refresh unit logs DSH_STORE_REFRESH_OK and points current at sourceCommit 01e827eec0a1827491997bb324b69cd8976fbb48",
+    "all article bytes match server-articles manifest hashes; persistent source manifest remains unchanged",
+    "public catalog/candidates/native/guide/repair surfaces and watchdog verification match GitHub Pages"
+  ]
+}

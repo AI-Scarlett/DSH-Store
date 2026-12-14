@@ -19,6 +19,34 @@ test('domestic release health check uses the exact published guide route indepen
   assert.doesNotMatch(script, /domestic_public_check="usage-guide \$site_prefix\/dsh-store-guide\/"/)
 })
 
+test('server-managed article routes are validated and generated in the current Pages release', async () => {
+  const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
+  assert.match(script, /build\.get\('serverArticles',\{\}\)\.get\('builder'\)/)
+  assert.match(script, /\.startswith\('marketplace\/articles\/'\)/)
+  assert.match(script, /origin\+'\/articles\/'\+slug\+'\/'/)
+  assert.match(script, /\(pathlib\.Path\(sys\.argv\[1\]\)\/'marketplace\/articles'\/slug\/'index\.html'\)/)
+  assert.match(script, /marketplace\/articles\//)
+  assert.match(script, /check_public\s+published=1\s+switched=0\s+printf 'DSH_STORE_REFRESH_OK/)
+  const routes = await readFile(join(root, 'deploy/snippets/domestic-articles-locations.conf'), 'utf8')
+  assert.match(routes, /location = \/articles\/sitemap\.xml/)
+  assert.match(routes, /alias \/opt\/dsh-store-cn\/current\/marketplace\/articles\/sitemap\.xml/)
+  assert.match(routes, /location \^~ \/articles\//)
+  assert.match(routes, /alias \/opt\/dsh-store-cn\/current\/marketplace\/articles\//)
+})
+
+test('domestic Nginx route plan binds exact source directives and production target', async () => {
+  const plan = JSON.parse(await readFile(join(root, 'docs/ops/domestic-articles-nginx-route-20261213.json'), 'utf8'))
+  assert.equal(plan.productionTarget.domain, 'dsh-store.cn')
+  assert.equal(plan.productionTarget.configPath, '/etc/nginx/sites-available/dsh-store.cn.conf')
+  assert.deepEqual(plan.exactRouteDirectives, [
+    'location = /articles/sitemap.xml { alias /opt/dsh-store-cn/current/marketplace/articles/sitemap.xml; default_type application/xml; }',
+    'location ^~ /articles/ { alias /opt/dsh-store-cn/current/marketplace/articles/; }',
+  ])
+  assert.match(plan.deployment.rollback, /Restore the exact Nginx backup/)
+  assert.match(plan.deployment.apply, /atomically replace config/)
+  assert.match(plan.deployment.refresh, /unchanged persistent source/)
+})
+
 test('production refresher obtains the server article builder from the pinned GitHub API commit first', async () => {
   const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
   const apiUrl = 'https://api.github.com/repos/AI-Scarlett/DSH-Store/contents/scripts/build-server-articles.py?ref=$source_sha'
