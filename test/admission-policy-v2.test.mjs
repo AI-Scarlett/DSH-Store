@@ -92,6 +92,22 @@ test('literal commands-service injection is additive metadata, while unknown inj
   ]) assert.throws(() => bundlePatchContract(invalid), { code: 'BUNDLE_PATCH_AMBIGUOUS' })
 })
 
+test('first-party Store auth injection is exact, additive, and cannot grant other Host services', () => {
+  const patch = '- insert:\n    - id: dsh-safe-plugin-manager\n      name: dsh-safe-plugin-manager\n      repository: AI-Scarlett/DSH-Store\n      inject:\n        - connection\n        - connection.authentication\n'
+  const contract = bundlePatchContract(patch)
+  assert.deepEqual(contract.entryIds, ['dsh-safe-plugin-manager'])
+  assert.deepEqual(contract.insertedEntries[0].inject, ['connection', 'connection.authentication'])
+  for (const invalid of [
+    patch.replace('- connection.authentication', '- connection'),
+    patch.replace('- connection.authentication', '- connection.remote'),
+    patch.replace('name: dsh-safe-plugin-manager', 'name: dsh-other-plugin'),
+    patch.replace('id: dsh-safe-plugin-manager', 'id: another-entry'),
+    patch.replace('repository: AI-Scarlett/DSH-Store', 'repository: example/fork'),
+    patch.replace('- connection.authentication', '- connection.authentication\n        - connection.authentication'),
+    patch.replace('inject:\n        - connection', 'inject:\n        - connection.authentication\n        - connection'),
+  ]) assert.throws(() => bundlePatchContract(invalid), { code: 'BUNDLE_PATCH_AMBIGUOUS' })
+})
+
 test('literal repository and network/storage metadata do not change additive Patch ownership', () => {
   const patch = '- insert:\n    - id: tool-vision\n      name: dsh-plugin-vision\n      repository: Example/plugin\n      permissions:\n        network: true\n        storage: false\n'
   const contract = bundlePatchContract(patch)

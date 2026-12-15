@@ -16,7 +16,6 @@ test('backend deployment includes the ranking module dependency in both setup pa
   const stagedFiles = [
     'src/author-exclusions.mjs',
     'src/catalog.mjs',
-    'src/bundle-patch-contract.mjs',
     'marketplace/rankings/model.js',
     'marketplace/lib/community-recommendations.js',
   ]
@@ -36,6 +35,8 @@ test('backend deployment includes the ranking module dependency in both setup pa
   const bundledFiles = new Set(listed.stdout.trim().split('\n'))
   for (const path of [
     'package.json',
+    'src/bundle-patch-contract.mjs',
+    'scripts/manual-scan-plan.mjs',
     'scripts/serve-marketplace.mjs',
     'src/ai-model-settings.mjs',
     'src/ai-recommend.mjs',

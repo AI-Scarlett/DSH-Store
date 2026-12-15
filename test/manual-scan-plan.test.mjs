@@ -143,7 +143,7 @@ function reviewedFixedSourceUpdatePlan() {
       commit: 'c'.repeat(40),
       binding: 'e'.repeat(64),
       verdict: 'approved',
-      documentPath: 'docs/reviews/store-0948-source-review-20261119.json',
+      documentPath: 'docs/reviews/store-0950-rc2-source-review-20261215.json',
       documentSha256: digest,
     },
     scope: [
@@ -157,7 +157,7 @@ function reviewedFixedSourceUpdatePlan() {
         'registry/catalog.json': '2'.repeat(64),
         'registry/catalog/details/dsh-safe-plugin-manager.json': '3'.repeat(64),
         'registry/admission-reviews.json': '4'.repeat(64),
-        'docs/reviews/store-0948-source-review-20261119.json': digest,
+        'docs/reviews/store-0950-rc2-source-review-20261215.json': digest,
       },
     },
     authorization: {
@@ -198,6 +198,13 @@ test('author-requested Catalog recheck plans fail closed on admission, source, o
 test('reviewed fixed-source Catalog updates bind first-party identity, review, file hashes, and exact scope', () => {
   const plan = reviewedFixedSourceUpdatePlan()
   assert.equal(validateManualScanPlan(plan).source.commit, 'c'.repeat(40))
+
+  const refreshedReview = reviewedFixedSourceUpdatePlan()
+  const documentPath = 'docs/reviews/store-0950-rc2-source-review-20261215.json'
+  refreshedReview.review.documentPath = documentPath
+  refreshedReview.preconditions.files[documentPath] = digest
+  delete refreshedReview.preconditions.files['docs/reviews/store-0948-source-review-20261119.json']
+  assert.equal(validateManualScanPlan(refreshedReview).review.documentPath, documentPath)
 
   const thirdParty = reviewedFixedSourceUpdatePlan()
   thirdParty.target.repositoryUrl = 'https://github.com/example/DSH-Store'

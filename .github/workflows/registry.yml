@@ -3,7 +3,7 @@ name: Registry validation
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["registry/**", "src/**", "bin/**", "scripts/**", "test/**", "marketplace/**", "install-counter/**", "package.json", ".github/workflows/registry.yml"]
+    paths: ["registry/**", "src/**", "bin/**", "scripts/**", "test/**", "marketplace/**", "install-counter/**", "package.json", ".github/workflows/registry.yml", ".github/workflows/catalog-automation.yml"]
   push:
     branches: [main]
     paths: ["registry/**", "src/**", "bin/**", "scripts/**", "test/**", "marketplace/**", "install-counter/**", "package.json", ".github/workflows/registry.yml"]
