@@ -96,7 +96,14 @@ export function createCatalogGithubReader(options = {}) {
   function repositorySnapshot(repository) {
     return memo(`repository:${repository.toLowerCase()}`, async () => {
       const value = await query(repository, 'databaseId nameWithOwner url isPrivate isArchived isDisabled pushedAt updatedAt owner { login ... on User { databaseId } ... on Organization { databaseId } } licenseInfo { spdxId } defaultBranchRef { name target { oid ... on Commit { committedDate } } }')
-      if (value.nameWithOwner?.toLowerCase() !== repository.toLowerCase() || value.url !== `https://github.com/${value.nameWithOwner}`
+      if (typeof value.nameWithOwner === 'string' && REPOSITORY.test(value.nameWithOwner)
+        && value.nameWithOwner.toLowerCase() !== repository.toLowerCase()
+        && value.url === `https://github.com/${value.nameWithOwner}`) {
+        throw Object.assign(new Error('Repository renamed or transferred; verify migration before changing the pinned source'), {
+          code: 'CATALOG_REPOSITORY_MIGRATION_REQUIRED',
+        })
+      }
+      if (typeof value.nameWithOwner !== 'string' || value.nameWithOwner.toLowerCase() !== repository.toLowerCase() || value.url !== `https://github.com/${value.nameWithOwner}`
         || !Number.isSafeInteger(value.databaseId) || !Number.isSafeInteger(value.owner?.databaseId)
         || ['isPrivate', 'isArchived', 'isDisabled'].some(key => typeof value[key] !== 'boolean')) throw error('Canonical repository identity changed', 'IDENTITY')
       const ref = value.defaultBranchRef

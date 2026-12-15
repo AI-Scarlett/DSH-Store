@@ -1205,6 +1205,10 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
     }))
     checked = result.candidate
   } catch (error) {
+    if (error?.code === 'CATALOG_REPOSITORY_MIGRATION_REQUIRED') {
+      report.candidateAutoAdmission.deferred = 'Verify repository migration; preserve the existing candidate and fixed Commit.'
+      return
+    }
     if (INFRASTRUCTURE_CODES.has(error?.code) || String(error?.code).startsWith('CATALOG_AUTOMATION_GITHUB_')) {
       report.transientFailures.push({ repository: candidate.repositoryUrl, reason: 'Source lookup unavailable; retain for retry' })
       return
