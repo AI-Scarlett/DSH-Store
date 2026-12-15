@@ -118,6 +118,24 @@ function validateReviewedFixedSourceUpdate(value) {
   }
   if (value.rollback?.type !== 'git-revert' || typeof value.rollback.description !== 'string'
     || value.rollback.description.length < 20) fail('reviewed update rollback must use recoverable Git history')
+  if (source.mode !== undefined && source.mode !== 'first-party-store-compatibility-only') {
+    fail('unsupported reviewed Store update mode')
+  }
+  if (source.mode === 'first-party-store-compatibility-only') {
+    if (target.id !== 'dsh-safe-plugin-manager' || target.repositoryUrl !== 'https://github.com/AI-Scarlett/DSH-Store'
+      || target.version !== source.version
+      || authorization.scope !== 'exact-first-party-store-compatibility-only') {
+      fail('compatibility-only updates must bind the exact same-version first-party Store entry')
+    }
+    const lineage = value.lineage
+    if (!lineage || lineage.status !== 'ahead' || lineage.baseCommit !== target.commit
+      || lineage.sourceCommit !== source.commit
+      || !Number.isSafeInteger(lineage.totalCommits) || lineage.totalCommits < 1) {
+      fail('compatibility-only updates must declare their exact linear source lineage')
+    }
+  } else if (value.lineage !== undefined || authorization.scope !== undefined) {
+    fail('lineage and compatibility scope are limited to the exact first-party Store compatibility refresh')
+  }
   return value
 }
 

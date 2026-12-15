@@ -193,6 +193,39 @@ export function catalogUpdateIdentityMatches(entry, candidate) {
         && candidate.entryIds.every(id => entry.entryIds.includes(id))))
 }
 
+export function reviewedStoreCompatibilityDelta(entry, candidateEntry, releases) {
+  if (!Array.isArray(releases) || releases.length === 0) return false
+  const window = new Set(releases)
+  const unknownOperations = { install: 'unknown', start: 'unknown', uninstall: 'unknown', rollback: 'unknown' }
+  let changed = false
+  const releaseKeys = new Set([
+    ...Object.keys(entry?.compatibility?.dshReleases ?? {}),
+    ...Object.keys(candidateEntry?.compatibility?.dshReleases ?? {}),
+  ])
+  for (const release of releaseKeys) {
+    const before = entry?.compatibility?.dshReleases?.[release] ?? 'unknown'
+    const after = candidateEntry?.compatibility?.dshReleases?.[release] ?? 'unknown'
+    if (before === after) continue
+    if (!window.has(release) || before !== 'unknown' || after !== 'compatible') return false
+    changed = true
+  }
+  const operationKeys = new Set([
+    ...Object.keys(entry?.compatibility?.dshOperations ?? {}),
+    ...Object.keys(candidateEntry?.compatibility?.dshOperations ?? {}),
+  ])
+  for (const release of operationKeys) {
+    const before = entry?.compatibility?.dshOperations?.[release] ?? unknownOperations
+    const after = candidateEntry?.compatibility?.dshOperations?.[release] ?? unknownOperations
+    if (JSON.stringify(before) === JSON.stringify(after)) continue
+    if (!window.has(release)) return false
+    for (const operation of ['install', 'start', 'uninstall', 'rollback']) {
+      if (before[operation] === 'passed' && after[operation] !== 'passed') return false
+    }
+    changed = true
+  }
+  return changed
+}
+
 export function buildCatalogVersionUpdate(
   entry,
   candidate,

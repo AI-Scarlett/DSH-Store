@@ -218,3 +218,49 @@ test('reviewed fixed-source Catalog updates bind first-party identity, review, f
   expandedScope.scope.push('registry/candidates.json')
   assert.throws(() => validateManualScanPlan(expandedScope), /exact Catalog bridge, index, and detail/)
 })
+
+function reviewedStoreCompatibilityRefreshPlan() {
+  const plan = reviewedFixedSourceUpdatePlan()
+  plan.planId = 'store-0950-rc2-compatibility-20261215'
+  plan.source.mode = 'first-party-store-compatibility-only'
+  plan.source.version = plan.target.version
+  plan.authorization.scope = 'exact-first-party-store-compatibility-only'
+  plan.lineage = {
+    status: 'ahead',
+    baseCommit: plan.target.commit,
+    sourceCommit: plan.source.commit,
+    totalCommits: 345,
+  }
+  return plan
+}
+
+test('same-version Store compatibility updates record their exact linear lineage and scope', () => {
+  const plan = reviewedStoreCompatibilityRefreshPlan()
+  assert.equal(validateManualScanPlan(plan).lineage.totalCommits, 345)
+
+  const missingLineage = reviewedStoreCompatibilityRefreshPlan()
+  delete missingLineage.lineage
+  assert.throws(() => validateManualScanPlan(missingLineage), /exact linear source lineage/)
+
+  const wrongBase = reviewedStoreCompatibilityRefreshPlan()
+  wrongBase.lineage.baseCommit = '9'.repeat(40)
+  assert.throws(() => validateManualScanPlan(wrongBase), /exact linear source lineage/)
+
+  const wrongScope = reviewedStoreCompatibilityRefreshPlan()
+  wrongScope.authorization.scope = 'any-compatibility-change'
+  assert.throws(() => validateManualScanPlan(wrongScope), /exact same-version first-party Store entry/)
+
+  const bumpedVersion = reviewedStoreCompatibilityRefreshPlan()
+  bumpedVersion.source.version = '0.9.51'
+  assert.throws(() => validateManualScanPlan(bumpedVersion), /exact same-version first-party Store entry/)
+})
+
+test('only the explicit compatibility refresh mode may carry a recorded lineage span', () => {
+  const ordinary = reviewedFixedSourceUpdatePlan()
+  ordinary.lineage = { status: 'ahead', baseCommit: 'b'.repeat(40), sourceCommit: 'c'.repeat(40), totalCommits: 345 }
+  assert.throws(() => validateManualScanPlan(ordinary), /limited to the exact first-party Store compatibility refresh/)
+
+  const unknownMode = reviewedStoreCompatibilityRefreshPlan()
+  unknownMode.source.mode = 'unlimited-source-update'
+  assert.throws(() => validateManualScanPlan(unknownMode), /unsupported reviewed Store update mode/)
+})
