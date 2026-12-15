@@ -23,7 +23,7 @@
   "manifestPath": "packages/deepblend/bundle/package.json",
   "installPath": "packages/deepblend/bundle",
   "updatePolicy": "external-only",
-  "commit": "73d6755c2c7812dd446e22f455c35d52eb359db9",
+  "commit": "41a3102f2dd572b82306121fb82727808582f6f3",
   "version": "0.40.0",
   "categories": [
     "experimental"
@@ -31,16 +31,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-14T12:42:48.000Z",
-    "observedAt": "2026-12-14T17:34:36.000Z",
+    "updatedAt": "2026-12-15T03:33:56.000Z",
+    "observedAt": "2026-12-15T04:36:00.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-14T17:34:36.000Z",
-      "evidenceUrl": "https://github.com/pearjelly/deep-blend/commit/73d6755c2c7812dd446e22f455c35d52eb359db9",
+      "checkedAt": "2026-12-15T04:36:00.000Z",
+      "evidenceUrl": "https://github.com/pearjelly/deep-blend/commit/41a3102f2dd572b82306121fb82727808582f6f3",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,7 +79,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "bcf193023b6531a4d770f696bbea96727bf988b9f304902d3ddcc69f67eacce3",
+    "binding": "794f3b17edf6a8edfa924dafe631ba1f9c11a0190f526d7b9c3167da1d9ad0e4",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -98,7 +98,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime dependencies do not have one unambiguous fixed lockfile for supply-chain review; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal; Tool-view extension requires key ownership review; registration alone is not a protected component mutation",
   "compatibility": {
-    "dsh": "0.1.5-rc.2 || 0.2.1-rc.1 || 0.2.2-rc.5",
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -180,7 +180,7 @@
         "rollback": "unknown"
       }
     },
-    "node": ">=22.23.3",
+    "node": ">=24.22.3",
     "systems": [],
     "profiles": [
       "web"
