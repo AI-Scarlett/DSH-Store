@@ -80,7 +80,7 @@ function validateReviewedFixedSourceUpdate(value) {
 
   const review = value.review
   if (!review || review.commit !== source.commit || review.binding !== source.sourceBinding
-    || review.verdict !== 'approved' || review.documentPath !== 'docs/reviews/store-0948-source-review-20261119.json'
+    || review.verdict !== 'approved' || review.documentPath !== 'docs/reviews/store-0950-rc2-source-review-20261215.json'
     || !SHA256.test(review.documentSha256 ?? '')) {
     fail('reviewed update must match the exact first-party source review record')
   }

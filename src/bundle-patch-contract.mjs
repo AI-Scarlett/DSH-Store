@@ -188,17 +188,27 @@ export function bundlePatchContract(source) {
         || Object.entries(fields.permissions.value).some(([key, node]) => !['network', 'storage'].includes(key)
           || !['true', 'false'].includes(node.value)))) fail('Unsupported Patch permission metadata requires review')
     }
-    // Official include 1.0.10-alpha.2 permits inject metadata. Support only
-    // the independently verified commands-service form on additive entries;
-    // arbitrary injection shapes and unknown services still require review.
+    // Official include preserves inject metadata on inserted rows. Keep the
+    // accepted service contracts explicit: `commands` is the established
+    // additive host-tool contract, while Store authentication is allowed only
+    // on its exact first-party row and only as the public Connection pair.
+    // Other services, partial pairs, duplicate names, and arbitrary injections
+    // remain a fixed-source review blocker.
     let inject
     if (fields.inject) {
-      if (!inserted || !fields.name || !Array.isArray(fields.inject.value)
-        || fields.inject.value.length !== 1 || (typeof fields.inject.value[0] === 'string'
-          ? fields.inject.value[0] : fields.inject.value[0]?.value) !== 'commands') {
+      const services = Array.isArray(fields.inject.value)
+        ? fields.inject.value.map(item => typeof item === 'string' ? item : item?.value)
+        : null
+      const additiveCommands = services?.length === 1 && services[0] === 'commands'
+      const firstPartyStoreAuth = inserted && id === 'dsh-safe-plugin-manager'
+        && fields.name?.value === 'dsh-safe-plugin-manager'
+        && fields.repository?.value === 'AI-Scarlett/DSH-Store'
+        && services?.length === 2 && services[0] === 'connection'
+        && services[1] === 'connection.authentication'
+      if (!inserted || !fields.name || (!additiveCommands && !firstPartyStoreAuth)) {
         fail('Patch service injection requires an explicit supported additive contract')
       }
-      inject = ['commands']
+      inject = services
     }
     if (fields.name) {
       if (!inserted) fail('Name-qualified override is not an inserted entry; separate implementation review is required')
