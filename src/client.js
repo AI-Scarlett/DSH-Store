@@ -2571,33 +2571,31 @@ window.__ModuleLoader__.load({
       })
     }
 
-    async function fetchDesktopDirectorySnapshot(catalog) {
-      // The official discovery document is an order of magnitude larger than
-      // the other two, so it is read on its own first: fetching all three at
-      // once splits the available link and delays the list the user is
-      // waiting for.
-      const discoveryPromise = fetchDesktopDiscoveryDocument()
-        .then(result => ({ ...result, value: validateDesktopDiscoveryIndex(result.value) }))
-      const discoveryResult = await discoveryPromise.then(
-        value => ({ status: 'fulfilled', value }),
-        reason => ({ status: 'rejected', reason }),
-      )
-      const [catalogIndexResult, candidateResult] = await Promise.allSettled([
-        fetchDesktopCatalogIndex(catalog),
+    async function fetchDesktopDirectorySnapshot(catalog, onPartial) {
+      const snapshot = { discovery: null, candidates: [], discoveryLoading: true, candidatesLoading: true,
+        source: null, candidateSource: null, discoveryError: null, candidateError: null, candidatesUpdatedAt: null }
+      // Only publish supplemental rows against the digest-verified Catalog index.
+      const publish = () => {
+        if (snapshot.catalogIndexEntries && snapshot.discoveryLoading !== snapshot.candidatesLoading) onPartial?.({ ...snapshot })
+      }
+      await Promise.all([
+        fetchDesktopCatalogIndex(catalog).then(entries => { snapshot.catalogIndexEntries = entries; publish() }),
+        fetchDesktopDiscoveryDocument().then(result => {
+          snapshot.discovery = validateDesktopDiscoveryIndex(result.value)
+          snapshot.source = result.source
+        }).catch(error => { snapshot.discoveryError = desktopErrorCode(error) })
+          .finally(() => { snapshot.discoveryLoading = false; publish() }),
         fetchDesktopDirectoryDocument(DESKTOP_DIRECTORY_SOURCES.candidates, {
           maxBytes: DESKTOP_CANDIDATE_MAX_BYTES, timeoutMs: DESKTOP_DISCOVERY_TIMEOUT_MS, errorCode: 'DESKTOP_CANDIDATE', cacheMode: 'default',
-        }).then(result => ({ ...result, value: validateDesktopCandidateRegistry(result.value) })),
+        }).then(result => {
+          const data = validateDesktopCandidateRegistry(result.value)
+          snapshot.candidates = data.entries
+          snapshot.candidatesUpdatedAt = data.registry.updatedAt ?? null
+          snapshot.candidateSource = result.source
+        }).catch(error => { snapshot.candidateError = desktopErrorCode(error) })
+          .finally(() => { snapshot.candidatesLoading = false; publish() }),
       ])
-      if (catalogIndexResult.status === 'rejected') throw catalogIndexResult.reason
-      if (discoveryResult.status === 'rejected') throw discoveryResult.reason
-      return {
-        catalogIndexEntries: catalogIndexResult.value,
-        discovery: discoveryResult.value.value,
-        candidates: candidateResult.status === 'fulfilled' ? candidateResult.value.value.entries : [],
-        source: discoveryResult.value.source,
-        candidateSource: candidateResult.status === 'fulfilled' ? candidateResult.value.source : null,
-        candidateError: candidateResult.status === 'rejected' ? desktopErrorCode(candidateResult.reason) : null,
-      }
+      return snapshot
     }
 
     function desktopDirectoryCategories(values, allowed = null) {
@@ -2614,6 +2612,7 @@ window.__ModuleLoader__.load({
     function createDesktopKnownDirectory(catalog, directorySnapshot) {
       const discoveryRows = Array.isArray(directorySnapshot?.discovery?.entries) ? directorySnapshot.discovery.entries : []
       const candidates = Array.isArray(directorySnapshot?.candidates) ? directorySnapshot.candidates : []
+      const candidateRepositories = new Set(candidates.map(entry => entry.repositoryUrl?.toLowerCase()).filter(Boolean))
       const catalogRows = Array.isArray(directorySnapshot?.catalogIndexEntries)
         ? directorySnapshot.catalogIndexEntries
         : (Array.isArray(catalog?.directoryEntries) ? catalog.directoryEntries : (catalog?.entries || []))
@@ -2626,39 +2625,32 @@ window.__ModuleLoader__.load({
       for (const entry of catalogRows) {
         catalogIndexes.byId.set(entry.id.toLowerCase(), entry)
         if (entry.packageName) catalogIndexes.byPackage.set(entry.packageName.toLowerCase(), entry)
-        if (entry.repositoryUrl && !catalogIndexes.byRepository.has(entry.repositoryUrl.toLowerCase())) {
-          catalogIndexes.byRepository.set(entry.repositoryUrl.toLowerCase(), entry)
+        if (entry.repositoryUrl) {
+          const key = entry.repositoryUrl.toLowerCase()
+          catalogIndexes.byRepository.set(key, catalogIndexes.byRepository.has(key) ? null : entry)
         }
       }
       const rows = []
-      const bySourceId = new Map()
-      const byAlias = new Map()
-      const byPackage = new Map()
+      const represented = new Set()
       const byRepository = new Map()
       const add = row => {
-        const item = { ...row, categories: desktopDirectoryCategories(row.categories) }
+        const item = { ...row, categories: desktopDirectoryCategories(row.categories),
+          candidateRepository: candidateRepositories.has(row.repositoryUrl?.toLowerCase()) }
         item.listingStatus = item.catalogIndexEntry ? 'listed' : 'unlisted'
         rows.push(item)
-        if (item.sourceId) bySourceId.set(item.sourceId.toLowerCase(), item)
-        if (item.alias) byAlias.set(item.alias.toLowerCase(), item)
-        if (item.packageName) byPackage.set(item.packageName.toLowerCase(), item)
+        if (item.catalogIndexEntry) represented.add(item.catalogIndexEntry.id)
         if (item.repositoryUrl) {
-          const matches = byRepository.get(item.repositoryUrl.toLowerCase()) || []
-          matches.push(item)
-          byRepository.set(item.repositoryUrl.toLowerCase(), matches)
+          const key = item.repositoryUrl.toLowerCase()
+          byRepository.set(key, byRepository.has(key) ? null : item)
         }
         return item
       }
-      const findExisting = identity => bySourceId.get(identity.sourceId?.toLowerCase())
-        || byAlias.get(identity.alias?.toLowerCase())
-        || byPackage.get(identity.packageName?.toLowerCase())
-        || (identity.repositoryUrl ? byRepository.get(identity.repositoryUrl.toLowerCase())?.[0] : null)
-        || null
-      const catalogMatch = identity => catalogIndexes.byId.get(identity.sourceId?.toLowerCase())
-        || catalogIndexes.byPackage.get(identity.alias?.toLowerCase())
-        || catalogIndexes.byPackage.get(identity.packageName?.toLowerCase())
-        || catalogIndexes.byRepository.get(identity.repositoryUrl?.toLowerCase())
-        || null
+      const catalogMatch = identity => [
+        catalogIndexes.byId.get(identity.sourceId?.toLowerCase()),
+        catalogIndexes.byPackage.get(identity.packageName?.toLowerCase()),
+        catalogIndexes.byRepository.get(identity.repositoryUrl?.toLowerCase()),
+      ].find(entry => entry && (!identity.repositoryUrl || !entry.repositoryUrl
+        || identity.repositoryUrl.toLowerCase() === entry.repositoryUrl.toLowerCase())) || null
 
       discoveryRows.forEach((entry, index) => {
         const sourceId = entry.sourceId
@@ -2677,14 +2669,8 @@ window.__ModuleLoader__.load({
       })
 
       for (const entry of catalogRows) {
-        const identity = { sourceId: entry.id, alias: '', packageName: entry.packageName, repositoryUrl: entry.repositoryUrl }
-        const existing = findExisting(identity)
-        if (existing) {
-          existing.catalogIndexEntry = entry
-          existing.catalogEntry = trustedCatalogEntry(entry)
-          existing.listingStatus = 'listed'
-          continue
-        }
+        // Only a forward match can represent a package; a repository may host siblings.
+        if (represented.has(entry.id)) continue
         add({
           id: `catalog:${entry.id}`, source: 'catalog', sourceId: entry.id, sourceIndex: null,
           alias: '', packageName: entry.packageName, name: entry.nameZh || entry.nameEn || entry.packageName, description: '',
@@ -2697,8 +2683,7 @@ window.__ModuleLoader__.load({
 
       candidates.forEach((entry, index) => {
         const alias = entry.packageName || entry.name
-        const identity = { sourceId: entry.id, alias, packageName: alias, repositoryUrl: entry.repositoryUrl }
-        const existing = findExisting(identity)
+        const existing = byRepository.get(entry.repositoryUrl?.toLowerCase())
         if (existing) {
           existing.candidateEntry = entry
           return
@@ -2709,7 +2694,7 @@ window.__ModuleLoader__.load({
           description: entry.description, categories: desktopDirectoryCategories(entry.topics, allowedCategories),
           stars: 0, kind: 'store-candidate', repositoryUrl: entry.repositoryUrl, detailUrl: null,
           order: Number.MAX_SAFE_INTEGER,
-          catalogIndexEntry: catalogMatch(identity), catalogEntry: trustedCatalogEntry(catalogMatch(identity)), candidateEntry: entry,
+          catalogIndexEntry: null, catalogEntry: null, candidateEntry: entry,
         })
       })
 
@@ -2759,8 +2744,8 @@ window.__ModuleLoader__.load({
     function desktopDirectoryGitHubInstallEntry(row) {
       const discoveryPlugin = row?.source === 'discovery' && row.kind === 'dsh-plugin'
       const catalogPlugin = Boolean(row?.catalogIndexEntry || row?.catalogEntry)
-      const candidatePlugin = Boolean(row?.candidateEntry)
-      if ((!discoveryPlugin && !catalogPlugin && !candidatePlugin)
+      if (row?.candidateEntry || row?.candidateRepository || row?.source === 'candidate') return null
+      if ((!discoveryPlugin && !catalogPlugin)
         || typeof row.repositoryUrl !== 'string' || !desktopSafeRepositoryUrl(row.repositoryUrl)) return null
       const repositoryUrl = row.repositoryUrl
       const normalizedRepository = repositoryUrl.toLowerCase()
@@ -2796,14 +2781,14 @@ window.__ModuleLoader__.load({
         details,
         risk: catalogEntry?.risk || { installScripts: [] },
         installMode: 'github-default-branch',
-        directorySource: discoveryPlugin ? 'discovery' : catalogPlugin ? 'catalog' : 'candidate',
+        directorySource: discoveryPlugin ? 'discovery' : 'catalog',
         discoveryKind: discoveryPlugin ? row.kind : null,
       }
     }
 
     function desktopDirectoryGitHubInstallReady(entry) {
       if (entry?.installMode !== 'github-default-branch'
-        || !['discovery', 'catalog', 'candidate'].includes(entry.directorySource)
+          || !['discovery', 'catalog'].includes(entry.directorySource)
         || (entry.directorySource === 'discovery' && entry.discoveryKind !== 'dsh-plugin')
         || !desktopSafeRepositoryUrl(entry.repositoryUrl)
         || entry.packageName === 'dsh-safe-plugin-manager'
@@ -3009,7 +2994,9 @@ window.__ModuleLoader__.load({
         setDirectoryState({ status: 'loading' })
         setDirectoryElapsed(0)
         try {
-          const snapshot = await fetchDesktopDirectorySnapshot(catalog)
+          const snapshot = await fetchDesktopDirectorySnapshot(catalog, partial => {
+            if (requestId === directoryRequestId.current) setDirectoryState({ status: 'ready', snapshot: partial })
+          })
           if (requestId === directoryRequestId.current) setDirectoryState({ status: 'ready', snapshot })
         } catch (error) {
           if (requestId === directoryRequestId.current) setDirectoryState({ status: 'error', code: desktopErrorCode(error) })
@@ -3709,7 +3696,7 @@ window.__ModuleLoader__.load({
         return actions
       }
       const directoryGitHubInstallButton = (row, bundle) => {
-        if (bundle?.installed === true) return null
+        if (bundle?.installed === true || (!row.catalogEntry && (directoryState.snapshot?.candidatesLoading || directoryState.snapshot?.candidateError))) return null
         const entry = desktopDirectoryGitHubInstallEntry(row)
         if (!entry) return null
         const available = actionAvailable('install', entry, bundle) && managerSupports('install', entry)
@@ -3854,8 +3841,10 @@ window.__ModuleLoader__.load({
             : '下方先显示 Catalog 记录；搜索框和分类筛选会在目录载入后覆盖全部记录。')) : null,
         directoryState.status === 'error' ? React.createElement('div', { style: styles.notice, role: 'alert' },
           `官网完整目录暂时不可用（${directoryState.code}）；下方仅显示 Catalog 回退记录，搜索结果不代表全部插件。可以刷新后重试。`) : null,
-        directoryState.status === 'ready' && directoryState.snapshot.candidateError
-          ? React.createElement('div', { style: styles.notice, role: 'status' }, '候选审核补充记录暂不可用；公开发现目录与 Catalog 记录仍可浏览。') : null,
+        directoryState.snapshot?.discoveryLoading ? React.createElement('div', { role: 'status' }, '正在读取公开发现索引…') : null,
+        directoryState.snapshot?.candidatesLoading ? React.createElement('div', { role: 'status' }, '正在读取候选记录…') : null,
+        directoryState.snapshot?.discoveryError ? React.createElement('div', { style: styles.notice, role: 'status' }, '公开发现索引暂不可用，当前目录不完整。') : null,
+        directoryState.snapshot?.candidateError ? React.createElement('div', { style: styles.notice, role: 'status' }, '候选审核补充记录暂不可用，当前目录不完整。') : null,
         directoryFiltered.length === 0 && directoryState.status !== 'loading'
           && (!['recommended', 'essential'].includes(view) || rankingState.status === 'ready')
           ? React.createElement('div', { style: styles.marketEmpty },
@@ -3938,8 +3927,8 @@ window.__ModuleLoader__.load({
           page: directoryCurrentPage, pageCount: directoryPageCount,
           hasPrevious: directoryCurrentPage > 1, hasNext: directoryCurrentPage < directoryPageCount,
         }, loading: directoryState.status === 'loading' || rankingState.status === 'loading', onPageChange: setPage }),
-        directoryState.status === 'ready' ? React.createElement('div', { style: styles.muted },
-          `公开索引生成于 ${directoryState.snapshot.discovery.source.generatedAt.slice(0, 10)} · 数据来源 AI-Scarlett/DSH-Store（GitHub，CC BY 4.0，上游署名保留） · Catalog 收录状态不代表审核通过。`) : null)
+        directoryState.snapshot?.discovery ? React.createElement('div', { style: styles.muted },
+          '数据来源 AI-Scarlett/DSH-Store（GitHub，CC BY 4.0，上游署名保留） · Catalog 收录状态不代表审核通过。') : null)
 
       const catalogViewContent = React.createElement(React.Fragment, null,
         view === 'official' ? React.createElement('div', { style: styles.notice, role: 'note' },
@@ -4099,7 +4088,11 @@ window.__ModuleLoader__.load({
                 React.createElement('span', { style: styles.marketStatValue }, String(value)),
                 React.createElement('span', { style: styles.marketStatLabel }, label)))) : null),
         React.createElement('div', { style: styles.marketNotice, role: 'status' },
-          '商城分开提供完整目录、Catalog 审核记录、官网推荐榜和必装榜。收录、审核、推荐和榜单位置是不同信息；完整目录中的 DSH 插件来源可在确认后交给 DSH Desktop 检查，候选与未上架状态仅作建议，最终安装结果只按 DSH 官方管理器返回判断。生态应用、官方受保护组件和格式无效的仓库不提供插件安装动作。',
+          '商城分开提供完整目录、Catalog 审核记录、官网推荐榜和必装榜。收录、审核、推荐和榜单位置是不同信息；候选记录仅供浏览，不提供安装操作。最终安装结果只按 DSH 官方管理器返回判断。',
+          loadState.status === 'ready' ? React.createElement('div', { style: styles.muted },
+            [['Catalog 更新', loadState.catalog.registry.updatedAt], ['候选更新', directoryState.snapshot?.candidatesUpdatedAt],
+              ['公开索引生成', directoryState.snapshot?.discovery?.source.generatedAt]].map(([label, value]) =>
+              `${label}：${Number.isFinite(Date.parse(value)) ? new Date(value).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '未知'}`).join(' · ')) : null,
           loadState.status === 'ready' && loadState.catalog.deliverySource === 'github-pages'
             ? React.createElement('div', { style: styles.muted }, 'GitHub Raw 暂不可用，当前由同仓库 GitHub Pages 目录镜像提供数据。') : null,
           loadState.status === 'ready' && !loadState.runtimeVersion

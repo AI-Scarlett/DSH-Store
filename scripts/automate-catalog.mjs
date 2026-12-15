@@ -1193,6 +1193,11 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
     admitted: [],
     rejected: [],
   }
+  if (probe.mode === 'dump-config-dry-run' && !dshReleaseWindow.releases.every(release =>
+    probe.results.some(row => row.version === release && row.method === 'config-composition' && row.status === 'unknown'))) {
+    report.candidateAutoAdmission.deferred = 'Incomplete current release window; retain for retry'
+    return
+  }
   let checked
   try {
     const result = await retryInfrastructure(() => checkRepository(candidate.repositoryUrl, '', {
@@ -1200,6 +1205,10 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
     }))
     checked = result.candidate
   } catch (error) {
+    if (INFRASTRUCTURE_CODES.has(error?.code) || String(error?.code).startsWith('CATALOG_AUTOMATION_GITHUB_')) {
+      report.transientFailures.push({ repository: candidate.repositoryUrl, reason: 'Source lookup unavailable; retain for retry' })
+      return
+    }
     candidate.status = 'rejected'
     candidate.route = routeForFailure(error?.code)
     candidate.statusReason = `${error?.code ?? 'CANDIDATE_PRECHECK_FAILED'}: ${boundedText(error?.message, 'candidate fixed-source precheck failed')}`
@@ -1215,13 +1224,21 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
     report.rejectedCandidates.push({ repository: candidate.repositoryUrl, commit: probedCommit, reason: candidate.statusReason })
     return
   }
-  checked.compatibility = {
+  if (probe.mode !== 'dump-config-dry-run') checked.compatibility = {
     ...(checked.compatibility ?? {}),
     dsh: checked.compatibility?.dsh ?? candidate.compatibility?.dsh ?? '',
     dshReleases: releases,
   }
   const analysis = await retryInfrastructure(() => analyzeFixedSource(checked, policy, github))
   const entry = automatedEntry(checked, analysis, observedAt)
+  if (probe.mode === 'dump-config-dry-run' && entry.admission.state !== 'rejected') {
+    candidate.status = 'reviewing'
+    candidate.statusReason = boundedText(`Configuration composed; not installable. ${entry.statusReason || 'Separate fixed-source admission plan required.'}`, 'Review required.')
+    report.candidateAutoAdmission.staticReview = { state: entry.admission.state, binding: entry.admission.binding,
+      sourceDigest: analysis.sourceDigest, declaredReleases: checked.compatibility.dshReleases }
+    report.candidateAutoAdmission.deferred = candidate.statusReason
+    return
+  }
   if (entry.status !== 'approved' || !supportsDshReleaseWindow(entry, dshReleaseWindow.releases)) {
     candidate.status = 'rejected'
     candidate.route = routeForFailure('AUTOMATIC_POLICY_REJECTED')

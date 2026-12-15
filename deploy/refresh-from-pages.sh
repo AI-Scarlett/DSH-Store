@@ -47,12 +47,25 @@ fi
 readonly health_resolve="$store_domain:$health_port:127.0.0.1"
 readonly health_base="$health_scheme://$store_domain"
 
+# Both public nginx roots must follow the release pointer, not a snapshot
+# of its current destination. The HTTP mirror has no local-site frontend.
+check_storefront_pointer() {
+  if test "$health_scheme" = https; then
+    local pointer="$deploy_root/local-site/current"
+    if ! test -L "$pointer" || ! test "$(readlink "$pointer")" = "$current_link"; then
+      printf 'DSH_STORE_REFRESH_BLOCKED: %s must link directly to %s; preserve independent content for review\n' "$pointer" "$current_link" >&2
+      return 1
+    fi
+  fi
+}
+
 exec 9>"$lock_file"
 if ! flock -n 9; then
   printf '%s\n' 'DSH_STORE_REFRESH_SKIPPED reason=already-running'
   exit 0
 fi
 
+check_storefront_pointer
 install -d -o root -g root -m 0755 "$deploy_root/incoming" "$deploy_root/releases" "$deploy_root/backups"
 incoming=$(mktemp -d "$deploy_root/incoming/pages-sync.XXXXXX")
 candidate=''
@@ -583,6 +596,7 @@ printf 'backup_utc=%s\nold_target=%s\nnew_source_commit=%s\n' \
   sha256sum -c MANIFEST.sha256 >/dev/null
 )
 
+check_storefront_pointer
 ln -s "$candidate" "$current_link.next.$BASHPID"
 mv -Tf "$current_link.next.$BASHPID" "$current_link"
 switched=1

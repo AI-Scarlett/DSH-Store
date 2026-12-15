@@ -7,7 +7,7 @@ import { loadCatalogFromFiles } from '../src/catalog.mjs'
 import { githubClient } from './author-contact-http.mjs'
 import { CONTACT_POLICY, contactBody, humanIdentity, reserveContact, readContactState } from './author-contact-state.mjs'
 import { resolveTargets } from './resolve-author-notice-targets.mjs'
-import { buildAuthorNoticePlan, canonicalExistingIssues, MAX_AUTHOR_NOTICE_ACTIONS, sha256 } from './plan-author-notices.mjs'
+import { buildAuthorNoticePlan, canonicalExistingIssues, MAX_AUTHOR_NOTICE_ACTIONS, MAX_CANDIDATE_COVERAGE_REPOSITORIES, sha256 } from './plan-author-notices.mjs'
 
 const MANAGED_LABEL = 'author-action-required'
 const ACTION_TYPES = new Set(['create'])
@@ -60,7 +60,7 @@ export function validatePlan(plan) {
     requiredString(plan?.preconditions?.[name], `preconditions.${name}`, /^[0-9a-f]{64}$/)
   }
   if (!Array.isArray(plan.requiredLabels) || !Array.isArray(plan.actions)) throw new Error('plan arrays are missing')
-  if (!Array.isArray(plan.candidateCoverage) || plan.candidateCoverage.length > 2_500) {
+  if (!Array.isArray(plan.candidateCoverage) || plan.candidateCoverage.length > MAX_CANDIDATE_COVERAGE_REPOSITORIES) {
     throw new Error('candidate coverage ledger is missing or exceeds its bound')
   }
   requiredString(plan.candidateCoverageFingerprint, 'candidateCoverageFingerprint', /^[0-9a-f]{64}$/)

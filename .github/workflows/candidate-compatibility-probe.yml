@@ -14,7 +14,7 @@ on:
       versions:
         description: Comma-separated official DSH versions (default latest-three)
         required: false
-        default: 0.2.2-rc.5,0.2.2-rc.4,0.2.2-rc.3
+        default: ''
         type: string
 
 permissions:
@@ -26,11 +26,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Resolve the official release window
+        id: window
+        run: node scripts/resolve-dsh-upgrade-matrix.mjs
       - name: Validate inputs
         env:
           REPOSITORY: ${{ inputs.repository }}
           COMMIT: ${{ inputs.commit }}
-          VERSIONS: ${{ inputs.versions }}
+          VERSIONS: ${{ inputs.versions || join(fromJSON(steps.window.outputs.releases), ',') }}
         run: |
           node - <<'NODE'
           const repository = process.env.REPOSITORY || ''
@@ -38,19 +47,18 @@ jobs:
           const versions = (process.env.VERSIONS || '').split(',').map(v => v.trim()).filter(Boolean)
           if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) throw new Error('repository must be owner/repo')
           if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('commit must be a full 40-character SHA')
+          const rows = require('./registry/candidates.json').entries.filter(row => row.repositoryUrl.toLowerCase() === `https://github.com/${repository}`.toLowerCase())
+          if (rows.length !== 1 || rows[0].latestCommit !== commit || rows[0].status !== 'discovered' || rows[0].route !== 'direct-review') throw new Error('Not an eligible fixed candidate')
           if (versions.length < 1 || versions.length > 3) throw new Error('versions must contain 1 to 3 values')
           if (versions.some(v => !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(v))) throw new Error('invalid DSH version')
           NODE
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - name: Install pnpm (the DSH CLI forwards package operations to pnpm)
         run: npm install --global pnpm@10.32.1
       - name: Probe each DSH version
         env:
           REPOSITORY: ${{ inputs.repository }}
           COMMIT: ${{ inputs.commit }}
-          VERSIONS: ${{ inputs.versions }}
+          VERSIONS: ${{ inputs.versions || join(fromJSON(steps.window.outputs.releases), ',') }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/probe"
@@ -64,46 +72,19 @@ jobs:
             status="unknown"
             method="none"
             detail=""
-            if timeout 300 npm install --no-audit --no-fund --prefix "$work/runtime" "@deepseek-ai/dsh@$version" >"$work/install.log" 2>&1; then
+            if timeout 300 npm install --ignore-scripts --no-audit --no-fund --prefix "$work/runtime" "@deepseek-ai/dsh@$version" >"$work/install.log" 2>&1; then
               cli="$work/runtime/node_modules/@deepseek-ai/dsh/lib/bin.js"
               if [ -f "$cli" ] && node "$cli" --version >"$work/version.log" 2>&1; then
                 export DSH_HOME="$work/home"
                 if timeout 300 node "$cli" plugin --profile probe add "github:$REPOSITORY#$COMMIT" --ignore-scripts >"$work/add.log" 2>&1; then
                   if timeout 120 node "$cli" --profile probe --dump-config >"$work/dump.txt" 2>"$work/dump.err"; then
-                    if timeout 300 node "$cli" plugin --profile probe add "@deepseek-ai/dsh-web-app@$version" --ignore-scripts >>"$work/add.log" 2>&1; then
-                      node "$cli" --profile probe --host 127.0.0.1 --port 0 --no-open >"$work/boot.log" 2>&1 &
-                      boot_pid=$!
-                      boot_ok=false
-                      for _ in $(seq 1 60); do
-                        if grep -q "dsh web:" "$work/boot.log" 2>/dev/null && kill -0 "$boot_pid" 2>/dev/null; then
-                          sleep 5
-                          kill -0 "$boot_pid" 2>/dev/null && boot_ok=true
-                          break
-                        fi
-                        kill -0 "$boot_pid" 2>/dev/null || break
-                        sleep 1
-                      done
-                      kill "$boot_pid" 2>/dev/null || true
-                      wait "$boot_pid" 2>/dev/null || true
-                      if [ "$boot_ok" = true ]; then
-                        status="compatible"
-                        method="host-boot"
-                        detail="candidate bundle loaded in a real DSH host for this version"
-                      else
-                        status="incompatible"
-                        detail="host boot failed: $(tail -c 400 "$work/boot.log" | tr '\n' ' ')"
-                      fi
-                    else
-                      status="incompatible"
-                      detail="web-app bundle install failed: $(tail -c 400 "$work/add.log" | tr '\n' ' ')"
-                    fi
+                    method="config-composition"
+                    detail="configuration composed; host compatibility unverified"
                   else
-                    status="incompatible"
-                    detail="--dump-config failed: $(tail -c 400 "$work/dump.err" | tr '\n' ' ')"
+                    detail="configuration unavailable; review required"
                   fi
                 else
-                  status="incompatible"
-                  detail="plugin add failed: $(tail -c 400 "$work/add.log" | tr '\n' ' ')"
+                  detail="candidate installation unavailable; retry or review"
                 fi
               else
                 detail="official DSH CLI unavailable"
@@ -122,14 +103,12 @@ jobs:
           name: candidate-compatibility-probe
           path: |
             ${{ runner.temp }}/probe/compatibility.json
-            ${{ runner.temp }}/probe/**/*.log
-            ${{ runner.temp }}/probe/**/*.err
           if-no-files-found: error
           retention-days: 14
 
   admission:
     needs: probe
-    if: needs.probe.result == 'success'
+    if: needs.probe.result == 'success' && github.ref == 'refs/heads/main' && inputs.versions == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # Only one candidate admission may write the Catalog at a time. Without
@@ -215,8 +194,8 @@ jobs:
           CATALOG_BRANCH="$branch" node scripts/create-catalog-commit.mjs --output "$RUNNER_TEMP/create-catalog-commit-response.json"
           commit_oid=$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' "$RUNNER_TEMP/create-catalog-commit-response.json")
           pr_url=$(gh pr create --base main --head "$branch" \
-            --title "chore: auto-admit probed plugin candidate" \
-            --body "Generated by the candidate auto-admission path. It re-ran the fixed-source precheck and policy analysis for the probed repository at its fixed Commit, required latest-three host-boot compatibility, and applied only the accepted candidate to the Catalog. The probe ran on an isolated read-only runner with no secrets. The PR passed npm run check and CodeQL before merge.")
+            --title "chore: record static candidate triage" \
+            --body "Generated by the candidate auto-admission path. It re-ran the fixed-source precheck and policy analysis for the probed repository at its fixed Commit, and recorded only static triage. Composition alone cannot approve installation. The probe ran on an isolated read-only runner with no secrets. The PR passed npm run check and CodeQL before merge.")
           echo "url=$pr_url" >> "$GITHUB_OUTPUT"
           gh workflow run registry.yml --ref "$branch"
           validation_run_id=''

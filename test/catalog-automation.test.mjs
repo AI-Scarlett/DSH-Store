@@ -246,8 +246,10 @@ test('scheduled automation uses a policy PR and never executes third-party packa
   assert.match(workflow, /reviewed-fixed-source-catalog-update/)
   assert.match(workflow, /update reviewed DSH-Store fixed source/)
   assert.match(workflow, /Catalog-only policy workflow/)
-  assert.match(workflow, /author-notifications:[\s\S]+inputs\.manual_scan_plan_branch == ''/)
-  assert.match(workflow, /owner-report:[\s\S]+inputs\.manual_scan_plan_commit == ''/)
+  const ordinaryRun = ['manual_scan_plan_branch', 'manual_scan_plan_commit', 'reviewed_store_update_branch', 'reviewed_store_update_commit']
+    .map(input => `inputs.${input} == ''`).join(' && ')
+  assert.equal(workflow.match(/^  author-notifications:\n    needs: .*\n    if: (.*)$/m)?.[1], `needs.update.result == 'success' && ${ordinaryRun}`)
+  assert.equal(workflow.match(/^  owner-report:\n    needs: .*\n    if: (.*)$/m)?.[1], `always() && ${ordinaryRun}`)
   assert.match(source, /if \(manualScanPlan\)/)
   assert.match(source, /manualWithdrawalDetailPaths/)
   assert.match(source, /type: manualScanPlan\.type === 'author-requested-catalog-recheck'/)
@@ -668,10 +670,7 @@ test('the candidate probe dispatch rotates the pool instead of the file head', a
   const dispatch = await read('.github/workflows/candidate-dispatch.yml')
   // Selecting the head of the registry re-probed the same oldest candidates
   // every cycle, so the rest of the backlog never received a probe.
-  assert.ok(dispatch.includes('cron: "7,52 * * * *"'))
-  assert.ok(dispatch.includes('45 * 60 * 1000'))
-  assert.match(dispatch, /cycle/)
-  assert.match(dispatch, /sha256/)
-  assert.match(dispatch, /\.slice\(0, 3\)/)
+  assert.ok(dispatch.includes('cron: "7,37 * * * *"'))
+  assert.match(dispatch, /selectProbes\(registry.entries, Number\(process.env.GITHUB_RUN_NUMBER\)\)/)
   assert.match(dispatch, /max-parallel: 2/)
 })
