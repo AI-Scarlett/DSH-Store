@@ -41,7 +41,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "user-reviewed",
-  "commit": "2c77452d245eccfb909205d7b520d7f39a30775e",
+  "commit": "cd3cc83514412bd30fa7ce21086f38cb2a0431a2",
   "version": "0.9.50",
   "categories": [
     "marketplace",
@@ -50,59 +50,71 @@
   "featured": true,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-08T09:31:57.000Z",
-    "observedAt": "2026-11-08T09:55:00.000Z",
+    "updatedAt": "2026-12-15T05:44:40.000Z",
+    "observedAt": "2026-12-15T06:10:00.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
-      "method": "first-party-fixed-source-release-review",
-      "checkedAt": "2026-11-20T20:55:00.000Z",
-      "evidenceUrl": "https://github.com/AI-Scarlett/DSH-Store/commit/2c77452d245eccfb909205d7b520d7f39a30775e",
+      "method": "automated-fixed-source-update-v3",
+      "checkedAt": "2026-12-15T06:10:00.000Z",
+      "evidenceUrl": "https://github.com/AI-Scarlett/DSH-Store/commit/cd3cc83514412bd30fa7ce21086f38cb2a0431a2",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
-      "summary": null
+      "summary": "The same-version fixed Commit passed Catalog identity and source-contract review; installation still requires a separate local risk review."
     },
     "installability": {
-      "status": "verified",
-      "method": "official-cli-disposable-profile-ci",
-      "checkedAt": "2026-11-20T20:55:00.000Z",
-      "evidenceUrl": "https://github.com/AI-Scarlett/DSH-Store/actions/runs/44738507460",
-      "dshRelease": "0.2.2-rc.5",
+      "status": "unknown",
+      "method": null,
+      "checkedAt": null,
+      "evidenceUrl": null,
+      "dshRelease": null,
       "systems": [],
       "profiles": [],
-      "summary": "Install, start and uninstall passed for DSH 0.2.2-rc.3, 0.2.2-rc.4 and 0.2.2-rc.5 in disposable profiles; rollback remains unknown."
+      "summary": "The updated fixed Commit was not installed or built by Catalog automation."
     },
     "runtime": {
-      "status": "verified",
-      "method": "official-cli-disposable-profile-runtime-matrix",
-      "checkedAt": "2026-11-20T20:55:00.000Z",
-      "evidenceUrl": "https://github.com/AI-Scarlett/DSH-Store/actions/runs/44738507460",
-      "dshRelease": "0.2.2-rc.5",
+      "status": "unknown",
+      "method": null,
+      "checkedAt": null,
+      "evidenceUrl": null,
+      "dshRelease": null,
       "systems": [],
       "profiles": [],
-      "summary": "The fixed source tree passed the disposable runtime matrix on the exact latest-three DSH window; Desktop UI is still unverified."
+      "summary": "No DSH runtime acceptance was carried forward after the source changed."
     },
     "securityReview": {
       "status": "unknown",
-      "method": "owner-reviewed-bounded-static-fixed-source-analysis",
-      "checkedAt": "2026-11-20T20:55:00.000Z",
-      "evidenceUrl": "https://github.com/AI-Scarlett/DSH-Store/commit/2c77452d245eccfb909205d7b520d7f39a30775e",
+      "method": null,
+      "checkedAt": null,
+      "evidenceUrl": null,
       "dshRelease": null,
       "systems": [],
       "profiles": [],
-      "summary": "Complete bounded scan of the fixed commit; existing elevated permissions retained and no independent audit performed."
+      "summary": "Automated fixed-source review is not an independent security audit."
     }
+  },
+  "admission": {
+    "engine": "bounded-source-v3",
+    "binding": "16c5e311c2ebc89583e5e5f6806a95133bc40c686da3b1457e7e65f2610b1034",
+    "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
+    "state": "reviewed",
+    "sourceContract": "verified",
+    "coverage": "complete",
+    "capabilities": "reviewed",
+    "compatibility": "per-version-declaration",
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "dsh-safe-plugin-manager"
   ],
+  "configOverrides": [],
   "status": "approved",
   "statusReason": null,
   "compatibility": {
-    "dsh": "0.0.1-rc.5 || >=0.1.0-rc.6 <0.2.0 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.5-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-alpha.1 || 0.2.1-alpha.2 || 0.2.1-alpha.3 || 0.2.1-alpha.4 || 0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-alpha.2 || 0.2.2-alpha.3 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5",
+    "dsh": "0.0.1-rc.5 || >=0.1.0-rc.6 <0.2.0 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.5-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-alpha.1 || 0.2.1-alpha.2 || 0.2.1-alpha.3 || 0.2.1-alpha.4 || 0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-alpha.2 || 0.2.2-alpha.3 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.2.3-alpha.4 || 0.3.0-alpha.1 || 0.3.0-rc.2",
     "dshReleases": {
       "rc.7": "compatible",
       "rc.8": "compatible",
@@ -142,13 +154,10 @@
       "0.2.2-rc.3": "compatible",
       "0.2.2-rc.4": "compatible",
       "0.2.2-rc.5": "compatible",
-      "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown",
+      "0.3.0-rc.1": "compatible",
       "0.2.3-alpha.4": "unknown",
       "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.2": "unknown"
+      "0.3.0-rc.2": "compatible"
     },
     "dshOperations": {
       "rc.7": {
@@ -199,10 +208,46 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.2-rc.1": {
-        "install": "passed",
-        "start": "passed",
-        "uninstall": "passed",
+      "0.1.3-alpha.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.1.3-alpha.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.1.5-alpha.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.1.5-alpha.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.1.5-rc.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.1.5-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.1.6-alpha.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
         "rollback": "unknown"
       },
       "0.1.7-alpha.1": {
@@ -313,6 +358,12 @@
         "uninstall": "passed",
         "rollback": "unknown"
       },
+      "0.2.2-rc.1": {
+        "install": "passed",
+        "start": "passed",
+        "uninstall": "passed",
+        "rollback": "unknown"
+      },
       "0.2.2-rc.2": {
         "install": "passed",
         "start": "unknown",
@@ -337,22 +388,10 @@
         "uninstall": "passed",
         "rollback": "unknown"
       },
-      "0.2.3-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
+      "0.3.0-rc.1": {
+        "install": "passed",
+        "start": "passed",
+        "uninstall": "passed",
         "rollback": "unknown"
       },
       "0.2.3-alpha.4": {
@@ -367,12 +406,6 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
@@ -381,7 +414,7 @@
       }
     },
     "latestWindow": {
-      "state": "recheck-required",
+      "state": "current",
       "releases": [
         "0.3.0-alpha.1",
         "0.3.0-rc.1",
@@ -395,27 +428,24 @@
     ]
   },
   "details": {
-    "pluginType": "feature",
+    "pluginType": "unknown",
     "installSource": "github",
     "license": "MIT",
     "permissions": {
       "level": "high",
       "files": "write",
-      "network": "specified-services",
+      "network": "any",
       "commands": "restricted",
       "credentials": [
-        "none"
+        "api-key",
+        "web-session-token"
       ]
     },
-    "externalDependencies": [
-      "GitHub Raw/API",
-      "GitHub Pages catalog mirror",
-      "macOS launchd (optional bundled Guardian)"
-    ],
-    "reviewStatus": "author-verified"
+    "externalDependencies": [],
+    "reviewStatus": "manual-review"
   },
   "risk": {
     "installScripts": [],
-    "review": "owner-reviewed-bounded-source-review; high risk; no independent security audit"
+    "review": "automated-fixed-source-policy-v1"
   }
 }
