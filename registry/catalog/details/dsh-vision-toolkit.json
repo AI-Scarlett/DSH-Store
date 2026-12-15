@@ -23,24 +23,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "1490743f3b394589257b4568d2c4753f2c088d03",
-  "version": "0.1.54",
+  "commit": "8bce9ae076fc25e4192d75e907b5f1dfaa7d6fc4",
+  "version": "0.1.55",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-29T06:24:06.000Z",
-    "observedAt": "2026-11-29T16:29:49.000Z",
+    "updatedAt": "2026-12-15T13:30:38.000Z",
+    "observedAt": "2026-12-15T21:48:15.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-29T16:29:49.000Z",
-      "evidenceUrl": "https://github.com/Anionex/dsh-vision-toolkit/commit/1490743f3b394589257b4568d2c4753f2c088d03",
+      "checkedAt": "2026-12-15T21:48:15.000Z",
+      "evidenceUrl": "https://github.com/Anionex/dsh-vision-toolkit/commit/8bce9ae076fc25e4192d75e907b5f1dfaa7d6fc4",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,14 +79,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "a61557b5b92b500e2fc107abbe21758891fc78a5899735fadb59892ede2704f2",
+    "binding": "5cbf50bc6079bd329c40fe4f588359c80cc8c41323dd05aaf53f157d9db10719",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "vision-toolkit"
@@ -95,7 +95,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; package contains unsupported artifacts requiring review: patches/vision-tools-dsh.patch, runtime/requirements.lock, vendor/agent-vision-toolkit/bin/crop, vendor/agent-vision-toolkit/bin/detect, vendor/agent-vision-toolkit/bin/glance; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains",
   "compatibility": {
-    "dsh": ">=0.1.0-rc.8 <0.2.0 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3",
+    "dsh": ">=0.1.0-rc.8 <0.2.0 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3 || 0.3.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "compatible",
@@ -120,12 +120,9 @@
       "0.2.2-rc.3": "compatible",
       "0.2.2-rc.5": "compatible",
       "0.2.3-alpha.3": "compatible",
-      "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.4": "unknown",
+      "0.3.0-rc.2": "compatible",
       "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.2": "unknown"
+      "0.3.0-rc.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -266,19 +263,7 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.3-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.4": {
+      "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -291,12 +276,6 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
