@@ -23,24 +23,24 @@
   "manifestPath": "packages/dsh-sbtd/package.json",
   "installPath": "packages/dsh-sbtd",
   "updatePolicy": "external-only",
-  "commit": "ce9c86d012938ac2928c0cad543b821ff7d09f0e",
-  "version": "0.2.0-rc.3",
+  "commit": "be099ddb5d0a8bb7e18fe736eb4c0f2eb6fa72ce",
+  "version": "0.2.0-rc.4",
   "categories": [
     "workflow"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-11T06:53:33.000Z",
-    "observedAt": "2026-12-11T07:46:06.000Z",
+    "updatedAt": "2026-12-15T04:41:02.000Z",
+    "observedAt": "2026-12-15T05:38:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-11T07:46:06.000Z",
-      "evidenceUrl": "https://github.com/KunoLu/sbtd-plugins/commit/ce9c86d012938ac2928c0cad543b821ff7d09f0e",
+      "checkedAt": "2026-12-15T05:38:19.000Z",
+      "evidenceUrl": "https://github.com/KunoLu/sbtd-plugins/commit/be099ddb5d0a8bb7e18fe736eb4c0f2eb6fa72ce",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,7 +79,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "26f65ce84720619e8ada5f062cf0aed8b8bbed71e01f28d3c036df8f7674b54b",
+    "binding": "728eab5108e53c413d69ebe39b8f9e4ad56b0e1c233f8e08590e790a6aadbb84",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "unverified",
@@ -93,9 +93,9 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; runtime artifact is missing from the distributable surface: ./dist/index.js; runtime artifact is missing from the distributable surface: ./dist/index.d.ts; fixed-source scan is incomplete; unobserved capability signals are unknown",
+  "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; runtime artifact is missing from the distributable surface: ./dist/index.js; runtime artifact is missing from the distributable surface: ./dist/index.d.ts; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal",
   "compatibility": {
-    "dsh": ">=0.2.0-rc.2 <0.3.0-0",
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -105,9 +105,6 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown",
-      "0.2.3-alpha.4": "unknown",
       "0.3.0-alpha.1": "unknown",
       "0.3.0-rc.1": "unknown",
       "0.3.0-rc.2": "unknown"
@@ -156,24 +153,6 @@
         "rollback": "unknown"
       },
       "0.1.2-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.4": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
