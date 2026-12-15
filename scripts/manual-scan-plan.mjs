@@ -71,7 +71,7 @@ function validateReviewedFixedSourceUpdate(value) {
 
   const source = value.source
   if (!source || source.repositoryUrl !== repositoryUrl || !FULL_SHA.test(source.commit ?? '')
-    || !FULL_SHA.test(source.sourceTree ?? '') || source.packageName !== 'dsh-safe-plugin-manager'
+    || source.sourceTree !== 'dcb7b6f580f3d100601a65b8f7c8bcc44b535eba' || source.packageName !== 'dsh-safe-plugin-manager'
     || !RELEASE.test(source.version ?? '') || source.manifestPath !== 'package.json'
     || !Array.isArray(source.entryIds) || source.entryIds.length !== 1 || source.entryIds[0] !== target.id
     || !SHA256.test(source.sourceBinding ?? '') || !SHA256.test(source.sourceDigest ?? '')) {

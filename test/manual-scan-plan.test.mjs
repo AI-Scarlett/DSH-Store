@@ -131,7 +131,7 @@ function reviewedFixedSourceUpdatePlan() {
     source: {
       repositoryUrl: 'https://github.com/AI-Scarlett/DSH-Store',
       commit: 'c'.repeat(40),
-      sourceTree: 'd'.repeat(40),
+      sourceTree: 'dcb7b6f580f3d100601a65b8f7c8bcc44b535eba',
       packageName: 'dsh-safe-plugin-manager',
       version: '0.9.48',
       manifestPath: 'package.json',

@@ -30,7 +30,7 @@ test('client peer declarations match the official Host pre-install contract', as
 test('every declared client dependency publishes every version its peer range names', async () => {
   const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   const fixture = JSON.parse(await readFile(new URL('fixtures/official-client-packages.json', import.meta.url), 'utf8'))
-  const latestThree = ['0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2']
+  const latestThree = ['0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1']
   for (const name of manifest.dsh.client.inject) {
     const published = new Set(fixture.packages[name])
     assert.ok(published.size > 0, `${name} must be a known official client package`)

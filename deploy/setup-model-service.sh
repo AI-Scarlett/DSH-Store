@@ -51,7 +51,7 @@ if [ -f "$REPO_ROOT/scripts/serve-marketplace.mjs" ] && [ -f "$REPO_ROOT/src/ai-
 else
   echo "[+] 解包内置自包含后端服务模块..."
   cat << 'BUNDLE_EOF' | base64 -d | tar -xz -C "$SERVICE_DIR"
-H4sIAFCwIGsAA+y9aXdcx5Eo6PfOmTNnMJ9nPl/i8amqxNqwUoJFoiESktDmZgCS2w3AxEXVBXDF
+H4sIAKO0IGsAA+y9aXdcx5Eo6PfOmTNnMJ9nPl/i8amqxNqwUoJFoiESktDmZgCS2w3AxEXVBXDF
 2ly3iiSaRh9atjZbm3drsS3Zlq3jfibltluiRck+Z/7A/Ic2AZKf/GH+wMSS6715qwoUSbFtli2i
 KjMyMjMyMjIyMjKyeLrlV874G0Hx6ajZ+Nwd+ZTL5cnxcQ//wif+t1weHR/zRibGRsojowcnDo54
 5ZGRg2Plz3nlO9Mc+9ONOn4bmvJp8cQ791/l87/93//75/775z533K94Jxe8f/LEB9M+93/Af6Pw

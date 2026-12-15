@@ -12,6 +12,7 @@
     "cordis.patch.yml",
     "deploy/setup-model-service.sh",
     "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json",
+    "docs/reviews/store-0950-rc2-source-review-20261215.json",
     "package.json",
     "scripts/manual-scan-plan.mjs",
     "src/bundle-patch-contract.mjs",
@@ -29,6 +30,7 @@
     "cordis.patch.yml": "1651224daaeeb8158f7d3d22c2baf9eacf74f68d909dab8bc69af1c62036a23b",
     "deploy/setup-model-service.sh": "5203ee0265b0df3d13c44ad4be447fc8c804353bf017d18193576ef0301d117f",
     "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json": "8c1caa28883d875f851636073de0ca63bba235cdb06b42c38ff906e7d48c7a0d",
+    "docs/reviews/store-0950-rc2-source-review-20261215.json": null,
     "package.json": "34893220e6be0e5dd17ac34ad39ea985df7082a3fcdabf68b5b1cc2c4240fcad",
     "scripts/manual-scan-plan.mjs": "91c3152c921d77840102e9714bb5c0b1f9ebcf04b6a027537a84835f46230a0f",
     "src/bundle-patch-contract.mjs": "c73629569511470127160b0ae4527a55a84d3d8377a577a4da7785c95820ec44",
@@ -44,16 +46,17 @@
     ".github/workflows/registry.yml": "6483bfee3adac8acc9cee4da104878803f86a1b1f6a22ed081eefa062b0f5903",
     "README.md": "9fdeab6ddd6cd812739958ad46dc29da178613686476607b0491db3ca84cb016",
     "cordis.patch.yml": "5a04681de1319c04126832f076d9e6fc8681d3aa933b2d087e2aaca8a063a334",
-    "deploy/setup-model-service.sh": "709624f4d6a28d5a6d6b01ebfc5f09092ae3c0132735a4142307fd37b6319a57",
+    "deploy/setup-model-service.sh": "8ebe5cda13a1a6a41a7058b2258f1da3c90604130f0e453ab7b73044829fdf2f",
+    "docs/reviews/store-0950-rc2-source-review-20261215.json": "0f5f8c7b6fc8b919eb3d44bdb78fc849ee7d1bdc783b09dfc9a69186e9b007ca",
     "package.json": "5d732441740bed0e573dbd4c0c5864f46ab6c9979c986465c418e2d7eb42133e",
-    "scripts/manual-scan-plan.mjs": "7e69e30370a6da57abfda4450ad5fae7a3c7f71ce6458755490d3dd0e86492b7",
+    "scripts/manual-scan-plan.mjs": "0c227e38fe8ffc07f430b9a3596a7afa24f12b8930a1ed07aac71dc2c2b6b925",
     "src/bundle-patch-contract.mjs": "7248a91c159885bd478b78ffe0767941f192f7ad6378dda5974250008aa6f47a",
     "test/admission-policy-v2.test.mjs": "304f97564e0ec85da38040cbbaeb678f7e76e2ff708fa602731e785d9333203d",
     "test/contracts.test.mjs": "dbe168df8400ef12e76ed5e809972d33c2e4d1e2e30c73d93bc5b656e8c0b570",
     "test/fixtures/official-client-packages.json": "be3db2d59d5197e8e001d31fdaa191562f295a5e6c38fb7cff3b94579bfa726b",
-    "test/manual-scan-plan.test.mjs": "42285b0074406798fa68212dd03d411f125cf3fa0941aa781aaa291f8cd2396e",
+    "test/manual-scan-plan.test.mjs": "7238426186856f42f1a9bffd588e932fdb24b44ae7de4ddba1975c152f01199b",
     "test/ranking-curation-deployment.test.mjs": "17389cdef4f5a4f31e1c0cb40d29655aeee4d3540e7c55b704ae79f50baec23f",
-    "test/upgrade-matrix.test.mjs": "d9af3a224a8b736c9fb4b90f1f758e10d3849bca0958992b7516dccc80dbb6ca"
+    "test/upgrade-matrix.test.mjs": "6f835d148c0c9371ec0549a04897391a533701e7548367bf712278d498733b63"
   },
   "authorization": {
     "source": "direct-user-request",
@@ -121,10 +124,10 @@
       "npmRunCheck": "710/710 passed",
       "registryValidation": "passed",
       "registrySources": "passed",
-      "latestThreeE3": {
-        "0.3.0-alpha.1": "passed exact prior source",
-        "0.3.0-rc.1": "passed exact prior source",
-        "0.3.0-rc.2": "passed current updated source"
+      "localE3": {
+        "0.3.0-alpha.1": "passed",
+        "0.3.0-rc.1": "passed",
+        "0.3.0-rc.2": "passed"
       },
       "gitDiffCheck": "passed"
     },
@@ -136,7 +139,7 @@
     "sourceHead": "93a16f49a27cba8fa940cf21e465ee007ef8f267",
     "sourcePublished": false,
     "hostPeerRecheck": "0.3.0-rc.2 peer and exact host/client ranges included in scoped source change",
-    "catalogPin": "0.9.50 at 2c77452d245eccfb909205d7b520d7f39a30775e; unchanged pending dedicated Catalog gate",
+    "catalogPin": "0.9.50 previous Commit, recheck-required; dedicated policy workflow pending",
     "realProfile": "unchanged"
   }
 }
