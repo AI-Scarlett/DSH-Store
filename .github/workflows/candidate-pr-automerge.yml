@@ -10,12 +10,56 @@ permissions:
 
 jobs:
   enable:
-    if: startsWith(github.head_ref, 'plugin-scout/candidates-')
+    if: github.repository == 'AI-Scarlett/DSH-Store' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main' && github.event.pull_request.user.login == 'AI-Scarlett' && startsWith(github.head_ref, 'plugin-scout/candidates-') && !github.event.pull_request.draft
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
     steps:
       - name: Enable squash auto-merge after required checks
+        id: merge
         env:
           GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          gh pr merge --auto --squash --delete-branch "$PR_URL" || true
+          set -euo pipefail
+          pr=$(gh pr view "$PR_URL" --json headRefOid,files,state,baseRefName)
+          jq -e --arg head "$HEAD_SHA" '.state == "OPEN" and .headRefOid == $head and .baseRefName == "main" and [.files[].path] == ["registry/candidates.json"]' <<< "$pr" >/dev/null
+          gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+          for attempt in {1..60}; do
+            pr=$(gh pr view "$PR_URL" --json headRefOid,state,mergeCommit)
+            test "$(jq -r .headRefOid <<< "$pr")" = "$HEAD_SHA" || exit 0
+            case "$(jq -r .state <<< "$pr")" in
+              MERGED) echo "merged=$(jq -er .mergeCommit.oid <<< "$pr")" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              CLOSED) exit 0 ;;
+            esac
+            sleep 20
+          done
+          echo '::error::Scout merge not observed; scheduled publication remains available'
+          exit 1
+
+  publish:
+    needs: enable
+    if: needs.enable.outputs.merged != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Publish signed candidate changes that did not trigger a push workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MERGED: ${{ needs.enable.outputs.merged }}
+        run: |
+          set -euo pipefail
+          [[ "$MERGED" =~ ^[0-9a-f]{40}$ ]]
+          commit=$(gh api "repos/$GH_REPO/commits/$MERGED")
+          jq -e --arg sha "$MERGED" '.sha == $sha and .commit.verification.verified == true and [.files[].filename] == ["registry/candidates.json"]' <<< "$commit" >/dev/null
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$MERGED" || exit 0
+          for workflow in pages.yml candidate-dispatch.yml; do
+            runs=$(gh api "repos/$GH_REPO/actions/workflows/$workflow/runs?head_sha=$MERGED&per_page=1")
+            test "$(jq -er .total_count <<< "$runs")" = 0 || continue
+            gh workflow run "$workflow" --ref main
+          done

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "type": "dsh-native-market-upgrade",
+  "planFile": "docs/ops/dsh-native-market-scout-publish-20261216.json",
+  "planId": "dsh-native-market-scout-publish-20261216",
+  "baseCommit": "23c367e6ad756a94eeeaee488fad27921dfbc636",
+  "authorization": {
+    "source": "direct-user-request",
+    "githubWriteCredential": "short-lived-token-required",
+    "repairPR": "本次允许使用现有 GitHub 登录，仅限修复分支及通过 CI 的 PR"
+  },
+  "scope": [
+    ".github/workflows/candidate-pr-automerge.yml",
+    "test/scout-publish.test.mjs",
+    "docs/ops/dsh-native-market-scout-publish-20261216.json"
+  ],
+  "preconditions": {
+    ".github/workflows/candidate-pr-automerge.yml": "f984e6baa3f9a30aea083603acfb09e40aabc17c5d1e973e511dcd6a3c9ec297",
+    "test/scout-publish.test.mjs": null,
+    "docs/ops/dsh-native-market-scout-publish-20261216.json": null
+  },
+  "healthCheck": "npm run check; verify exact candidate merge and Pages source, no direct catalog writes",
+  "rollback": "Revert via checked PR; scheduled publication remains independent.",
+  "postconditions": {
+    ".github/workflows/candidate-pr-automerge.yml": "31c551d0820a5decdad336a958a7c40e0df786c8cb606abafb3758ad3239168a",
+    "test/scout-publish.test.mjs": "7f6d5044e2517f36a431b05f7de75af653c10c684739332e23070cdf0f62e92b"
+  }
+}
