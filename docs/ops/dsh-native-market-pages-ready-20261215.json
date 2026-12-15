@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "type": "dsh-native-market-upgrade",
+  "planFile": "docs/ops/dsh-native-market-pages-ready-20261215.json",
+  "planId": "dsh-native-market-pages-ready-20261215",
+  "baseCommit": "001bc66df0e25816ed2f3aa737c2dd772a313600",
+  "authorization": {
+    "source": "direct-user-request",
+    "githubWriteCredential": "short-lived-token-required",
+    "currentRepairException": "本次允许使用现有 GitHub 登录，仅修复分支及通过 CI 的 PR"
+  },
+  "scope": [
+    ".github/workflows/pages.yml",
+    "test/pages-ready.test.mjs",
+    "docs/ops/dsh-native-market-pages-ready-20261215.json"
+  ],
+  "preconditions": {
+    ".github/workflows/pages.yml": "30fcfe41009252cf2c5d348517ade3e87bfe06e2f7cbee5ac046145111371536",
+    "test/pages-ready.test.mjs": null,
+    "docs/ops/dsh-native-market-pages-ready-20261215.json": null
+  },
+  "healthCheck": "npm run check; verify exact Pages sourceCommit and artifact ID",
+  "rollback": "Revert the CI-checked change via PR; keep the previous deployment active on timeout.",
+  "postconditions": {
+    ".github/workflows/pages.yml": "d93cae02431959e6806fa8fe823b704a620fcefc036688e35771631845ef23ed",
+    "test/pages-ready.test.mjs": "68d2c58831f34661470910176bce8db42b5ed9ee3a137f8ad2c0d713d273ad26"
+  }
+}

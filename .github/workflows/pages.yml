@@ -142,8 +142,33 @@ jobs:
           mkdir -p _site/domestic
           cp -a _site-domestic/. _site/domestic/
       - uses: actions/upload-pages-artifact@v3
+        id: upload
         with:
           path: _site
+          name: github-pages-${{ github.run_attempt }}
+      - name: Wait for this exact upload to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          for attempt in {1..12}; do
+            sleep 5
+            if response=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME") &&
+              jq -e --arg id "$ARTIFACT_ID" --arg name "$ARTIFACT_NAME" '
+                .total_count == 1 and (.artifacts | length == 1) and
+                (.artifacts[0] | (.id | tostring) == $id and .name == $name and .expired == false and .size_in_bytes > 0)
+              ' <<< "$response" >/dev/null; then
+              echo "Verified Pages upload $ARTIFACT_ID"
+              exit 0
+            fi
+          done
+          echo '::error::Pages upload not uniquely visible within the retry budget'
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
