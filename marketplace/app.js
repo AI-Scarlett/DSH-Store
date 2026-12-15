@@ -195,6 +195,7 @@ const state = {
   catalogUrl: null,
   detailRequestId: 0,
   candidates: [],
+  candidatesUpdatedAt: null,
   discoveryIndex: null,
   directoryEntries: [],
   directoryFilterer: null,
@@ -818,12 +819,15 @@ function knownDirectoryCardTemplate(entry) {
     ? new Intl.NumberFormat(state.locale === 'en' ? 'en' : 'zh-CN', { notation: 'compact', maximumFractionDigits: 1 }).format(entry.stars)
     : ''
   const type = entry.kind === 'ecosystem-app' ? t('directory.ecosystemApp') : ''
+  const candidate = entry.candidateStatus === 'rejected' ? t('directory.statusRejected')
+    : entry.candidateStatus === 'reviewing' ? t('directory.statusReviewing')
+      : entry.candidateStatus === 'discovered' ? t('directory.statusDiscovered') : ''
   const summary = entry.description || t('directory.noDescription')
   return `<article id="plugin-${anchorId(entry.id)}" class="plugin-card directory-entry-card" style="--plugin-color:${pluginColor(entry.id)}">
     <div class="plugin-card-top"><span class="plugin-card-icon" aria-hidden="true">${escape(initials(name))}</span><span class="catalog-listing-tag ${entry.listingStatus === 'listed' ? 'listed' : 'unlisted'}">${escape(entry.listingStatus === 'listed' ? t('listing.listed') : t('listing.unlisted'))}</span></div>
     <h3>${escape(name)}</h3><span class="package-line">${escape(entry.alias || entry.sourceId || entry.id)}${type ? ` · ${escape(type)}` : ''}</span>
     <p class="plugin-description">${escape(summary)}</p>
-    <div class="plugin-badges">${categoryBadges}${stars ? `<span class="plugin-badge directory-stars">★ ${escape(stars)} ${escape(t('directory.stars'))}</span>` : ''}</div>
+    <div class="plugin-badges">${categoryBadges}${candidate ? `<span class="plugin-badge">${escape(candidate)}</span>` : ''}${stars ? `<span class="plugin-badge directory-stars">★ ${escape(stars)} ${escape(t('directory.stars'))}</span>` : ''}</div>
     ${entry.listingStatus === 'unlisted' ? `<p class="catalog-listing-reason"><b>${escape(t('directory.reasonTitle'))}</b>${escape(t('directory.notCollected'))}</p>` : ''}
     <footer class="plugin-card-footer"><span class="candidate-no-install">${escape(t('directory.noAction'))}</span><span class="directory-entry-links">${githubUrl ? `<a class="repo-link" href="${escape(githubUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(t('directory.githubLink'))}: ${escape(name)}" data-repo-id="${escape(entry.id)}">GitHub ↗</a>` : ''}${sourceUrl ? `<a class="repo-link" href="${escape(sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(t('directory.sourceLink'))}: ${escape(name)}">↗</a>` : ''}</span></footer>
   </article>`
@@ -865,7 +869,10 @@ function renderCatalog() {
   els.grid.innerHTML = renderDirectoryCards(entries, matchingEntries)
   els.grid.hidden = entries.length === 0
   els.empty.hidden = entries.length !== 0
-  const partialNotices = [state.directoryLoadError ? t('directory.partial') : '', state.candidateLoadError ? t('directory.candidatePartial') : ''].filter(Boolean)
+  const partialNotices = [state.discoveryLoading ? t('directory.loading') : '',
+    state.candidatesLoading ? (state.locale === 'en' ? 'Loading candidates…' : '正在读取候选记录…') : '',
+    state.directoryLoadError ? (state.locale === 'en' ? 'Discovery index unavailable.' : '公开发现索引暂时不可用。') : '',
+    state.candidateLoadError ? (state.locale === 'en' ? 'Candidate records unavailable.' : '候选补充记录暂时不可用。') : ''].filter(Boolean)
   const sourceCount = state.discoveryIndex?.source?.recordCount
   renderDirectorySourceNote()
   els.meta.innerHTML = `<b>${entries.length}</b> / ${total} · ${escape(t('listing.listed'))} ${state.directoryEntries.filter(entry => entry.listingStatus === 'listed').length} · ${escape(t('listing.unlisted'))} ${state.directoryEntries.filter(entry => entry.listingStatus === 'unlisted').length}${sourceCount ? ` · ${escape(t('directory.snapshot'))} ${sourceCount.toLocaleString(state.locale === 'en' ? 'en' : 'zh-CN')}` : ''}${state.category ? ` · ${escape(categoryLabel(state.category))}` : ''}${partialNotices.map(note => `<br><span class="directory-partial-notice">${escape(note)}</span>`).join('')}`
@@ -902,15 +909,16 @@ function renderCatalog() {
 function renderDirectorySourceNote() {
   if (!els.sourceNote) return
   const source = state.discoveryIndex?.source
-  if (!source) {
-    els.sourceNote.hidden = true
-    return
-  }
-  const date = new Intl.DateTimeFormat(state.locale === 'en' ? 'en' : 'zh-CN', {
-    dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC',
-  }).format(new Date(source.generatedAt))
-  const count = new Intl.NumberFormat(state.locale === 'en' ? 'en' : 'zh-CN').format(source.recordCount)
-  els.sourceNote.innerHTML = `<span>${escape(t('directory.sourceEntries', { count }))}</span><span>${escape(t('directory.sourceGenerated', { date }))}</span><span>${escape(t('directory.sourceAttribution'))}</span>`
+  const en = state.locale === 'en'
+  const format = value => Number.isFinite(Date.parse(value))
+    ? new Date(value).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : (en ? 'Unknown' : '未知')
+  const notes = [
+    `${en ? 'Catalog updated' : 'Catalog 更新'}: ${format(state.catalog?.registry?.updatedAt)}`,
+    `${en ? 'Candidates updated' : '候选更新'}: ${format(state.candidatesUpdatedAt)}`,
+    t('directory.sourceGenerated', { date: format(source?.generatedAt) }),
+  ]
+  if (source) notes.push(t('directory.sourceEntries', { count: source.recordCount.toLocaleString(en ? 'en' : 'zh-CN') }), t('directory.sourceAttribution'))
+  els.sourceNote.innerHTML = notes.map(note => `<span>${escape(note)}</span>`).join('')
   els.sourceNote.hidden = false
 }
 
@@ -1465,6 +1473,7 @@ async function loadCatalog() {
     state.pageLoading = false
     state.pageDetailErrors = new Set()
     state.candidates = []
+    state.candidatesUpdatedAt = null
     state.discoveryIndex = null
     state.directoryEntries = []
     state.directoryFilterer = null
@@ -1600,31 +1609,34 @@ async function loadKnownDirectory() {
     return
   }
 
-  try {
-    state.discoveryIndex = await fetchDiscoveryIndex()
-  } catch (error) {
-    console.error('Failed to load the public discovery index:', error)
-    state.discoveryIndex = null
-    state.directoryLoadError = true
-  }
   if (requestId !== state.directoryRequestId) return
-
   state.directoryFilterer = directory.filterPluginDirectory
-  state.directoryEntries = directory.createKnownPluginDirectory(catalogIndexEntries(), [], {
-    discoveryIndex: state.discoveryIndex,
-    locale: state.locale,
-  })
   state.directoryLoaded = true
   state.directoryLoading = false
-  renderStats()
-  renderCatalog()
-  renderCategories()
-  renderListingFilterCounts()
-
+  state.discoveryLoading = true
   state.candidatesLoading = true
-  try {
-    const candidateRegistry = await fetchCandidateRegistry(state.catalog)
+  const publish = () => {
+    state.directoryEntries = directory.createKnownPluginDirectory(catalogIndexEntries(), state.candidates, {
+      discoveryIndex: state.discoveryIndex, locale: state.locale,
+    })
+    renderStats()
+    renderCatalog()
+  }
+  publish()
+  const discovery = fetchDiscoveryIndex().then(index => {
+    if (requestId === state.directoryRequestId) state.discoveryIndex = index
+  }, error => {
     if (requestId !== state.directoryRequestId) return
+    console.error('Failed to load the public discovery index:', error)
+    state.directoryLoadError = true
+  }).finally(() => {
+    if (requestId !== state.directoryRequestId) return
+    state.discoveryLoading = false
+    publish()
+  })
+  const candidates = fetchCandidateRegistry(state.catalog).then(candidateRegistry => {
+    if (requestId !== state.directoryRequestId) return
+    state.candidatesUpdatedAt = candidateRegistry.registry.updatedAt ?? null
     state.candidates = candidateRegistry.entries
     state.candidateSummary = state.candidates.reduce((summary, entry) => {
       const status = ['discovered', 'reviewing', 'rejected'].includes(entry.status) ? entry.status : 'unknown'
@@ -1633,25 +1645,20 @@ async function loadKnownDirectory() {
       return summary
     }, { total: 0, discovered: 0, reviewing: 0, rejected: 0, unknown: 0 })
     state.candidateSummary.reviewable = state.candidateSummary.discovered + state.candidateSummary.reviewing
-  } catch (error) {
+  }, error => {
+    if (requestId !== state.directoryRequestId) return
     console.error('Failed to load supplemental candidate records:', error)
     state.candidates = []
     state.candidateSummary = { total: 0, discovered: 0, reviewing: 0, rejected: 0, unknown: 0, reviewable: 0 }
     state.candidateLoadError = true
-  } finally {
+  }).finally(() => {
     if (requestId === state.directoryRequestId) {
       state.candidatesLoading = false
       state.candidatesLoaded = true
-      state.directoryEntries = directory.createKnownPluginDirectory(catalogIndexEntries(), state.candidates, {
-        discoveryIndex: state.discoveryIndex,
-        locale: state.locale,
-      })
-      renderStats()
-      renderCatalog()
-      renderCategories()
-      renderListingFilterCounts()
+      publish()
     }
-  }
+  })
+  await Promise.all([discovery, candidates])
 }
 
 async function init() {

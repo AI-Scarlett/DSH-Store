@@ -112,7 +112,8 @@ function collectionMatch(row, indexes) {
     row.packageName && indexes.byPackage.get(row.packageName.toLowerCase()),
     row.repositoryUrl && indexes.byRepository.get(row.repositoryUrl.toLowerCase()),
   ]
-  return keys.find(Boolean) || null
+  return keys.find(entry => entry && (!row.repositoryUrl || !entry.repositoryUrl
+    || row.repositoryUrl.toLowerCase() === entry.repositoryUrl.toLowerCase())) || null
 }
 
 function createCatalogIndexes(entries, allowedCategories) {
@@ -142,9 +143,8 @@ function createCatalogIndexes(entries, allowedCategories) {
     indexes.byId.set(entry.id.toLowerCase(), entry)
     if (entry.packageName) indexes.byPackage.set(entry.packageName.toLowerCase(), entry)
     if (entry.repositoryUrl) {
-      if (!indexes.byRepository.has(entry.repositoryUrl.toLowerCase())) {
-        indexes.byRepository.set(entry.repositoryUrl.toLowerCase(), entry)
-      }
+      const key = entry.repositoryUrl.toLowerCase()
+      indexes.byRepository.set(key, indexes.byRepository.has(key) ? null : entry)
     }
   }
   return { catalog, indexes }
@@ -157,11 +157,9 @@ export function createKnownPluginDirectory(catalogEntries, candidateEntries, { d
     : null
   const { catalog, indexes } = createCatalogIndexes(catalogEntries, allowedCategories)
   const entries = []
-  const bySourceId = new Map()
-  const byAlias = new Map()
-  const byPackage = new Map()
+  const represented = new Set()
   const byRepository = new Map()
-  const add = (row, mapSource = true) => {
+  const add = row => {
     const categories = categoriesFor(row.categories)
     const item = {
       ...row,
@@ -173,24 +171,13 @@ export function createKnownPluginDirectory(catalogEntries, candidateEntries, { d
       searchTerms: Array.isArray(row.searchTerms) ? row.searchTerms.filter(value => typeof value === 'string') : [],
     }
     entries.push(item)
-    if (mapSource) {
-      if (item.sourceId) bySourceId.set(item.sourceId.toLowerCase(), item)
-      if (item.alias) byAlias.set(item.alias.toLowerCase(), item)
-      if (item.packageName) byPackage.set(item.packageName.toLowerCase(), item)
-      if (item.repositoryUrl) {
-        const matches = byRepository.get(item.repositoryUrl.toLowerCase()) || []
-        matches.push(item)
-        byRepository.set(item.repositoryUrl.toLowerCase(), matches)
-      }
+    if (item.collectedBy) represented.add(item.collectedBy)
+    if (item.repositoryUrl) {
+      const key = item.repositoryUrl.toLowerCase()
+      byRepository.set(key, byRepository.has(key) ? null : item)
     }
     return item
   }
-
-  const findExisting = row => bySourceId.get(row.sourceId?.toLowerCase())
-    || byAlias.get(row.alias?.toLowerCase())
-    || byPackage.get(row.packageName?.toLowerCase())
-    || (row.repositoryUrl ? byRepository.get(row.repositoryUrl.toLowerCase())?.[0] : null)
-    || null
 
   discoveryRows.forEach((raw, index) => {
     const entry = isRecord(raw) ? raw : {}
@@ -226,15 +213,8 @@ export function createKnownPluginDirectory(catalogEntries, candidateEntries, { d
   })
 
   for (const entry of catalog) {
-    const lookup = { sourceId: entry.id, alias: '', packageName: entry.packageName, repositoryUrl: entry.repositoryUrl }
-    const existing = findExisting(lookup)
-    if (existing) {
-      existing.collected = true
-      existing.collectedBy = entry.id
-      existing.listingStatus = 'listed'
-      existing.listingReason = null
-      continue
-    }
+    // Never overwrite a sibling package's binding in a shared repository.
+    if (represented.has(entry.id)) continue
     const item = add({
       ...entry,
       id: `catalog:${entry.id}`,
@@ -252,21 +232,15 @@ export function createKnownPluginDirectory(catalogEntries, candidateEntries, { d
     const sourceId = cleanText(raw.id, `candidate-record-${index + 1}`, 240)
     const alias = cleanText(raw.packageName || raw.name, sourceId, 500)
     const repository = repositoryUrl(raw.repositoryUrl)
-    const lookup = { sourceId, alias, packageName: alias, repositoryUrl: repository }
-    const existing = findExisting(lookup)
-    const matchedCatalog = collectionMatch(lookup, indexes)
+    const existing = repository && byRepository.get(repository.toLowerCase())
     if (existing) {
-      if (matchedCatalog) {
-        existing.collected = true
-        existing.collectedBy = matchedCatalog.id
-        existing.listingStatus = 'listed'
-        existing.listingReason = null
-      }
+      existing.candidateStatus = raw.status
       return
     }
-    const item = add({
+    add({
       id: `candidate:${sourceId}`,
       source: 'candidate',
+      candidateStatus: raw.status,
       sourceId,
       sourceIndex: null,
       nameZh: cleanText(raw.name, sourceId, 240),
@@ -282,14 +256,10 @@ export function createKnownPluginDirectory(catalogEntries, candidateEntries, { d
       sourceUrl: repository,
       stars: null,
       kind: 'store-discovery',
-      collected: Boolean(matchedCatalog),
-      collectedBy: matchedCatalog?.id || null,
+      collected: false,
+      collectedBy: null,
       order: Number.MAX_SAFE_INTEGER,
     })
-    if (item.collected) {
-      item.listingStatus = 'listed'
-      item.listingReason = null
-    }
   })
 
   const categoryCounts = new Map()

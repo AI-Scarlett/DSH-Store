@@ -640,10 +640,11 @@ test('official Desktop registers 插件商城 and mirrors the complete website d
   assert.ok(blockedInstallCard)
   assert.equal(blockedInstallCard.props.disabled, false)
   assert.equal(typeof blockedInstallCard.props.onClick, 'function')
-  for (const card of [publicOnlyCard, candidateOnlyCard, withdrawnCard]) {
+  assert.match(desktopText(candidateOnlyCard), /目录记录仅供浏览/)
+  for (const card of [publicOnlyCard, withdrawnCard]) {
     const githubInstall = desktopNodes(card).find(node => node.type === 'button'
       && node.children?.includes('GitHub 地址交由 DSH 安装'))
-    assert.ok(githubInstall, 'unlisted, candidate, and public-only DSH plugins share the DSH install handoff')
+    assert.ok(githubInstall, 'unlisted and public-only DSH plugins retain their existing handoff')
     assert.equal(githubInstall.props.disabled, false)
   }
   assert.match(desktopText(tree), /AI 与智能体/)
@@ -966,7 +967,7 @@ test('a ranking digest mismatch fails the board closed without disabling full-di
   assert.match(desktopText(tree), /Public only plugin/)
 })
 
-test('Desktop lets DSH decide a rejected candidate after exact GitHub source confirmation', async () => {
+test('Desktop keeps a rejected candidate visible without offering direct installation', async () => {
   const catalog = desktopCatalog([
     desktopEntry({ id: 'baseline-entry', packageName: '@acme/baseline-entry', commit: desktopCommit }),
   ])
@@ -981,40 +982,15 @@ test('Desktop lets DSH decide a rejected candidate after exact GitHub source con
   await harness.ready
   await harness.render()
   await harness.runEffects(harness.getComponent('DesktopStorePanel'))
-  let tree = await waitForDesktopTree(harness, value => desktopText(value).includes('Candidate only plugin'))
+  const tree = await waitForDesktopTree(harness, value => desktopText(value).includes('Candidate only plugin'))
   const card = desktopNodes(tree).find(node => node.type === 'article' && desktopText(node).includes(candidate.name))
   assert.ok(card, desktopText(tree))
   assert.match(desktopText(card), /候选审核未通过/)
   assert.match(desktopText(card), /Static Store review did not find a standard DSH Bundle/)
-  const install = desktopNodes(card).find(node => node.type === 'button' && node.children?.includes('GitHub 地址交由 DSH 安装'))
-  assert.ok(install)
-  assert.equal(install.props.disabled, false)
-  install.props.onClick()
-  tree = await harness.render()
-  assert.match(desktopText(tree), /Store 候选审核状态：rejected/)
-  assert.match(desktopText(tree), /这是商城建议，不是 DSH 的安装结论/)
+  assert.match(desktopText(card), /目录记录仅供浏览/)
+  assert.equal(desktopNodes(card).some(node => node.type === 'button' && /安装/.test(desktopText(node))), false)
+  assert.deepEqual(harness.calls.inspect, [])
   assert.equal(harness.calls.installBundle.length, 0)
-
-  const confirmation = 'INSTALL GITHUB acme/candidate-only DEFAULT'
-  desktopConfirmationInput(tree)
-    .props.onChange({ target: { value: confirmation } })
-  tree = await harness.render()
-  const confirm = desktopNodes(tree).find(node => node.type === 'button' && node.children?.includes('确认并安装'))
-  assert.equal(confirm.props.disabled, false)
-  await confirm.props.onClick()
-  tree = await waitForDesktopTree(harness, value => desktopText(value).includes('DSH 官方插件管理器已完成安装')
-    && desktopText(value).includes('DSH 已安装 · 已启动'))
-
-  assert.deepEqual(harness.calls.inspect, ['git+https://github.com/acme/candidate-only.git'])
-  assert.equal(harness.calls.installBundle.length, 1)
-  assert.equal(harness.calls.installBundle[0].spec, 'git+https://github.com/acme/candidate-only.git')
-  assert.equal(harness.calls.installBundle[0].options.enabled, true)
-  assert.match(desktopText(tree), /DSH Desktop 预检提示：DSH preflight could not verify this repository yet/)
-  const installedCard = desktopNodes(tree).find(node => node.type === 'article' && desktopText(node).includes(candidate.name))
-  assert.match(desktopText(installedCard), /DSH 已安装 · 已启动/)
-  assert.match(desktopText(installedCard), /已由 DSH Desktop 安装/)
-  assert.equal(desktopNodes(installedCard).some(node => node.type === 'button'
-    && node.children?.includes('GitHub 地址交由 DSH 安装')), false)
 })
 
 test('Web renderer retains the Settings entry without registering a Desktop home panel', async () => {
@@ -2141,6 +2117,9 @@ test('current trusted Registry Catalog is accepted by the Desktop reader', async
   let tree = await waitForDesktopTree(harness, value => desktopText(value).includes(`全部已知插件 · ${expectedDirectory.length}`))
   const text = desktopText(tree)
   assert.match(text, new RegExp(`全部已知插件 · ${expectedDirectory.length}`))
+  for (const timestamp of [catalog.registry.updatedAt, candidates.registry.updatedAt, discovery.source.generatedAt]) {
+    assert.ok(text.includes(new Date(timestamp).toISOString().slice(0, 16).replace('T', ' ') + ' UTC'))
+  }
   assert.match(text, new RegExp(`Catalog 有记录 · ${expectedDirectory.filter(entry => entry.collected).length}`))
   assert.match(text, new RegExp(`Catalog 未收录 · ${expectedDirectory.filter(entry => !entry.collected).length}`))
   assert.match(text, new RegExp(`Catalog 审核记录 · ${catalog.entries.filter(entry => entry.status !== 'unlisted').length}`))

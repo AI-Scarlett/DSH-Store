@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildAuthorNoticePlan, parseAuthorNoticeMarker } from '../scripts/plan-author-notices.mjs'
+import { buildAuthorNoticePlan, MAX_CANDIDATE_COVERAGE_REPOSITORIES, parseAuthorNoticeMarker } from '../scripts/plan-author-notices.mjs'
+import { validatePlan } from '../scripts/apply-author-notice-plan.mjs'
+import { CONTACT_POLICY } from '../scripts/author-contact-state.mjs'
 
 const hashes = {
   catalogSha256: '1'.repeat(64),
@@ -150,6 +152,32 @@ test('identity-only preliminary planning covers all repositories when legacy act
   assert.throws(() => buildAuthorNoticePlan({ ...inputs, identityOnly: true,
     notificationTargets: { 'candidateowner/dsh-candidate': ['Someone'] },
   }), /identity-only planning cannot use contact state or notification targets/)
+})
+
+test('public coverage can exceed 2500 without expanding identity lookups or contact actions', () => {
+  const entries = Array.from({ length: MAX_CANDIDATE_COVERAGE_REPOSITORIES }, (_, i) => candidate({
+    id: `public-${i}`, repositoryUrl: `https://github.com/Discovery/public-${i}`, status: 'reviewing',
+  }))
+  const inputs = fixture({ catalog: { entries: [] }, report: { observedAt: fixture().report.observedAt }, candidates: { entries } })
+  const preliminary = buildAuthorNoticePlan({ ...inputs, identityOnly: true })
+  assert.ok(preliminary.summary.candidateCoverageAccounted >= 2960)
+  assert.deepEqual(preliminary.contactRepositoryKeys, [])
+  const finalInputs = {
+    ...inputs, notificationTargets: {}, inputHashes: { ...hashes, contactStateSha256: '6'.repeat(64) },
+    contactSnapshot: { fileSha: 'c'.repeat(40), state: {
+      schemaVersion: 1, policy: CONTACT_POLICY, historyComplete: true, contacts: {}, blockedLogins: [], blockedRepositories: [],
+    } },
+  }
+  const plan = buildAuthorNoticePlan(finalInputs)
+  assert.deepEqual(plan.actions, [])
+  assert.equal(plan.summary.candidateCoverageAccounted, entries.length)
+  validatePlan(plan)
+  entries.push(candidate())
+  assert.throws(() => buildAuthorNoticePlan({ ...inputs, identityOnly: true }), /coverage repository bound exceeded/)
+  assert.throws(() => buildAuthorNoticePlan(finalInputs), /coverage repository bound exceeded/)
+  assert.throws(() => validatePlan({ ...plan, candidateCoverage: [...plan.candidateCoverage, {}] }), /exceeds its bound/)
+  const actionable = entries.slice(0, 2501).map(entry => ({ ...entry, status: 'rejected' }))
+  assert.throws(() => buildAuthorNoticePlan({ ...inputs, candidates: { entries: actionable }, identityOnly: true }), /contact repository bound exceeded/)
 })
 
 test('all candidate repositories receive exactly one public or direct coverage disposition', () => {

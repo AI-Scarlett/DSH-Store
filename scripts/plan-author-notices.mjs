@@ -30,6 +30,8 @@ export const AUTHOR_NOTICE_LABELS = [
   { name: 'candidate-rejected', color: 'D4C5F9', description: 'DSH candidate needs upstream changes before another review' },
 ]
 export const MAX_AUTHOR_NOTICE_ACTIONS = 500
+// Includes public-only discovery records; this is not a contact or identity budget.
+export const MAX_CANDIDATE_COVERAGE_REPOSITORIES = 5_000
 
 function parseArgs(argv) {
   const options = { maxCreate: 10 }
@@ -498,6 +500,9 @@ export function buildAuthorNoticePlan({
   }
 
   const candidateCoverageRecords = candidateCoverage(candidates, existingByKey)
+  if (candidateCoverageRecords.length > MAX_CANDIDATE_COVERAGE_REPOSITORIES) {
+    throw new Error(`Candidate coverage repository bound exceeded: ${candidateCoverageRecords.length} > ${MAX_CANDIDATE_COVERAGE_REPOSITORIES}`)
+  }
 
   const desired = [...repositories.values()].sort((left, right) => left.key.localeCompare(right.key, 'en'))
   for (const record of desired) {
@@ -518,10 +523,8 @@ export function buildAuthorNoticePlan({
     const contactRepositoryKeys = desired.filter(record => !existingByKey.has(record.key)).map(record => record.key)
     const candidateRegistryRecords = array(candidates?.entries).length
     const candidateCoverageAccounted = candidateCoverageRecords.reduce((total, record) => total + record.candidateIds.length, 0)
-    if (contactRepositoryKeys.length > 2500 || candidateCoverageRecords.length > 2500
-      || candidateCoverageAccounted !== candidateRegistryRecords) {
-      throw new Error('identity-only repository or Candidate coverage bound exceeded')
-    }
+    if (contactRepositoryKeys.length > 2500) throw new Error('identity-only contact repository bound exceeded')
+    if (candidateCoverageAccounted !== candidateRegistryRecords) throw new Error('identity-only Candidate coverage mismatch')
     return {
       schemaVersion: 0,
       mode: 'identity-resolution-only',
