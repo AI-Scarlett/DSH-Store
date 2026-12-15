@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "type": "reviewed-fixed-source-catalog-update",
+  "planId": "store-0950-rc2-reviewed-compat-20261215",
+  "createdAt": "2026-12-15T06:25:00.000Z",
+  "baseCommit": "f6281c95b5fd94d9f014be8453010582673f6014",
+  "target": {
+    "id": "dsh-safe-plugin-manager",
+    "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
+    "commit": "2c77452d245eccfb909205d7b520d7f39a30775e",
+    "version": "0.9.50",
+    "detailPath": "registry/catalog/details/dsh-safe-plugin-manager.json"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
+    "commit": "cd3cc83514412bd30fa7ce21086f38cb2a0431a2",
+    "sourceTree": "dcb7b6f580f3d100601a65b8f7c8bcc44b535eba",
+    "packageName": "dsh-safe-plugin-manager",
+    "version": "0.9.50",
+    "manifestPath": "package.json",
+    "entryIds": [
+      "dsh-safe-plugin-manager"
+    ],
+    "sourceBinding": "16c5e311c2ebc89583e5e5f6806a95133bc40c686da3b1457e7e65f2610b1034",
+    "sourceDigest": "dc0b69cd28988b8a4b91ed47ed9fdfd12819b8b85595bdec9bc6da14be9477eb",
+    "mode": "first-party-store-compatibility-only"
+  },
+  "review": {
+    "commit": "cd3cc83514412bd30fa7ce21086f38cb2a0431a2",
+    "binding": "16c5e311c2ebc89583e5e5f6806a95133bc40c686da3b1457e7e65f2610b1034",
+    "verdict": "approved",
+    "documentPath": "docs/reviews/store-0950-rc2-source-review-20261215.json",
+    "documentSha256": "c841436edb8486f469a7b908742f16df921579efd269c01dcd9f92fdb66c0efe"
+  },
+  "scope": [
+    "registry/catalog-index.json",
+    "registry/catalog.json",
+    "registry/catalog/details/dsh-safe-plugin-manager.json"
+  ],
+  "preconditions": {
+    "files": {
+      "registry/catalog-index.json": "b627dc245d339d1d54e3d3d5e0b32266e2ea826fc2fa73eee0f468854f4f469c",
+      "registry/catalog.json": "673c40c9ec29cd3d54c395ecc0130aab4e437e1d03fde86e20dbdf6b9c5919c4",
+      "registry/catalog/details/dsh-safe-plugin-manager.json": "84f5d9dd5a2b0208abf027e057bfd8be123cd65061031fab50fcb754a1dae552",
+      "registry/admission-reviews.json": "a4b004ab2cf353057c49dfc4e880d8c8a830cfccd15398c5079d67a64ba60506",
+      "docs/reviews/store-0950-rc2-source-review-20261215.json": "c841436edb8486f469a7b908742f16df921579efd269c01dcd9f92fdb66c0efe"
+    }
+  },
+  "authorization": {
+    "source": "direct-user-request",
+    "request": "\u7ee7\u7eed\u4fee\u590d DSH Store 0.9.50 \u5728 DSH 0.3.0-rc.2 \u4e0b\u4e0d\u517c\u5bb9\u7684 Catalog \u56fa\u5b9a\u6e90\u7801\uff1b\u53ea\u4ee5\u7cbe\u786e\u5ba1\u9605\u7ed1\u5b9a\u5237\u65b0\u9996\u65b9 Store \u6761\u76ee\u7684\u540c\u7248\u672c\u517c\u5bb9\u58f0\u660e\uff0c\u771f\u5b9e Profile \u5b89\u88c5\u4e0e\u91cd\u542f\u53e6\u884c\u786e\u8ba4\u3002",
+    "reviewer": "Codex on behalf of AI-Scarlett",
+    "reviewedAt": "2026-12-15T05:59:36.000Z",
+    "scope": "exact-first-party-store-compatibility-only",
+    "rationale": "\u57fa\u4e8e\u72ec\u7acb\u5b8c\u6574\u56fa\u5b9a\u6e90\u7801\u5ba1\u9605\u4e0e exact-tree \u6700\u65b0\u4e09\u7248\u4e00\u6b21\u6027 Profile CI\uff0c\u552f\u4e00\u53d8\u66f4\u9650\u9996\u65b9 Store \u7684 0.3.0-rc.1/0.3.0-rc.2 \u517c\u5bb9\u58f0\u660e\uff1b\u6240\u6709\u5916\u90e8\u95e8\u69db\u4e0e\u54c8\u5e0c\u7531\u8ba1\u5212\u7cbe\u786e\u7ed1\u5b9a\u3002"
+  },
+  "lineage": {
+    "status": "ahead",
+    "baseCommit": "2c77452d245eccfb909205d7b520d7f39a30775e",
+    "sourceCommit": "cd3cc83514412bd30fa7ce21086f38cb2a0431a2",
+    "totalCommits": 345
+  },
+  "rollback": {
+    "type": "git-revert",
+    "description": "Revert only the exact reviewed Catalog policy PR and preserve immutable admission review history."
+  }
+}
