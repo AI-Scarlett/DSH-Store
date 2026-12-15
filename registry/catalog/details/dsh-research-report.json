@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "4e8f02a50428d6013293b419162d587a33869f35",
-  "version": "0.4.13",
+  "commit": "ded6564ee685202e30470d9fd9a08a98ae62c722",
+  "version": "0.5.0",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-15T00:07:38.000Z",
-    "observedAt": "2026-12-15T04:36:00.000Z",
+    "updatedAt": "2026-12-15T15:46:15.000Z",
+    "observedAt": "2026-12-15T21:48:15.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-15T04:36:00.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-research-report/commit/4e8f02a50428d6013293b419162d587a33869f35",
+      "checkedAt": "2026-12-15T21:48:15.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-research-report/commit/ded6564ee685202e30470d9fd9a08a98ae62c722",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,21 +78,21 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "f9ab1090c59c49e84ee2c5f5c00215f1d0474e0b59814e974b588939f3ca3e6a",
+    "binding": "86c58bcd2a54a79a5c21045609f3b14c092207d8510f37b47502a606da7f462a",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "dsh-research-report"
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/types/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/cli.js; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal",
+  "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/types/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/cli.js; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal; Tool-view extension requires key own",
   "compatibility": {
     "dsh": ">=0.2.2-0 <0.4.0-0",
     "dshReleases": {
@@ -178,7 +178,9 @@
     },
     "node": "^24.22.3 || >=26.13.1",
     "systems": [],
-    "profiles": []
+    "profiles": [
+      "web"
+    ]
   },
   "details": {
     "pluginType": "unknown",

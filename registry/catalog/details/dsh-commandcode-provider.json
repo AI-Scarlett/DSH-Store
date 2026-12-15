@@ -23,24 +23,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "6246e2aac01463d75d3158d15a2e081b9a771782",
-  "version": "0.21.0",
+  "commit": "d82a15784a72bfb7b703c0964b195ce0ad3280a3",
+  "version": "0.21.1",
   "categories": [
     "models"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-14T14:53:49.000Z",
-    "observedAt": "2026-12-14T17:34:36.000Z",
+    "updatedAt": "2026-12-15T06:41:36.000Z",
+    "observedAt": "2026-12-15T21:48:15.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-14T17:34:36.000Z",
-      "evidenceUrl": "https://github.com/Mars-Sea/dsh-commandcode-provider/commit/6246e2aac01463d75d3158d15a2e081b9a771782",
+      "checkedAt": "2026-12-15T21:48:15.000Z",
+      "evidenceUrl": "https://github.com/Mars-Sea/dsh-commandcode-provider/commit/d82a15784a72bfb7b703c0964b195ce0ad3280a3",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,21 +79,21 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "027c09646d91f6b96fff85c6e4c12a207246ef55a8762481dc7a1f14ebcf014d",
+    "binding": "f2ceb4a326a15b4871cfa3dfdc0c73aaac4e3306676179954d57e155387c9d09",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "rejected",
     "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "prohibited",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "llm-commandcode"
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; manifest files selectors are unsupported or ambiguous; whole-package fallback requires review; package ignore rules require artifact review; package contains unsupported artifacts requiring review: .gitattributes, .gitignore, .gitleaks.toml, designs/commandcode-settings-dsh/.gitignore; local module is missing from the distributable surface: src/client/panel-slots.ts -> ./panel-view.ts; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security findings require quarantin",
+  "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; manifest files selectors are unsupported or ambiguous; whole-package fallback requires review; package ignore rules require artifact review; package contains unsupported artifacts requiring review: .gitattributes, .gitignore, .gitleaks.toml, designs/commandcode-settings-dsh/.gitignore; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security findings require quarantine; fixed-source security warnings require review; runtime source contains the files permission signal;",
   "compatibility": {
     "dsh": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0",
     "dshReleases": {

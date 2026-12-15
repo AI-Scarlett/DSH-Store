@@ -24,24 +24,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "c3afb436737da5735fcab11ad32052c25b49e44f",
-  "version": "0.3.15",
+  "commit": "d53da9e5190ccd7759776aca25b53f63ac8dd312",
+  "version": "0.3.16",
   "categories": [
     "sessions"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-11-29T05:59:55.000Z",
-    "observedAt": "2026-11-29T06:03:19.000Z",
+    "updatedAt": "2026-12-15T12:51:47.000Z",
+    "observedAt": "2026-12-15T21:48:15.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-11-29T06:03:19.000Z",
-      "evidenceUrl": "https://github.com/Anionex/dsh-turn-rewind/commit/c3afb436737da5735fcab11ad32052c25b49e44f",
+      "checkedAt": "2026-12-15T21:48:15.000Z",
+      "evidenceUrl": "https://github.com/Anionex/dsh-turn-rewind/commit/d53da9e5190ccd7759776aca25b53f63ac8dd312",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -80,14 +80,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "bfe9ad9acb24291c455bc54a54a0b95567426eca0d99639885ce2abcba75fb18",
+    "binding": "93a541c39741ea2709e5d375935775eeacb698d97b926f258b90b3e954ba3783",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
     "coverage": "complete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "turn-rewind"
@@ -96,7 +96,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.1.0-rc.8 <0.2.0 || ^0.1.7-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3",
+    "dsh": ">=0.1.0-rc.8 <0.2.0 || ^0.1.7-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3 || 0.3.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "compatible",
@@ -119,12 +119,9 @@
       "0.2.2-rc.3": "compatible",
       "0.2.2-rc.5": "compatible",
       "0.2.3-alpha.3": "compatible",
-      "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.4": "unknown",
+      "0.3.0-rc.2": "compatible",
       "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.2": "unknown"
+      "0.3.0-rc.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -253,19 +250,7 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.3-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.4": {
+      "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -278,12 +263,6 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
