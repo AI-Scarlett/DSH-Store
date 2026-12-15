@@ -101,6 +101,16 @@ test('public canonical identity and explicit metadata booleans are required', as
     await assert.rejects(createCatalogGithubReader({ fetch: io.fetch, treeTransport: 'graphql' }).api('repos/example/plugin'), error => error.code === 'CATALOG_AUTOMATION_GITHUB_IDENTITY')
   }
 })
+test('a canonical rename or transfer requires migration, not infrastructure retries or automatic redirection', async () => {
+  for (const repo of ['example/renamed', 'another/plugin']) {
+    const io = mock({ changeMetadata: () => metadata(repo) })
+    const client = createCatalogGithubReader({ fetch: io.fetch })
+    await assert.rejects(client.api('repos/example/plugin'), { code: 'CATALOG_REPOSITORY_MIGRATION_REQUIRED' })
+    assert.equal(io.calls.length, 1)
+  }
+  const io = mock({ changeMetadata: () => metadata('Example/Plugin') })
+  assert.equal((await createCatalogGithubReader({ fetch: io.fetch }).api('repos/example/plugin')).id, 123)
+})
 test('only an identical full Commit pair has a local identity lineage proof', () => {
   assert.deepEqual(sameCommitLineage(a, a), { status: 'identical', total_commits: 0, ahead_by: 0, behind_by: 0 })
   for (const pair of [[a, b], ['short', 'short'], [null, null]]) assert.equal(sameCommitLineage(...pair), null)
