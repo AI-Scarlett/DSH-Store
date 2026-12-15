@@ -20,6 +20,7 @@ import {
   refreshAutomaticPolicyReview,
   buildCatalogVersionUpdate,
   catalogChangeReviewContract,
+  reviewedStoreCompatibilityDelta,
   catalogUpdateIdentityMatches,
   catalogUpdatePolicy,
   updatePolicyForAdmission,
@@ -663,6 +664,14 @@ async function inspectManualReviewedFixedSourceUpdate(catalog, policy, github, o
     && review.commit === source.commit && review.binding === source.sourceBinding && review.verdict === 'approved')
   if (!reviewRecord) throw new Error('reviewed fixed-source update has no matching approved admission record on main')
 
+  const compatibilityRefresh = source.mode === 'first-party-store-compatibility-only'
+  if (compatibilityRefresh && (entry.id !== 'dsh-safe-plugin-manager'
+    || entry.repositoryUrl !== SELF_MANAGER_REPOSITORY
+    || plan.authorization?.scope !== 'exact-first-party-store-compatibility-only'
+    || source.version !== entry.version)) {
+    throw new Error('reviewed Store compatibility update must bind the exact same-version first-party entry and scope')
+  }
+
   const { owner, repository } = repositoryParts(source.repositoryUrl)
   let lineage = sameCommitLineage(entry.commit, source.commit)
   if (!lineage) {
@@ -672,7 +681,18 @@ async function inspectManualReviewedFixedSourceUpdate(catalog, policy, github, o
     ))
   }
   if (!isBoundedSourceLineage(lineage, policy.updates?.maxCommitSpan ?? 200)) {
-    throw new Error('reviewed fixed source is not a bounded descendant of the current Catalog pin')
+    // The public Store history is mostly automated Catalog policy commits, so
+    // its reviewed compatibility refresh records the exact linear span in the
+    // hash-bound plan instead of relying on the generic update span bound.
+    const reviewedLineage = compatibilityRefresh && lineage?.status === 'ahead'
+      && Number.isSafeInteger(lineage.total_commits) && lineage.total_commits > 0
+      && plan.lineage?.status === 'ahead'
+      && plan.lineage?.baseCommit === target.commit
+      && plan.lineage?.sourceCommit === source.commit
+      && plan.lineage?.totalCommits === lineage.total_commits
+    if (!reviewedLineage) {
+      throw new Error('reviewed fixed source is not a bounded descendant of the current Catalog pin')
+    }
   }
 
   const checked = await retryInfrastructure(() => checkRepository(source.repositoryUrl, '', {
@@ -701,7 +721,9 @@ async function inspectManualReviewedFixedSourceUpdate(catalog, policy, github, o
     || admissionBinding(candidate, analysis) !== source.sourceBinding) {
     throw new Error('reviewed fixed-source scan binding no longer matches the approved record')
   }
-  if (compareVersions(candidate.version, entry.version) <= 0) {
+  const versionComparison = compareVersions(candidate.version, entry.version)
+  if (!Number.isInteger(versionComparison) || versionComparison < 0
+    || (compatibilityRefresh ? versionComparison !== 0 : versionComparison === 0)) {
     throw new Error('reviewed fixed source is not a higher version than the Catalog entry')
   }
   if (!catalogUpdateIdentityMatches(entry, candidate)) {
@@ -716,12 +738,30 @@ async function inspectManualReviewedFixedSourceUpdate(catalog, policy, github, o
   if (!supportsDshReleaseWindow(candidateEntry, dshReleaseWindow.releases)) {
     throw new Error('reviewed fixed source has no compatible result in the official latest-three DSH release window')
   }
+  if (compatibilityRefresh) {
+    if (entry.compatibility?.latestWindow?.state !== 'recheck-required'
+      || stableJson(entry.compatibility?.latestWindow?.releases) !== stableJson(dshReleaseWindow.releases)) {
+      throw new Error('reviewed Store compatibility update requires the current official recheck-required window')
+    }
+    if (!reviewedStoreCompatibilityDelta(entry, candidateEntry, dshReleaseWindow.releases)) {
+      throw new Error('reviewed Store compatibility update changed more than the official latest-three compatibility declarations')
+    }
+  }
 
   const reviewed = refreshAutomaticPolicyReview(entry, candidateEntry)
   const updated = buildCatalogVersionUpdate(reviewed, candidate, analysis, observedAt, catalogUpdatePolicy(reviewed))
   if (updated.status !== 'approved' || updated.admission?.state !== 'reviewed'
     || updated.admission?.binding !== source.sourceBinding) {
     throw new Error('manual fixed-source update failed to preserve the exact reviewed admission')
+  }
+  if (compatibilityRefresh) {
+    updated.compatibility = {
+      ...updated.compatibility,
+      latestWindow: {
+        state: supportsDshReleaseWindow(updated, dshReleaseWindow.releases) ? 'current' : 'recheck-required',
+        releases: [...dshReleaseWindow.releases],
+      },
+    }
   }
   catalog.entries[index] = updated
 
@@ -745,8 +785,9 @@ async function inspectManualReviewedFixedSourceUpdate(catalog, policy, github, o
   }
   report.updatedEntries.push({ id: updated.id, from: entry.commit, to: updated.commit,
     fromVersion: entry.version, toVersion: updated.version, version: updated.version,
-    changeKind: 'manual-reviewed-fixed-source-update', policy: updated.updatePolicy,
-    lineageReview: 'bounded-descendant' })
+    changeKind: compatibilityRefresh ? 'manual-reviewed-store-compatibility-update' : 'manual-reviewed-fixed-source-update',
+    policy: updated.updatePolicy,
+    lineageReview: compatibilityRefresh ? 'reviewed-first-party-compatibility-span' : 'bounded-descendant' })
   report.updateReviews.push({ id: updated.id, repositoryUrl: updated.repositoryUrl,
     catalogVersion: entry.version, upstreamVersion: updated.version, candidateCommit: updated.commit,
     policy: updated.updatePolicy, decision: 'manual-reviewed-update', sourceBinding: source.sourceBinding,

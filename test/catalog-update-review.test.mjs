@@ -8,6 +8,7 @@ import {
   catalogUpdateIdentityMatches,
   catalogUpdatePolicy,
   holdExternalOnlyAfterDisconnectedHistory,
+  reviewedStoreCompatibilityDelta,
   sourceDeclaredCompatibility,
 } from '../src/catalog-update-review.mjs'
 import {
@@ -444,4 +445,63 @@ test('a disconnected third-party source refresh remains blocked and external-onl
   assert.match(held.statusReason, /commands permission signal/)
   assert.equal(original.status, 'approved')
   assert.throws(() => holdExternalOnlyAfterDisconnectedHistory({ ...original, updatePolicy: 'source-verified' }, previous, candidate), /external-only/)
+})
+
+
+function compatibilityRefreshFixture() {
+  const window = ['0.2.0', '0.2.1', '0.2.2']
+  const before = entry({
+    compatibility: {
+      dsh: '>=0.1.0',
+      dshReleases: { '0.1.1-rc.2': 'compatible', '0.2.0': 'unknown' },
+      dshOperations: {
+        '0.1.1-rc.2': { install: 'passed', start: 'passed', uninstall: 'unknown', rollback: 'unknown' },
+      },
+      node: '>=22', systems: ['macOS'], profiles: ['web'],
+    },
+  })
+  const after = entry({
+    compatibility: {
+      dsh: '>=0.1.0',
+      dshReleases: {
+        '0.1.1-rc.2': 'compatible', '0.2.0': 'unknown', '0.2.1': 'compatible', '0.2.2': 'compatible',
+      },
+      dshOperations: {
+        '0.1.1-rc.2': { install: 'passed', start: 'passed', uninstall: 'unknown', rollback: 'unknown' },
+        '0.2.1': { install: 'passed', start: 'passed', uninstall: 'passed', rollback: 'unknown' },
+      },
+      node: '>=22', systems: ['macOS'], profiles: ['web'],
+    },
+  })
+  return { window, before, after }
+}
+
+test('reviewed Store compatibility refresh may only add latest-three compatibility evidence', () => {
+  const { window, before, after } = compatibilityRefreshFixture()
+  assert.equal(reviewedStoreCompatibilityDelta(before, after, window), true)
+  assert.equal(reviewedStoreCompatibilityDelta(before, before, window), false)
+
+  const outsideWindow = entry({
+    compatibility: { ...after.compatibility, dshReleases: { ...after.compatibility.dshReleases, '0.1.9': 'compatible' } },
+  })
+  assert.equal(reviewedStoreCompatibilityDelta(before, outsideWindow, window), false)
+
+  const downgrade = entry({
+    compatibility: {
+      ...after.compatibility,
+      dshReleases: { ...after.compatibility.dshReleases, '0.1.1-rc.2': 'unknown' },
+    },
+  })
+  assert.equal(reviewedStoreCompatibilityDelta(before, downgrade, window), false)
+
+  const downgradedOperation = entry({
+    compatibility: {
+      ...after.compatibility,
+      dshOperations: {
+        ...after.compatibility.dshOperations,
+        '0.1.1-rc.2': { install: 'unknown', start: 'passed', uninstall: 'unknown', rollback: 'unknown' },
+      },
+    },
+  })
+  assert.equal(reviewedStoreCompatibilityDelta(before, downgradedOperation, window), false)
 })

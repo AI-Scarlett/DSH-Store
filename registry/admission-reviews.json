@@ -225,7 +225,7 @@
       "verdict": "approved",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-17T10:30:25.625112+00:00",
-      "rationale": "AUTH001 三项修复已确认；精确兼容声明覆盖当前官方最新三版，按完整固定源能力审阅准入 approved / user-reviewed。Store 未运行插件，出图、安装卸载回滚、真实 Profile 验收仍未验证。 Full immutable runtime text review confirms loopback/remote opt-in, no redirects, filtered child environment, JSON write guards, bounded parsing, and background-only cfg recovery. pip/Git and user-configured Python/Hipfire commands remain explicitly disclosed elevated capabilities; no claim of sandboxing or download reproducibility. Request compatibility tests are author evidence only.",
+      "rationale": "AUTH001 \u4e09\u9879\u4fee\u590d\u5df2\u786e\u8ba4\uff1b\u7cbe\u786e\u517c\u5bb9\u58f0\u660e\u8986\u76d6\u5f53\u524d\u5b98\u65b9\u6700\u65b0\u4e09\u7248\uff0c\u6309\u5b8c\u6574\u56fa\u5b9a\u6e90\u80fd\u529b\u5ba1\u9605\u51c6\u5165 approved / user-reviewed\u3002Store \u672a\u8fd0\u884c\u63d2\u4ef6\uff0c\u51fa\u56fe\u3001\u5b89\u88c5\u5378\u8f7d\u56de\u6eda\u3001\u771f\u5b9e Profile \u9a8c\u6536\u4ecd\u672a\u9a8c\u8bc1\u3002 Full immutable runtime text review confirms loopback/remote opt-in, no redirects, filtered child environment, JSON write guards, bounded parsing, and background-only cfg recovery. pip/Git and user-configured Python/Hipfire commands remain explicitly disclosed elevated capabilities; no claim of sandboxing or download reproducibility. Request compatibility tests are author evidence only.",
       "evidenceUrls": [
         "https://github.com/yanfei0725/dsh-qwen-paint/commit/ebdb7bf130c8aa5f686d319ab95a92f131a0772e",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-activities-20261017.md"
@@ -290,7 +290,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-17T10:30:25.625112+00:00",
-      "rationale": "重新投稿与 #1460 合并审查：manifest repository 已修正，不再保留旧身份不匹配结论；当前 Patch、精确兼容和端点/凭据边界仍不满足准入。只更新公开受审状态，不重复联系已收过消息的作者。",
+      "rationale": "\u91cd\u65b0\u6295\u7a3f\u4e0e #1460 \u5408\u5e76\u5ba1\u67e5\uff1amanifest repository \u5df2\u4fee\u6b63\uff0c\u4e0d\u518d\u4fdd\u7559\u65e7\u8eab\u4efd\u4e0d\u5339\u914d\u7ed3\u8bba\uff1b\u5f53\u524d Patch\u3001\u7cbe\u786e\u517c\u5bb9\u548c\u7aef\u70b9/\u51ed\u636e\u8fb9\u754c\u4ecd\u4e0d\u6ee1\u8db3\u51c6\u5165\u3002\u53ea\u66f4\u65b0\u516c\u5f00\u53d7\u5ba1\u72b6\u6001\uff0c\u4e0d\u91cd\u590d\u8054\u7cfb\u5df2\u6536\u8fc7\u6d88\u606f\u7684\u4f5c\u8005\u3002",
       "evidenceUrls": [
         "https://github.com/Wyatt5341/dsh-plugin-vision/commit/84b838b9808c18e0652c93dbccaf0a413e1d59ae",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-activities-20261017.md",
@@ -306,7 +306,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-17T10:30:25.625112+00:00",
-      "rationale": "完整 7 文本覆盖；零 npm dependencies 不消除内置 js-yaml、curl/tar、文件写入和 GitHub token 能力。因请求/路径/身份兼容契约拒绝准入。",
+      "rationale": "\u5b8c\u6574 7 \u6587\u672c\u8986\u76d6\uff1b\u96f6 npm dependencies \u4e0d\u6d88\u9664\u5185\u7f6e js-yaml\u3001curl/tar\u3001\u6587\u4ef6\u5199\u5165\u548c GitHub token \u80fd\u529b\u3002\u56e0\u8bf7\u6c42/\u8def\u5f84/\u8eab\u4efd\u517c\u5bb9\u5951\u7ea6\u62d2\u7edd\u51c6\u5165\u3002",
       "evidenceUrls": [
         "https://github.com/Joey-K-tsubame/dsh-skill-install/commit/935dbb1ef7f10be54c0a972ac45a947f07832a78",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-activities-20261017.md",
@@ -322,7 +322,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-17T10:30:25.625112+00:00",
-      "rationale": "最新固定源已改为静态 Patch，旧预检标量错误已不适用；完整 6 文本覆盖。请求信任、删除事务/内存边界和 manifest/兼容契约仍拒绝。",
+      "rationale": "\u6700\u65b0\u56fa\u5b9a\u6e90\u5df2\u6539\u4e3a\u9759\u6001 Patch\uff0c\u65e7\u9884\u68c0\u6807\u91cf\u9519\u8bef\u5df2\u4e0d\u9002\u7528\uff1b\u5b8c\u6574 6 \u6587\u672c\u8986\u76d6\u3002\u8bf7\u6c42\u4fe1\u4efb\u3001\u5220\u9664\u4e8b\u52a1/\u5185\u5b58\u8fb9\u754c\u548c manifest/\u517c\u5bb9\u5951\u7ea6\u4ecd\u62d2\u7edd\u3002",
       "evidenceUrls": [
         "https://github.com/Joey-K-tsubame/dsh-delete-archived/commit/7badd13a23a96d0c45f9b01ad8a2ded3e73ea611",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-activities-20261017.md",
@@ -338,7 +338,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-17T10:30:25.625112+00:00",
-      "rationale": "完整 5 文本覆盖；保留已披露的本地命令能力，不把 child-process 信号当成恶意。scripts/verify.mjs 的 new Function 只用于客户端语法检查，不作为运行时动态执行的拒绝理由；真正阻断项是请求信任、cmd/目标约束与兼容。",
+      "rationale": "\u5b8c\u6574 5 \u6587\u672c\u8986\u76d6\uff1b\u4fdd\u7559\u5df2\u62ab\u9732\u7684\u672c\u5730\u547d\u4ee4\u80fd\u529b\uff0c\u4e0d\u628a child-process \u4fe1\u53f7\u5f53\u6210\u6076\u610f\u3002scripts/verify.mjs \u7684 new Function \u53ea\u7528\u4e8e\u5ba2\u6237\u7aef\u8bed\u6cd5\u68c0\u67e5\uff0c\u4e0d\u4f5c\u4e3a\u8fd0\u884c\u65f6\u52a8\u6001\u6267\u884c\u7684\u62d2\u7edd\u7406\u7531\uff1b\u771f\u6b63\u963b\u65ad\u9879\u662f\u8bf7\u6c42\u4fe1\u4efb\u3001cmd/\u76ee\u6807\u7ea6\u675f\u4e0e\u517c\u5bb9\u3002",
       "evidenceUrls": [
         "https://github.com/nubeslove/dsh-file-actions/commit/1dae73c840d94f98f8bd1d6738d4a701be5f61ac",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-activities-20261017.md",
@@ -354,7 +354,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-17T10:46:37.383Z",
-      "rationale": "最新 0.1.1 固定源完整覆盖 7 个文本。已确认 open-url 的 http/https/双引号校验及 new Function 移除；请求信任、cmd/目标约束与精确 DSH 兼容仍拒绝准入。生成截图的 Playwright/DSH_HOME 查找属于显式开发脚本，不当成运行时凭据读取或新的恶意证据。",
+      "rationale": "\u6700\u65b0 0.1.1 \u56fa\u5b9a\u6e90\u5b8c\u6574\u8986\u76d6 7 \u4e2a\u6587\u672c\u3002\u5df2\u786e\u8ba4 open-url \u7684 http/https/\u53cc\u5f15\u53f7\u6821\u9a8c\u53ca new Function \u79fb\u9664\uff1b\u8bf7\u6c42\u4fe1\u4efb\u3001cmd/\u76ee\u6807\u7ea6\u675f\u4e0e\u7cbe\u786e DSH \u517c\u5bb9\u4ecd\u62d2\u7edd\u51c6\u5165\u3002\u751f\u6210\u622a\u56fe\u7684 Playwright/DSH_HOME \u67e5\u627e\u5c5e\u4e8e\u663e\u5f0f\u5f00\u53d1\u811a\u672c\uff0c\u4e0d\u5f53\u6210\u8fd0\u884c\u65f6\u51ed\u636e\u8bfb\u53d6\u6216\u65b0\u7684\u6076\u610f\u8bc1\u636e\u3002",
       "evidenceUrls": [
         "https://github.com/nubeslove/dsh-file-actions/commit/fb4a1ba9a3451d40045baf8d02748e245d7ee247",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/submission-refresh-20261017.md"
@@ -367,7 +367,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-17T10:46:37.383Z",
-      "rationale": "Store 已按官方 cordis-plugin-include 1.0.10 的增量行语义支持有界 literal repository / network-storage permissions 元数据，固定源预检通过；不再要求作者删除这些字段。它们不提供运行时权限强制。当前仍因 NET001 和 COMPAT001 拒绝准入。",
+      "rationale": "Store \u5df2\u6309\u5b98\u65b9 cordis-plugin-include 1.0.10 \u7684\u589e\u91cf\u884c\u8bed\u4e49\u652f\u6301\u6709\u754c literal repository / network-storage permissions \u5143\u6570\u636e\uff0c\u56fa\u5b9a\u6e90\u9884\u68c0\u901a\u8fc7\uff1b\u4e0d\u518d\u8981\u6c42\u4f5c\u8005\u5220\u9664\u8fd9\u4e9b\u5b57\u6bb5\u3002\u5b83\u4eec\u4e0d\u63d0\u4f9b\u8fd0\u884c\u65f6\u6743\u9650\u5f3a\u5236\u3002\u5f53\u524d\u4ecd\u56e0 NET001 \u548c COMPAT001 \u62d2\u7edd\u51c6\u5165\u3002",
       "evidenceUrls": [
         "https://github.com/Wyatt5341/dsh-plugin-vision/commit/84b838b9808c18e0652c93dbccaf0a413e1d59ae",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/submission-refresh-20261017.md"
@@ -380,7 +380,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "AUTH001 的方法/JSON/有界正文与请求来源围栏已补齐；canonical repository、Node 和固定安装 SHA 已确认。仍因解压先于安全准入和当前窗口兼容声明缺失拒绝准入。",
+      "rationale": "AUTH001 \u7684\u65b9\u6cd5/JSON/\u6709\u754c\u6b63\u6587\u4e0e\u8bf7\u6c42\u6765\u6e90\u56f4\u680f\u5df2\u8865\u9f50\uff1bcanonical repository\u3001Node \u548c\u56fa\u5b9a\u5b89\u88c5 SHA \u5df2\u786e\u8ba4\u3002\u4ecd\u56e0\u89e3\u538b\u5148\u4e8e\u5b89\u5168\u51c6\u5165\u548c\u5f53\u524d\u7a97\u53e3\u517c\u5bb9\u58f0\u660e\u7f3a\u5931\u62d2\u7edd\u51c6\u5165\u3002",
       "evidenceUrls": [
         "https://github.com/Joey-K-tsubame/dsh-skill-install/commit/70aa4ffd8706d7e6de2ca95558d954a213bc60f8",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -394,7 +394,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "AUTH001 的 POST/JSON/大小/Host/Origin 围栏与插件内按会话串行已确认；DELETE001 的跨宿主竞态和失败重试仍未闭合，当前窗口兼容声明也缺失。",
+      "rationale": "AUTH001 \u7684 POST/JSON/\u5927\u5c0f/Host/Origin \u56f4\u680f\u4e0e\u63d2\u4ef6\u5185\u6309\u4f1a\u8bdd\u4e32\u884c\u5df2\u786e\u8ba4\uff1bDELETE001 \u7684\u8de8\u5bbf\u4e3b\u7ade\u6001\u548c\u5931\u8d25\u91cd\u8bd5\u4ecd\u672a\u95ed\u5408\uff0c\u5f53\u524d\u7a97\u53e3\u517c\u5bb9\u58f0\u660e\u4e5f\u7f3a\u5931\u3002",
       "evidenceUrls": [
         "https://github.com/Joey-K-tsubame/dsh-delete-archived/commit/80261000c204002ecea1ac609eaf16a0667df14b",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -408,7 +408,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "0.3.1 的 ZIP/EXE/DLL 摘要与长度校验、缺摘要拒绝、替换备份已确认；a878df87 只修改文档/证据，按作者侧 rc.2 证据保存。仍有控制路由缺失 Host 时放行和精确兼容声明缺失。",
+      "rationale": "0.3.1 \u7684 ZIP/EXE/DLL \u6458\u8981\u4e0e\u957f\u5ea6\u6821\u9a8c\u3001\u7f3a\u6458\u8981\u62d2\u7edd\u3001\u66ff\u6362\u5907\u4efd\u5df2\u786e\u8ba4\uff1ba878df87 \u53ea\u4fee\u6539\u6587\u6863/\u8bc1\u636e\uff0c\u6309\u4f5c\u8005\u4fa7 rc.2 \u8bc1\u636e\u4fdd\u5b58\u3002\u4ecd\u6709\u63a7\u5236\u8def\u7531\u7f3a\u5931 Host \u65f6\u653e\u884c\u548c\u7cbe\u786e\u517c\u5bb9\u58f0\u660e\u7f3a\u5931\u3002",
       "evidenceUrls": [
         "https://github.com/scclovez/dsh-tun-proxy/commit/d639074c31502d2d115dcb67c77eeb5dba317ae5",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -422,7 +422,7 @@
       "verdict": "approved",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "准入通过：旧 AUTH001 已修复。路由 settingsGate 与 saveSettings/broadcast 均在副作用前复用官方 connection.requestRejection；完整固定源码、许可、增量 Patch、无安装脚本/直接运行依赖和 rc.2 精确声明已核对。以 user-reviewed 承载文件写入、同源设置接口和受限 Git 能力；运行验收保持 unknown。",
+      "rationale": "\u51c6\u5165\u901a\u8fc7\uff1a\u65e7 AUTH001 \u5df2\u4fee\u590d\u3002\u8def\u7531 settingsGate \u4e0e saveSettings/broadcast \u5747\u5728\u526f\u4f5c\u7528\u524d\u590d\u7528\u5b98\u65b9 connection.requestRejection\uff1b\u5b8c\u6574\u56fa\u5b9a\u6e90\u7801\u3001\u8bb8\u53ef\u3001\u589e\u91cf Patch\u3001\u65e0\u5b89\u88c5\u811a\u672c/\u76f4\u63a5\u8fd0\u884c\u4f9d\u8d56\u548c rc.2 \u7cbe\u786e\u58f0\u660e\u5df2\u6838\u5bf9\u3002\u4ee5 user-reviewed \u627f\u8f7d\u6587\u4ef6\u5199\u5165\u3001\u540c\u6e90\u8bbe\u7f6e\u63a5\u53e3\u548c\u53d7\u9650 Git \u80fd\u529b\uff1b\u8fd0\u884c\u9a8c\u6536\u4fdd\u6301 unknown\u3002",
       "evidenceUrls": [
         "https://github.com/18477514055/dsh-ledger-memory/commit/cb397a780f0cab4838ce5b3baf17abb08f1c3c78",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -455,7 +455,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "monorepo plugin/ 的固定 Bundle 与官方 Connection /api 认证入口已核对，预检通过不等于准入。永久删除的宿主并发边界和错误恢复不完整，标准兼容声明缺失，拒绝准入。",
+      "rationale": "monorepo plugin/ \u7684\u56fa\u5b9a Bundle \u4e0e\u5b98\u65b9 Connection /api \u8ba4\u8bc1\u5165\u53e3\u5df2\u6838\u5bf9\uff0c\u9884\u68c0\u901a\u8fc7\u4e0d\u7b49\u4e8e\u51c6\u5165\u3002\u6c38\u4e45\u5220\u9664\u7684\u5bbf\u4e3b\u5e76\u53d1\u8fb9\u754c\u548c\u9519\u8bef\u6062\u590d\u4e0d\u5b8c\u6574\uff0c\u6807\u51c6\u517c\u5bb9\u58f0\u660e\u7f3a\u5931\uff0c\u62d2\u7edd\u51c6\u5165\u3002",
       "evidenceUrls": [
         "https://github.com/Angela-lwh/dsh-archive-purge/commit/0fbe8584f2ab664cbc048162cd6e2d00c152b1d8",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -469,7 +469,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "与上轮运行文件 blob 相同，最新 Commit 只重绑定来源；AUTH001 / EXEC001 / COMPAT001 仍成立。截图脚本、测试和 DSH_HOME 不当成运行时恶意证据。",
+      "rationale": "\u4e0e\u4e0a\u8f6e\u8fd0\u884c\u6587\u4ef6 blob \u76f8\u540c\uff0c\u6700\u65b0 Commit \u53ea\u91cd\u7ed1\u5b9a\u6765\u6e90\uff1bAUTH001 / EXEC001 / COMPAT001 \u4ecd\u6210\u7acb\u3002\u622a\u56fe\u811a\u672c\u3001\u6d4b\u8bd5\u548c DSH_HOME \u4e0d\u5f53\u6210\u8fd0\u884c\u65f6\u6076\u610f\u8bc1\u636e\u3002",
       "evidenceUrls": [
         "https://github.com/nubeslove/dsh-file-actions/commit/0e7ff4f0ce2921580c9fda4575fbb6185478b799",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -483,7 +483,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "已按最新固定 Commit 完成审核；只读 health 也暴露本机绝对 Profile 路径，且资源直达绕过客户端 URL 校验。标准兼容声明缺失，拒绝准入；不把开发截图脚本当运行时凭据行为。",
+      "rationale": "\u5df2\u6309\u6700\u65b0\u56fa\u5b9a Commit \u5b8c\u6210\u5ba1\u6838\uff1b\u53ea\u8bfb health \u4e5f\u66b4\u9732\u672c\u673a\u7edd\u5bf9 Profile \u8def\u5f84\uff0c\u4e14\u8d44\u6e90\u76f4\u8fbe\u7ed5\u8fc7\u5ba2\u6237\u7aef URL \u6821\u9a8c\u3002\u6807\u51c6\u517c\u5bb9\u58f0\u660e\u7f3a\u5931\uff0c\u62d2\u7edd\u51c6\u5165\uff1b\u4e0d\u628a\u5f00\u53d1\u622a\u56fe\u811a\u672c\u5f53\u8fd0\u884c\u65f6\u51ed\u636e\u884c\u4e3a\u3002",
       "evidenceUrls": [
         "https://github.com/nubeslove/dsh-web-preview/commit/320cebb458a525e119d34095010e3faf55166c47",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -497,7 +497,7 @@
       "verdict": "rejected",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-18T01:14:58.596Z",
-      "rationale": "预检 0.1.0 已被默认分支 0.3.0 的完整固定源审阅取代。浏览器/SSE/输入/导出缺请求授权，Chromium 强制关闭 sandbox，且宿主依赖和精确兼容契约缺失，拒绝准入。",
+      "rationale": "\u9884\u68c0 0.1.0 \u5df2\u88ab\u9ed8\u8ba4\u5206\u652f 0.3.0 \u7684\u5b8c\u6574\u56fa\u5b9a\u6e90\u5ba1\u9605\u53d6\u4ee3\u3002\u6d4f\u89c8\u5668/SSE/\u8f93\u5165/\u5bfc\u51fa\u7f3a\u8bf7\u6c42\u6388\u6743\uff0cChromium \u5f3a\u5236\u5173\u95ed sandbox\uff0c\u4e14\u5bbf\u4e3b\u4f9d\u8d56\u548c\u7cbe\u786e\u517c\u5bb9\u5951\u7ea6\u7f3a\u5931\uff0c\u62d2\u7edd\u51c6\u5165\u3002",
       "evidenceUrls": [
         "https://github.com/nubeslove/dsh-web-annotate/commit/511a4abf7be2a363930a7bead5d16b83a76caaf3",
         "https://github.com/AI-Scarlett/DSH-Store/blob/main/docs/reviews/external-review-20261018.md",
@@ -2315,7 +2315,7 @@
       "verdict": "approved",
       "reviewer": "Codex on behalf of AI-Scarlett",
       "reviewedAt": "2026-10-19T02:56:31.000Z",
-      "rationale": "The complete fixed distribution is reviewed. The website-session token is a real credential capability, scoped to this plugin’s own DSH credential key and guarded to chat.deepseek.com; attachment writes and specified network services are disclosed. Store installability, runtime, and independent security audit remain unknown.",
+      "rationale": "The complete fixed distribution is reviewed. The website-session token is a real credential capability, scoped to this plugin\u2019s own DSH credential key and guarded to chat.deepseek.com; attachment writes and specified network services are disclosed. Store installability, runtime, and independent security audit remain unknown.",
       "evidenceUrls": [
         "https://github.com/RZRZ-Q/dsh-more-details/commit/374b66c5ddd295e410bc216c17223df3a6fa1e08",
         "https://github.com/RZRZ-Q/dsh-more-details/blob/374b66c5ddd295e410bc216c17223df3a6fa1e08/package.json",
@@ -2579,6 +2579,56 @@
         "https://github.com/AI-Scarlett/DSH-Store/blob/a55e5a12d2b22f971f5ca5e71b3b365b124a3031/src/ai-model-settings.mjs",
         "https://github.com/AI-Scarlett/DSH-Store/blob/a55e5a12d2b22f971f5ca5e71b3b365b124a3031/marketplace/admin/admin.js",
         "https://github.com/AI-Scarlett/DSH-Store/actions/runs/44409333786"
+      ]
+    },
+    {
+      "commit": "cd3cc83514412bd30fa7ce21086f38cb2a0431a2",
+      "binding": "16c5e311c2ebc89583e5e5f6806a95133bc40c686da3b1457e7e65f2610b1034",
+      "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
+      "verdict": "approved",
+      "reviewer": "Codex on behalf of AI-Scarlett",
+      "reviewedAt": "2026-12-15T05:59:36.000Z",
+      "rationale": "Complete bounded-source-v3 review of this exact public MIT source Commit (91 runtime files, 1,730,244 bytes) confirms the DSH 0.3.0 Connection.admit migration with injected connection and connection.authentication services, the exact same-version DSH Store compatibility declaration, and the bounded Catalog repairs merged since the previous pin. No protected DSH mutation, dynamic module loading, install hook, runtime dependency, or native executable artifact was found; the six remaining scanner matches are the hash-bound child-process warnings for explicit argument-array CLI and launchctl calls. Capabilities remain high risk, file write, network any, restricted commands, and api-key plus web-session-token credentials. The exact-tree official latest-three disposable Profile matrix passed 0.3.0-rc.2 on macOS, Ubuntu and Windows with pnpm 10, 11 and 12 and the previous 0.3.0-rc.1 and 0.3.0-alpha.1 releases (run 49453908223); Registry validation and CodeQL passed (runs 49453908249 and 49453905821). This is an owner-authorized fixed-source review, not an independent security audit or real Profile acceptance. It authorizes only the reviewer-bound same-version first-party Store compatibility refresh; no real Profile was installed, upgraded, or restarted.",
+      "permissions": {
+        "level": "high",
+        "files": "write",
+        "network": "any",
+        "commands": "restricted",
+        "credentials": [
+          "api-key",
+          "web-session-token"
+        ]
+      },
+      "dispositions": [
+        {
+          "kind": "false-positive",
+          "file": "src/automation-source-policy.mjs",
+          "rule": "child-process",
+          "line": 8,
+          "sha256": "a8c65f4461481daed1c6e0049fde71492839761d593c1a21d2aa69ea24268bbc",
+          "rationale": "This match is a regular-expression detector for the text child_process; this module does not launch a child process. The finding is an exact scanner self-match and is bound to this file hash."
+        }
+      ],
+      "evidenceUrls": [
+        "https://github.com/AI-Scarlett/DSH-Store/commit/cd3cc83514412bd30fa7ce21086f38cb2a0431a2",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/package.json",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/cordis.patch.yml",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/index.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/panel.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/bundle-patch-contract.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/automation-source-policy.mjs#L8",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/dsh.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/guardian-daemon.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/guardian-upgrader.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/guardian.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/legacy-repair.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/src/ai-model-settings.mjs",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/marketplace/app.js",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/marketplace/rankings/model.js",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/marketplace/rankings/rankings.js",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/marketplace/rankings/index.html",
+        "https://github.com/AI-Scarlett/DSH-Store/actions/runs/49453908223",
+        "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/docs/reviews/store-0950-rc2-source-review-20261215.json"
       ]
     }
   ]
