@@ -131,11 +131,12 @@ function reviewedFixedSourceUpdatePlan() {
     source: {
       repositoryUrl: 'https://github.com/AI-Scarlett/DSH-Store',
       commit: 'c'.repeat(40),
-      sourceTree: 'dcb7b6f580f3d100601a65b8f7c8bcc44b535eba',
+      sourceTree: '90c054026847139c1b45625f4b98b498029e3fc1',
       packageName: 'dsh-safe-plugin-manager',
-      version: '0.9.48',
+      version: '0.9.50',
       manifestPath: 'package.json',
       entryIds: ['dsh-safe-plugin-manager'],
+      mode: 'first-party-store-compatibility-only',
       sourceBinding: 'e'.repeat(64),
       sourceDigest: 'f'.repeat(64),
     },
@@ -165,6 +166,7 @@ function reviewedFixedSourceUpdatePlan() {
       request: '用户要求处理自研插件高版本暂缓更新并由 Codex 负责本次审查。',
       reviewer: 'Codex on behalf of AI-Scarlett',
       reviewedAt: '2026-11-19T00:00:00Z',
+      scope: 'exact-first-party-store-compatibility-only',
       rationale: 'The exact fixed source was completely reviewed and the approved registry record is hash-bound.',
     },
     rollback: {
@@ -197,9 +199,13 @@ test('author-requested Catalog recheck plans fail closed on admission, source, o
 
 test('reviewed fixed-source Catalog updates bind first-party identity, review, file hashes, and exact scope', () => {
   const plan = reviewedFixedSourceUpdatePlan()
+  plan.source.mode = 'first-party-store-compatibility-only'
+  plan.target.version = '0.9.50'
   assert.equal(validateManualScanPlan(plan).source.commit, 'c'.repeat(40))
 
   const refreshedReview = reviewedFixedSourceUpdatePlan()
+  refreshedReview.source.mode = 'first-party-store-compatibility-only'
+  refreshedReview.target.version = '0.9.50'
   const documentPath = 'docs/reviews/store-0950-rc2-source-review-20261215.json'
   refreshedReview.review.documentPath = documentPath
   refreshedReview.preconditions.files[documentPath] = digest
@@ -211,10 +217,20 @@ test('reviewed fixed-source Catalog updates bind first-party identity, review, f
   assert.throws(() => validateManualScanPlan(thirdParty), /exact first-party DSH-Store/)
 
   const unboundDocument = reviewedFixedSourceUpdatePlan()
+  unboundDocument.source.mode = 'first-party-store-compatibility-only'
+  unboundDocument.target.version = '0.9.50'
   unboundDocument.review.documentSha256 = '9'.repeat(64)
   assert.throws(() => validateManualScanPlan(unboundDocument), /document hash differs/)
 
   const expandedScope = reviewedFixedSourceUpdatePlan()
+  expandedScope.source.mode = 'first-party-store-compatibility-only'
+  expandedScope.target.version = '0.9.50'
   expandedScope.scope.push('registry/candidates.json')
   assert.throws(() => validateManualScanPlan(expandedScope), /exact Catalog bridge, index, and detail/)
+
+  const normalVersionUpdate = reviewedFixedSourceUpdatePlan()
+  normalVersionUpdate.source.mode = 'first-party-store-compatibility-only'
+  normalVersionUpdate.target.version = '0.9.50'
+  normalVersionUpdate.source.version = '0.9.49'
+  assert.throws(() => validateManualScanPlan(normalVersionUpdate), /compatibility-only scope/)
 })

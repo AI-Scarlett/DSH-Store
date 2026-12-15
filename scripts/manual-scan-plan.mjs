@@ -71,9 +71,10 @@ function validateReviewedFixedSourceUpdate(value) {
 
   const source = value.source
   if (!source || source.repositoryUrl !== repositoryUrl || !FULL_SHA.test(source.commit ?? '')
-    || source.sourceTree !== 'dcb7b6f580f3d100601a65b8f7c8bcc44b535eba' || source.packageName !== 'dsh-safe-plugin-manager'
+    || source.sourceTree !== '90c054026847139c1b45625f4b98b498029e3fc1' || source.packageName !== 'dsh-safe-plugin-manager'
     || !RELEASE.test(source.version ?? '') || source.manifestPath !== 'package.json'
     || !Array.isArray(source.entryIds) || source.entryIds.length !== 1 || source.entryIds[0] !== target.id
+    || source.mode !== 'first-party-store-compatibility-only'
     || !SHA256.test(source.sourceBinding ?? '') || !SHA256.test(source.sourceDigest ?? '')) {
     fail('reviewed source identity and immutable scan binding are required')
   }
@@ -115,6 +116,11 @@ function validateReviewedFixedSourceUpdate(value) {
     || !Number.isFinite(Date.parse(authorization.reviewedAt))
     || typeof authorization.rationale !== 'string' || authorization.rationale.length < 20) {
     fail('reviewed update requires the exact owner request and completed fixed-source review')
+  }
+  if (source.mode !== 'first-party-store-compatibility-only'
+    || target.id !== 'dsh-safe-plugin-manager' || source.version !== target.version
+    || authorization.scope !== 'exact-first-party-store-compatibility-only') {
+    fail('reviewed Store update requires its explicit compatibility-only scope')
   }
   if (value.rollback?.type !== 'git-revert' || typeof value.rollback.description !== 'string'
     || value.rollback.description.length < 20) fail('reviewed update rollback must use recoverable Git history')

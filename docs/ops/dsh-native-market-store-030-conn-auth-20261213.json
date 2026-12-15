@@ -1,68 +1,34 @@
 {
   "schemaVersion": 1,
-  "type": "dsh-native-market-upgrade",
-  "planId": "dsh-native-market-store-030-conn-auth-20261213",
+  "type": "reviewed-fixed-source-catalog-update",
+  "planId": "store-0950-conn-auth-rc2-20261215",
   "planFile": "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json",
   "createdAt": "2026-12-13T22:36:00Z",
-  "baseCommit": "93a16f49a27cba8fa940cf21e465ee007ef8f267",
+  "baseCommit": "61dde1f038852db174d45159f6e667ca1ee05c6f",
   "scope": [
-    ".github/workflows/catalog-automation.yml",
-    ".github/workflows/registry.yml",
-    "README.md",
-    "cordis.patch.yml",
-    "deploy/setup-model-service.sh",
-    "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json",
-    "docs/reviews/store-0950-rc2-source-review-20261215.json",
-    "package.json",
-    "scripts/manual-scan-plan.mjs",
-    "src/bundle-patch-contract.mjs",
-    "test/admission-policy-v2.test.mjs",
-    "test/contracts.test.mjs",
-    "test/fixtures/official-client-packages.json",
-    "test/manual-scan-plan.test.mjs",
-    "test/ranking-curation-deployment.test.mjs",
-    "test/upgrade-matrix.test.mjs"
+    "registry/catalog-index.json",
+    "registry/catalog.json",
+    "registry/catalog/details/dsh-safe-plugin-manager.json"
   ],
   "preconditions": {
-    ".github/workflows/catalog-automation.yml": "d0771f13dd494d458cefb7cb47a624e242a85ee47571e9ba5c444004f488999a",
-    ".github/workflows/registry.yml": "2e46bfa6f833dcef097fefe4425a1feb980c5233efa29a06b814d6e0618c102b",
-    "README.md": "b88d27970024f679bb150be39345f484d10c98b9bb92ef3664ebbba647a62f07",
-    "cordis.patch.yml": "1651224daaeeb8158f7d3d22c2baf9eacf74f68d909dab8bc69af1c62036a23b",
-    "deploy/setup-model-service.sh": "5203ee0265b0df3d13c44ad4be447fc8c804353bf017d18193576ef0301d117f",
-    "docs/ops/dsh-native-market-store-030-conn-auth-20261213.json": "8c1caa28883d875f851636073de0ca63bba235cdb06b42c38ff906e7d48c7a0d",
-    "docs/reviews/store-0950-rc2-source-review-20261215.json": null,
-    "package.json": "34893220e6be0e5dd17ac34ad39ea985df7082a3fcdabf68b5b1cc2c4240fcad",
-    "scripts/manual-scan-plan.mjs": "91c3152c921d77840102e9714bb5c0b1f9ebcf04b6a027537a84835f46230a0f",
-    "src/bundle-patch-contract.mjs": "c73629569511470127160b0ae4527a55a84d3d8377a577a4da7785c95820ec44",
-    "test/admission-policy-v2.test.mjs": "c98a1d8be912f16d956b141a1be1b98059e35be9db96b43512ba7ed0911db137",
-    "test/contracts.test.mjs": "b371a683dbf0cddc715ec527166f80b1c6b212ef590bdb3750c952d9bcc01236",
-    "test/fixtures/official-client-packages.json": "8a767ff8de50d7a32d92e2b4e82b36f73086528b4b360b81537c96e16bbd6bb2",
-    "test/manual-scan-plan.test.mjs": "ffd7651aea11cb46b12f5669e0b83b6a9c767a30c521c5718d03859d10b4ec88",
-    "test/ranking-curation-deployment.test.mjs": "bcfe6116ec51a73595a85b9b6427db44acbcf690f7fa64851188363e8c96208e",
-    "test/upgrade-matrix.test.mjs": "2be3f29930aef14093fa61f39cd82ee4ebbd74052e73c1db2743c8ca6d45563a"
+    "files": {
+      "registry/catalog-index.json": "9bc5563d0fa19263a885e48a46ea1473feb82758419d84917400082bb8b30463",
+      "registry/catalog.json": "0385d85b6b369d717c5712f8f92eece057efaa181b6f738e89d12e2a6fec4043",
+      "registry/catalog/details/dsh-safe-plugin-manager.json": "84f5d9dd5a2b0208abf027e057bfd8be123cd65061031fab50fcb754a1dae552",
+      "registry/admission-reviews.json": "b7a6713406cf4825cf694cd335009c67f32bc0ee3a08b97a546ef4cc8934dcfb",
+      "docs/reviews/store-0950-rc2-source-review-20261215.json": "0f5f8c7b6fc8b919eb3d44bdb78fc849ee7d1bdc783b09dfc9a69186e9b007ca"
+    }
   },
   "postconditions": {
-    ".github/workflows/catalog-automation.yml": "2f67e07076b62440c12acabf390b50569ea39cee576235c73ebd106ff8cd924a",
-    ".github/workflows/registry.yml": "6483bfee3adac8acc9cee4da104878803f86a1b1f6a22ed081eefa062b0f5903",
-    "README.md": "9fdeab6ddd6cd812739958ad46dc29da178613686476607b0491db3ca84cb016",
-    "cordis.patch.yml": "5a04681de1319c04126832f076d9e6fc8681d3aa933b2d087e2aaca8a063a334",
-    "deploy/setup-model-service.sh": "8ebe5cda13a1a6a41a7058b2258f1da3c90604130f0e453ab7b73044829fdf2f",
-    "docs/reviews/store-0950-rc2-source-review-20261215.json": "0f5f8c7b6fc8b919eb3d44bdb78fc849ee7d1bdc783b09dfc9a69186e9b007ca",
-    "package.json": "5d732441740bed0e573dbd4c0c5864f46ab6c9979c986465c418e2d7eb42133e",
-    "scripts/manual-scan-plan.mjs": "0c227e38fe8ffc07f430b9a3596a7afa24f12b8930a1ed07aac71dc2c2b6b925",
-    "src/bundle-patch-contract.mjs": "7248a91c159885bd478b78ffe0767941f192f7ad6378dda5974250008aa6f47a",
-    "test/admission-policy-v2.test.mjs": "304f97564e0ec85da38040cbbaeb678f7e76e2ff708fa602731e785d9333203d",
-    "test/contracts.test.mjs": "dbe168df8400ef12e76ed5e809972d33c2e4d1e2e30c73d93bc5b656e8c0b570",
-    "test/fixtures/official-client-packages.json": "be3db2d59d5197e8e001d31fdaa191562f295a5e6c38fb7cff3b94579bfa726b",
-    "test/manual-scan-plan.test.mjs": "7238426186856f42f1a9bffd588e932fdb24b44ae7de4ddba1975c152f01199b",
-    "test/ranking-curation-deployment.test.mjs": "17389cdef4f5a4f31e1c0cb40d29655aeee4d3540e7c55b704ae79f50baec23f",
-    "test/upgrade-matrix.test.mjs": "6f835d148c0c9371ec0549a04897391a533701e7548367bf712278d498733b63"
+    "deploy/setup-model-service.sh": "34641a38e1b1cecbcca664bbf9c38b4019ed9ccb1b10fa8a84e7e0f292671ef7"
   },
   "authorization": {
     "source": "direct-user-request",
-    "request": "继续修复 DSH Store 与当前 DSH 版本不兼容导致商城不可用、异常退出及配置受损风险；先修复和隔离验收，真实 Profile 更新需单独确认。",
-    "githubWriteCredential": "short-lived-token-required",
-    "publication": "auditable-ci-checked-pull-request-only"
+    "request": "继续修复因 DSH 0.3.0-rc.2 更新后 DSH Store 0.9.50 被拒载的问题；按固定源码流程更新首方 Catalog 的兼容声明。真实 Profile 安装和重启需另行明确确认。",
+    "reviewer": "Codex on behalf of AI-Scarlett",
+    "reviewedAt": "2026-12-15T03:55:00Z",
+    "scope": "exact-first-party-store-compatibility-only",
+    "rationale": "基于主线批准的 0.9.50 fixed-source 审查，精确 peer 为 DSH Connection rc.2，当前 latest-three disposable CLI E3 均通过；本次 Catalog 更新只提交单条插件详情和派生索引。"
   },
   "objective": "修复 DSH Store 0.9.50 在 DSH 0.3.0-rc.1 下 Connection 授权 API 调用与 Host 服务注入不匹配的问题；扩展已通过的精确兼容声明至官方 0.3.0-rc.2；保持 fail-closed 鉴权，真实 Profile 操作另行确认。",
   "change": {
@@ -115,8 +81,8 @@
     "After source merge, verify Catalog automation updates only the DSH Store entry and reread public Catalog and storefront."
   ],
   "rollback": {
-    "source": "Revert via CI-checked PR; do not reset Catalog/contact ledgers.",
-    "profile": "No real Profile mutation is part of source plan."
+    "type": "git-revert",
+    "description": "如 Catalog 更新后公开回读或 source health 异常，仅以 CI 校验 revert PR 恢复前一固定 Commit；不回滚作者联系账本。"
   },
   "healthCheck": "Full 710-test suite, Registry validation and source validation, diff check, and official CLI E3 across the current latest-three; Catalog and real Profile are separate gates.",
   "verification": {
@@ -129,7 +95,13 @@
         "0.3.0-rc.1": "passed",
         "0.3.0-rc.2": "passed"
       },
-      "gitDiffCheck": "passed"
+      "gitDiffCheck": "passed",
+      "focusedChangedFiles": "90/90 passed",
+      "latestThreeE3": {
+        "0.3.0-alpha.1": "passed on exact repair source; prior independent evidence",
+        "0.3.0-rc.1": "passed on exact repair source; prior independent evidence",
+        "0.3.0-rc.2": "passed on candidate declaration using fixed-source code"
+      }
     },
     "latestThree": [
       "0.3.0-alpha.1",
@@ -141,5 +113,33 @@
     "hostPeerRecheck": "0.3.0-rc.2 peer and exact host/client ranges included in scoped source change",
     "catalogPin": "0.9.50 previous Commit, recheck-required; dedicated policy workflow pending",
     "realProfile": "unchanged"
+  },
+  "target": {
+    "id": "dsh-safe-plugin-manager",
+    "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
+    "commit": "2c77452d245eccfb909205d7b520d7f39a30775e",
+    "version": "0.9.50",
+    "detailPath": "registry/catalog/details/dsh-safe-plugin-manager.json"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
+    "commit": "af12a6c75ed4b139934107ef136ff42627b82aa5",
+    "sourceTree": "90c054026847139c1b45625f4b98b498029e3fc1",
+    "packageName": "dsh-safe-plugin-manager",
+    "version": "0.9.50",
+    "manifestPath": "package.json",
+    "entryIds": [
+      "dsh-safe-plugin-manager"
+    ],
+    "sourceBinding": "c6271e2bba7709945be68f40013a56130a7e3b4a11af9cbeeb6054c2f116f436",
+    "sourceDigest": "37ddb1d41fff92a8caf9fc9fc5d79bbf9eed3b7572c2c6a51f2a2171a26706ab",
+    "mode": "first-party-store-compatibility-only"
+  },
+  "review": {
+    "commit": "af12a6c75ed4b139934107ef136ff42627b82aa5",
+    "binding": "c6271e2bba7709945be68f40013a56130a7e3b4a11af9cbeeb6054c2f116f436",
+    "verdict": "approved",
+    "documentPath": "docs/reviews/store-0950-rc2-source-review-20261215.json",
+    "documentSha256": "0f5f8c7b6fc8b919eb3d44bdb78fc849ee7d1bdc783b09dfc9a69186e9b007ca"
   }
 }
