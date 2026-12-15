@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "type": "dsh-native-market-upgrade",
+  "planFile": "docs/ops/dsh-native-market-identity-triage-20261216.json",
+  "planId": "dsh-native-market-identity-triage-20261216",
+  "baseCommit": "b78779d96acb8684a1062631205d66daeca2b751",
+  "scope": [
+    "scripts/automate-catalog.mjs",
+    "scripts/catalog-github-reader.mjs",
+    "test/catalog-github-reader.test.mjs",
+    "docs/ops/dsh-native-market-identity-triage-20261216.json"
+  ],
+  "preconditions": {
+    "scripts/automate-catalog.mjs": "815f4bdf10cd72c8509c0c0e3dfb92b1e203f3057a594f4448d348865896f555",
+    "scripts/catalog-github-reader.mjs": "8ae65ddf297a2af4c50ac43d4d0e4c2f582b6874eed4348dbd7d9cbd7b3ff440",
+    "test/catalog-github-reader.test.mjs": "affc0cb935b662ba59e6d155fab4a8b2ad3f2d2ae207a76a498c61166b643fbd",
+    "docs/ops/dsh-native-market-identity-triage-20261216.json": null
+  },
+  "authorization": {
+    "source": "direct-user-request",
+    "githubWriteCredential": "short-lived-token-required",
+    "repairPR": "本次允许使用现有 GitHub 登录，仅限修复分支及通过 CI 的 PR"
+  },
+  "healthCheck": "npm run check; repository name drift deferred without automatic reassignment",
+  "rollback": "Revert via checked PR; no Registry writes, source migrations, outreach or Profile changes.",
+  "postconditions": {
+    "scripts/automate-catalog.mjs": "efb62e38dc9765854fbca1270f7900d03975c8f7d6c654947f40bb040e29e6f6",
+    "scripts/catalog-github-reader.mjs": "c01125d3793ece6ae254f2ede1053459f448cc5a9239b46ef8ada672b19d901a",
+    "test/catalog-github-reader.test.mjs": "0072710d75b9142e929d79f678f9749de58f2228f5cb9dcfefc4a50a28d00cbc"
+  }
+}
