@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "7c1d4e179ff1e34b607833b7182c2798a049394d",
-  "version": "0.4.3",
+  "commit": "6c1086ca659a87df957f8bffb30d2770b73a5ff1",
+  "version": "0.5.1",
   "categories": [
     "security"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-15T00:02:37.000Z",
-    "observedAt": "2026-12-15T04:36:00.000Z",
+    "updatedAt": "2026-12-16T11:26:51.000Z",
+    "observedAt": "2026-12-16T12:52:41.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-15T04:36:00.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-defend/commit/7c1d4e179ff1e34b607833b7182c2798a049394d",
+      "checkedAt": "2026-12-16T12:52:41.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-defend/commit/6c1086ca659a87df957f8bffb30d2770b73a5ff1",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,21 +78,21 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "e91a4ff38d2055319d86e890b49a57c6ca2498ee8f6eb4f02a24c4d477388c34",
+    "binding": "bb5dff79488999da9d6b0e2d8f3987b0bf90138372e850ae03e8e54b8d9a5c67",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "dsh-defend"
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/types/index.d.ts; fixed-source scan is incomplete; unobserved capability signals are unknown",
+  "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/types/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/types/detect/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/detect.js; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal",
   "compatibility": {
     "dsh": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0",
     "dshReleases": {
@@ -104,9 +104,9 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.3.0-alpha.1": "unknown",
       "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.2": "unknown"
+      "0.3.0-rc.2": "unknown",
+      "0.3.0-rc.3": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -157,12 +157,6 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
@@ -170,6 +164,12 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.3.0-rc.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

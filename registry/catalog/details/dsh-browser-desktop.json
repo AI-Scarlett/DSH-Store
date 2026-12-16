@@ -31,7 +31,7 @@
   "manifestPath": "plugins/dsh-browser-desktop/package.json",
   "installPath": "plugins/dsh-browser-desktop",
   "updatePolicy": "external-only",
-  "commit": "3336cd2244604093fe1fcdf5877e437038f31a88",
+  "commit": "770bb3e51d6b0dbe538d60a9c5229c0a283ee9f8",
   "version": "0.1.9",
   "categories": [
     "tools",
@@ -41,16 +41,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-14T12:07:01.000Z",
-    "observedAt": "2026-12-14T17:34:36.000Z",
+    "updatedAt": "2026-12-16T10:37:09.000Z",
+    "observedAt": "2026-12-16T12:52:41.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-14T17:34:36.000Z",
-      "evidenceUrl": "https://github.com/runzhliu/deepseek-harness-docker/commit/3336cd2244604093fe1fcdf5877e437038f31a88",
+      "checkedAt": "2026-12-16T12:52:41.000Z",
+      "evidenceUrl": "https://github.com/runzhliu/deepseek-harness-docker/commit/770bb3e51d6b0dbe538d60a9c5229c0a283ee9f8",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -89,14 +89,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "41967b002c15f93491d45363345aeee6423fbe93806a2a0ab79f6a3edf5b8826",
+    "binding": "003b75550a939829d5716d71897edc6dbf87dd71878ba73a57e3aae4347252ff",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
     "coverage": "complete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "browser-desktop"
@@ -115,9 +115,9 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.3.0-alpha.1": "unknown",
       "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.2": "unknown"
+      "0.3.0-rc.2": "unknown",
+      "0.3.0-rc.3": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -168,12 +168,6 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.3.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
@@ -181,6 +175,12 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.3.0-rc.3": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
