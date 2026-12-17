@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "type": "dsh-native-market-upgrade",
+  "planFile": "docs/ops/dsh-native-market-store-0951-rc3-20261216.json",
+  "planId": "dsh-native-market-store-0951-rc3-20261216",
+  "baseCommit": "eca57455f8efa6bec56199c341ad409baaeb5b37",
+  "scope": [
+    "package.json",
+    "test/fixtures/official-client-packages.json",
+    "test/upgrade-matrix.test.mjs",
+    "test/contracts.test.mjs",
+    "test/catalog.test.mjs",
+    "scripts/test-disposable-upgrade.mjs",
+    "deploy/setup-model-service.sh",
+    "README.md",
+    "INSTALL.md",
+    "docs/ops/dsh-native-market-store-0951-rc3-20261216.json",
+    "test/desktop-compat.test.mjs"
+  ],
+  "preconditions": {
+    "package.json": "5d732441740bed0e573dbd4c0c5864f46ab6c9979c986465c418e2d7eb42133e",
+    "test/fixtures/official-client-packages.json": "be3db2d59d5197e8e001d31fdaa191562f295a5e6c38fb7cff3b94579bfa726b",
+    "test/upgrade-matrix.test.mjs": "d9af3a224a8b736c9fb4b90f1f758e10d3849bca0958992b7516dccc80dbb6ca",
+    "test/contracts.test.mjs": "dbe168df8400ef12e76ed5e809972d33c2e4d1e2e30c73d93bc5b656e8c0b570",
+    "test/catalog.test.mjs": "fe5903c789ee22f1e9a81fa7d4ce33426d9fd636ec0a6a049cc3892a50bca7e8",
+    "scripts/test-disposable-upgrade.mjs": "10ebc11795fbbe5c04106f85edb985de766d77af489a16b311da25265274c9aa",
+    "deploy/setup-model-service.sh": "feb84cb2107eb8b9c99f33490f957b6357af9962e925fca4746929280145a336",
+    "README.md": "225f1b71c1504951a70be05b1b314cacd279c299ef783a6fdf2d0538f31ea9de",
+    "INSTALL.md": null,
+    "docs/ops/dsh-native-market-store-0951-rc3-20261216.json": null,
+    "test/desktop-compat.test.mjs": "ec488b770f58e2b9dcd23c4345f9d8bc177383a14b322722be419d4a714fe413"
+  },
+  "authorization": {
+    "source": "direct-user-request",
+    "githubWriteCredential": "short-lived-token-required",
+    "request": "将 DSH Store 适配并发布最新版本",
+    "exception": "授权本次 0.9.51 正式发布",
+    "exceptionScope": "Existing GitHub CLI OAuth for this source PR, CI-checked merge, v0.9.51 tag and release assets only. Refresh unrelated registry baseline after revalidation. No Profile writes."
+  },
+  "version": "0.9.51",
+  "tag": "v0.9.51",
+  "healthCheck": "Official CLI rc.1, rc.2, rc.3 with no version exemption; full checks, source verification and exact-head CI before Release.",
+  "rollback": "Revert via CI checked PR, preserve immutable source history. No real Profile changes or Catalog writes.",
+  "postconditions": {
+    "package.json": "5ab34d882f364a616abdc899577465e946e5794bf9aa1a2b0690f8c87614d504",
+    "test/fixtures/official-client-packages.json": "8f801bf32d8115011067d80450ee6679103a689cf98d5a9eaf1e40593f58a3f3",
+    "test/upgrade-matrix.test.mjs": "1ab564c381e5b273fd404213cc2d944285af92dc00f287ec011c9780cf8e6345",
+    "test/contracts.test.mjs": "8f15efbf2f4356e81392b43618ec9f914480d7d6a23260ec6328c683a2c3b397",
+    "test/catalog.test.mjs": "37820d6c2622dd69cf073c6585f6102981f95ef44f9d82b6d9bdb828face9728",
+    "scripts/test-disposable-upgrade.mjs": "c267a03f8435ea9380c9c4aac99a00ec2f36170796c244ca658ab65c60542640",
+    "deploy/setup-model-service.sh": "d40f63192059a8ea551a9bfbde321dff424ec22e1c0a418a66a3dc1a889ff245",
+    "README.md": "c385a1f098af15291d6642145875a03de2bd9ff458a62934eee68d14510d4d1f",
+    "INSTALL.md": "5f1e0d2c17d2a8127a15512cf48954df2f2b0679e6f82b5d2a021fab462ecf76",
+    "test/desktop-compat.test.mjs": "23635deaf2da846fd0ad9c14de4f8afeb45085de9699e9689370e412049a50af"
+  },
+  "regression": "A public source without a repository and a distinct new candidate now share the old search term. Check a unique late row without conflating identities."
+}

@@ -36,10 +36,8 @@ let child
 try {
   await mkdir(env.DSH_HOME, { recursive: true })
   const baselineConfig = await run(['--profile', 'web', '--dump-config'])
-  // The Store is the plugin under test. Grant this exact version only inside
-  // the disposable DSH_HOME so unknown host releases can be exercised without
-  // changing the shipped compatibility declaration.
-  await run(['plugin', '--profile', 'web', 'allow-version', `${managerManifest.name}@${managerManifest.version}`, '--dsh-version', testDshVersion, '--accept-risk'])
+  assert.ok(managerManifest.engines.dsh.split(' || ').includes(testDshVersion), 'exact release missing from engines.dsh')
+  assert.equal((await run(['--version'])).trim().split(/\s+/).at(-1).replace(/^v/, ''), testDshVersion)
   await run(['plugin', '--profile', 'web', 'add', '--ignore-scripts', '--config.auto-install-peers=false', managerSpec])
   if (buildRoot) await run(['plugin', '--profile', 'web', 'add', '--ignore-scripts', `file:${buildRoot}`])
   const config = await run(['--profile', 'web', '--dump-config'])
