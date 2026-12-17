@@ -1,6 +1,6 @@
 # DSH STORE | DeepSeek Harness Plugin Marketplace
 
-> DSH Store 0.9.50 fixes the removed Host request rejection API and now requires the official Host Connection peer `@deepseek-ai/dsh-client-connection@0.3.0-rc.2`. The exact-tree DSH upgrade matrix passed on the merged source Commit `cd3cc83514412bd30fa7ce21086f38cb2a0431a2`: official CLI 0.3.0-rc.2 on macOS, Ubuntu and Windows with pnpm 10, 11, 12, and the previous 0.3.0-rc.1 and 0.3.0-alpha.1 releases (run 49453908223). Real Profile and Desktop UI acceptance remain unverified.
+> **DSH Store 0.9.51**：支持 DSH 0.3.0-rc.1、rc.2、rc.3，修复目录同仓多包漏显，分开显示候选和公开索引的更新时间。请参阅 [0.9.51 安装说明](INSTALL.md)。下方 Catalog 命令跟随独立审核的固定版本，可能晚于 GitHub Release。未声明真实 Desktop UI 或降级回滚通过。
 <img width="900" height="383" alt="cover_dsh_plugin_market_900x383" src="https://github.com/user-attachments/assets/2b03ff48-a39b-427d-87c1-62190560a496" />
 
 DSH STORE is a third-party DeepSeek Harness (DSH) plugin marketplace and guarded lifecycle manager. It is the canonical project behind [dsh.store](https://dsh.store/), where users discover plugins, inspect pinned sources and permissions, and follow a recoverable access path.

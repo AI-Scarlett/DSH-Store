@@ -2148,7 +2148,13 @@ test('current trusted Registry Catalog is accepted by the Desktop reader', async
   assert.ok(expectedDesktop > 0)
   const search = desktopNodes(tree).find(node => node.type === 'input' && node.props['aria-label'] === '搜索全部已知插件')
   assert.ok(search)
-  const farRow = discovery.entries.at(-1)
+  // Candidate names can legitimately overlap the last public source ID.
+  // Keep the single-result paging fixture isolated without merging identities.
+  const farRow = discovery.entries.slice(-20).reverse().find(row => {
+    const query = row.sourceId.toLowerCase()
+    return row.name.includes(row.sourceId) && expectedDirectory.filter(entry => JSON.stringify(entry).toLowerCase().includes(query)).length === 1
+  })
+  assert.ok(farRow, 'a distinct late-row search fixture is required')
   search.props.onChange({ target: { value: farRow.sourceId } })
   const searchedPublic = await harness.render()
   const publicMatches = desktopNodes(searchedPublic).filter(node => node.type === 'article')
