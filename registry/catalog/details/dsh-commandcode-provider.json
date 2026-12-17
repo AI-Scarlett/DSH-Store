@@ -23,24 +23,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "d2e4ea58ef05637b56a7a3577688a7d8c35fcb03",
-  "version": "0.21.1",
+  "commit": "ef6f0164f6343a95b6195901b5c26fc6bc4b0e5f",
+  "version": "0.21.2",
   "categories": [
     "models"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-17T03:43:19.000Z",
-    "observedAt": "2026-12-17T04:56:46.000Z",
+    "updatedAt": "2026-12-17T07:43:50.000Z",
+    "observedAt": "2026-12-17T14:54:56.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-17T04:56:46.000Z",
-      "evidenceUrl": "https://github.com/Mars-Sea/dsh-commandcode-provider/commit/d2e4ea58ef05637b56a7a3577688a7d8c35fcb03",
+      "checkedAt": "2026-12-17T14:54:56.000Z",
+      "evidenceUrl": "https://github.com/Mars-Sea/dsh-commandcode-provider/commit/ef6f0164f6343a95b6195901b5c26fc6bc4b0e5f",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,7 +79,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "c382110b798da8bc6190b0c1dd80a74284fe7ac40b06744a2bc406335768eb26",
+    "binding": "386e282401f9c92e093b75a6f489d08f1423e18de35c74fc5e0eacbac8fdc20d",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "rejected",
     "sourceContract": "verified",
@@ -113,7 +113,8 @@
       "0.3.0-alpha.1": "compatible",
       "0.3.0-rc.1": "compatible",
       "0.3.0-rc.2": "compatible",
-      "0.3.0-rc.3": "unknown"
+      "0.3.0-rc.3": "compatible",
+      "0.3.0-rc.4": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -213,6 +214,12 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.3": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.3.0-rc.4": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
