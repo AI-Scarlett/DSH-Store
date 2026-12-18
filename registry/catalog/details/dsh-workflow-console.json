@@ -22,24 +22,24 @@
   "manifestPath": "plugin/package.json",
   "installPath": "plugin",
   "updatePolicy": "external-only",
-  "commit": "c42b8b22c0ddf8319ba3213efaef5caa41dca7ca",
-  "version": "0.9.42",
+  "commit": "b3a644f1b09eea3b0acdcd8a1b45f58563da828f",
+  "version": "0.9.43",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-18T14:14:10.000Z",
-    "observedAt": "2026-12-18T14:44:46.000Z",
+    "updatedAt": "2026-12-18T16:32:08.000Z",
+    "observedAt": "2026-12-18T21:06:33.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-18T14:44:46.000Z",
-      "evidenceUrl": "https://github.com/AleksandrGoriachev/subagent-workflow/commit/c42b8b22c0ddf8319ba3213efaef5caa41dca7ca",
+      "checkedAt": "2026-12-18T21:06:33.000Z",
+      "evidenceUrl": "https://github.com/AleksandrGoriachev/subagent-workflow/commit/b3a644f1b09eea3b0acdcd8a1b45f58563da828f",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "f4885adc3c964578db6c2d3ffc95c9d23ec7189f8352b4ed51880aeebdf29723",
+    "binding": "bae8a10d37a2e6724b4f0b55a1dcc210b41014cb23a7a44a04838c829eb8a429",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal; dynamic module loading or code evaluation requires separate review",
   "compatibility": {
-    "dsh": ">=0.2.2-rc.5 <0.4.0",
+    "dsh": ">=0.3.0-rc.3 <0.4.0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
