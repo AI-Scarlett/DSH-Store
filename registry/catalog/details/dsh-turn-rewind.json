@@ -24,24 +24,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "d53da9e5190ccd7759776aca25b53f63ac8dd312",
-  "version": "0.3.16",
+  "commit": "9e8f39a382ac3fb22b1324643e65fb802dfe32b2",
+  "version": "0.3.17",
   "categories": [
     "sessions"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-15T12:51:47.000Z",
-    "observedAt": "2026-12-15T21:48:15.000Z",
+    "updatedAt": "2026-12-19T14:53:08.000Z",
+    "observedAt": "2026-12-19T19:34:41.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-15T21:48:15.000Z",
-      "evidenceUrl": "https://github.com/Anionex/dsh-turn-rewind/commit/d53da9e5190ccd7759776aca25b53f63ac8dd312",
+      "checkedAt": "2026-12-19T19:34:41.000Z",
+      "evidenceUrl": "https://github.com/Anionex/dsh-turn-rewind/commit/9e8f39a382ac3fb22b1324643e65fb802dfe32b2",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -80,7 +80,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "93a541c39741ea2709e5d375935775eeacb698d97b926f258b90b3e954ba3783",
+    "binding": "ea48927621e2eb596b60ec63cf92b93a8c765bfd76cabd50689d65585f664891",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -96,7 +96,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.1.0-rc.8 <0.2.0 || ^0.1.7-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3 || 0.3.0-rc.2",
+    "dsh": ">=0.1.0-rc.8 || >=0.1.7-rc.1 || >=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.3 || >=0.3.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "compatible",
@@ -120,10 +120,8 @@
       "0.2.2-rc.5": "compatible",
       "0.2.3-alpha.3": "compatible",
       "0.3.0-rc.2": "compatible",
-      "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.3.0-rc.4": "compatible",
+      "0.3.0-rc.3": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -258,25 +256,13 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.1": {
+      "0.3.0-rc.4": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
       "0.3.0-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.4": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
