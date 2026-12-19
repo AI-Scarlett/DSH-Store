@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-19T05:01:28.000Z",
+    "updatedAt": "2026-12-19T05:03:17.000Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -26854,9 +26854,9 @@
         "read-only",
         "windows"
       ],
-      "status": "discovered",
+      "status": "reviewing",
       "route": "direct-review",
-      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+      "statusReason": "Configuration composed; not installable. Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime artifact is missing from the distributable surface: lib/index.js; runtime artifact is missing from the distributable surface: ./lib/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: lib/index.d.ts; fixed-source scan is incomplete; unobserved capability signals are unknown"
     },
     {
       "id": "ax2-dsh-py-doctor",
