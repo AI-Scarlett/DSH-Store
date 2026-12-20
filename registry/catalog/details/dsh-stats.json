@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "2f675cd14a5434985a72edaeffcb2e85560a4b79",
-  "version": "0.6.0",
+  "commit": "94bc838f8488bb0f72a57852521d5719dcd7a7e8",
+  "version": "0.7.1",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-20T00:50:42.000Z",
-    "observedAt": "2026-12-20T03:57:26.000Z",
+    "updatedAt": "2026-12-20T10:58:01.000Z",
+    "observedAt": "2026-12-20T14:07:56.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-20T03:57:26.000Z",
-      "evidenceUrl": "https://github.com/rongyishuaige7/dsh-stats/commit/2f675cd14a5434985a72edaeffcb2e85560a4b79",
+      "checkedAt": "2026-12-20T14:07:56.000Z",
+      "evidenceUrl": "https://github.com/rongyishuaige7/dsh-stats/commit/94bc838f8488bb0f72a57852521d5719dcd7a7e8",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "e1cb9b9e6d9dd29f7328081c249f1733b856b80f54a7eb3d4cc598ac8d8a9249",
+    "binding": "d63b93d7acc71245969d1bfb4445ccee454e8e0a6a25741e4f5a17890ddf5e36",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -92,7 +92,7 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
+  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal; dynamic module loading or code evaluation requires separate review",
   "compatibility": {
     "dsh": ">=0.1.0-rc.6 <0.4.0-0",
     "dshReleases": {
