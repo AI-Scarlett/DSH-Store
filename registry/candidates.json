@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-20T09:26:03.758Z",
+    "updatedAt": "2026-12-20T10:42:02.499Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -94252,6 +94252,488 @@
         "restore",
         "session",
         "tools"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ihorleleka-local-rag-wiki",
+      "name": "ihorleleka/Local-Rag-Wiki",
+      "description": "A per-repository, Docker-hosted MCP knowledge service that gives coding agents a governed Markdown \"wiki\" with semantic retrieval. The promise — a local RAG wiki that accumulates durable project knowledge across agentic sessions.",
+      "repositoryUrl": "https://github.com/ihorleleka/Local-Rag-Wiki",
+      "defaultBranch": "main",
+      "latestCommit": "45208df15ecfd10a53dcb4817ed64063ea896a12",
+      "sourceUpdatedAt": "2026-12-18T08:21:36.000Z",
+      "discoveredAt": "2026-12-19T00:28:54.393Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:45208df15ecf"
+      ],
+      "topics": [
+        "agent-memory",
+        "agent-plugins",
+        "agentic-rag",
+        "context-database",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "marsken88-dsh-studio",
+      "name": "marsken88/dsh-studio",
+      "description": "角色化的多智能体研发生命周期看板：产品/架构/研发/测试各自认领卡片，设计评审闸门拦住未评审的开发，用例按套件回归，效能按专家度量。所有 HTTP 路由都过 DSH 的 Host/Origin 栅栏并要求已认证的浏览器会话；只有匿名自助提单入口例外，且它只能提交。",
+      "repositoryUrl": "https://github.com/marsken88/dsh-studio",
+      "defaultBranch": "main",
+      "latestCommit": "c384cb68e6cb11c69216416ba89d349a4f089795",
+      "sourceUpdatedAt": "2026-12-07T04:49:38.000Z",
+      "discoveredAt": "2026-12-18T20:10:49.519Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:c384cb68e6cb"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "akatsukiiride-dsh-side-chat",
+      "name": "AkatsukiIride/dsh-side-chat",
+      "description": "A throwaway side conversation for the DSH desktop: select text in the transcript and ask about it in a detached, blank session briefed by a model-written summary.",
+      "repositoryUrl": "https://github.com/AkatsukiIride/dsh-side-chat",
+      "defaultBranch": "main",
+      "latestCommit": "5a2db85e5b4efbd2c976c83411248580ada7b374",
+      "sourceUpdatedAt": "2026-10-09T07:20:23.000Z",
+      "discoveredAt": "2026-12-18T20:10:49.519Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5a2db85e5b4e"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zaliezwa-dsh-go-auto-effort",
+      "name": "zaliezwa/dsh-go-auto-effort",
+      "description": "Automatically choose a dsh-go reasoning effort for each user task.",
+      "repositoryUrl": "https://github.com/zaliezwa/dsh-go-auto-effort",
+      "defaultBranch": "master",
+      "latestCommit": "0e727ff7ef77582afdc46c150c64ee2d2a86653c",
+      "sourceUpdatedAt": "2026-12-18T12:22:45.000Z",
+      "discoveredAt": "2026-12-19T00:10:26.153Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:0e727ff7ef77"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "yiming-xingxing-dsh-wechat-share",
+      "name": "YIMING-XINGXING/dsh-wechat-share",
+      "description": "微信聊天记录直转 DSH 会话（fork 自 Tuiltex-0216/dsh-wechat-share，MIT，独立维护）",
+      "repositoryUrl": "https://github.com/YIMING-XINGXING/dsh-wechat-share",
+      "defaultBranch": "main",
+      "latestCommit": "c11a6b3436dc172a3e59116696df8efa88642294",
+      "sourceUpdatedAt": "2026-12-18T12:10:29.000Z",
+      "discoveredAt": "2026-12-18T20:10:48.576Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:c11a6b3436dc"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "daybyday66-dsh-camel-pool",
+      "name": "daybyday66/dsh-camel-pool",
+      "description": "DSH 驼峰积分池插件：WorkBuddy / Trae / Qoder / CodeArts / Gemini 渠道聚合成一个模型选择器",
+      "repositoryUrl": "https://github.com/daybyday66/dsh-camel-pool",
+      "defaultBranch": "main",
+      "latestCommit": "26cb1fc349fcd485614b54ae380ce81abee76d44",
+      "sourceUpdatedAt": "2026-12-18T12:09:28.000Z",
+      "discoveredAt": "2026-12-18T20:10:48.576Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:26cb1fc349fc"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "gmugu-dsh-img-gen",
+      "name": "gmugu/dsh-img-gen",
+      "description": "gmugu/dsh-img-gen（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/gmugu/dsh-img-gen",
+      "defaultBranch": "main",
+      "latestCommit": "a44cc7b6d172e4e67afe227663cd4a46ab39378b",
+      "sourceUpdatedAt": "2026-12-18T11:42:53.000Z",
+      "discoveredAt": "2026-12-19T00:28:50.018Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:a44cc7b6d172"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "tian2en-dsh-plugin-google-style-guide",
+      "name": "Tian2en/dsh-plugin-google-style-guide",
+      "description": "Google's 20 style guides as one on-demand DeepSeek Harness skill: distilled quick rules, verbatim upstream text, language router, verification commands and a project-language prompt hint.",
+      "repositoryUrl": "https://github.com/Tian2en/dsh-plugin-google-style-guide",
+      "defaultBranch": "main",
+      "latestCommit": "cc21562831f6931518469e1e62f3f95a538f57c6",
+      "sourceUpdatedAt": "2026-12-18T11:32:44.000Z",
+      "discoveredAt": "2026-12-18T14:59:10.798Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:cc21562831f6"
+      ],
+      "topics": [
+        "code-review",
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "google",
+        "skill",
+        "style-guide"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jiuxiangz-dsh-folder-grant",
+      "name": "JiuXiangZ/dsh-folder-grant",
+      "description": "Approval-gated extra writable folders for a DeepSeek Harness working directory, remembered across sessions.",
+      "repositoryUrl": "https://github.com/JiuXiangZ/dsh-folder-grant",
+      "defaultBranch": "main",
+      "latestCommit": "d1296afcf07109e38a98218e8884cf5509953ff6",
+      "sourceUpdatedAt": "2026-12-18T11:12:04.000Z",
+      "discoveredAt": "2026-12-18T20:10:37.369Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:d1296afcf071"
+      ],
+      "topics": [
+        "cordis",
+        "deepseek-harness",
+        "dsh-plugin",
+        "permissions",
+        "sandbox",
+        "workspace",
+        "writable-directories"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "greatbeing-aesthetics-os",
+      "name": "Greatbeing/Aesthetics-OS",
+      "description": "会拒绝的审美操作系统：三条红线 + 端到端生成→审判→迭代闭环 + 欧拉五透镜（色相相位/傅里叶相位/PC/Gabor/黄金螺线）。Agent Skill，不看实际成品不许说好看。",
+      "repositoryUrl": "https://github.com/Greatbeing/Aesthetics-OS",
+      "defaultBranch": "main",
+      "latestCommit": "2058f8b5b2809ec7a21132a24d939fe17adec144",
+      "sourceUpdatedAt": "2026-12-18T09:28:12.000Z",
+      "discoveredAt": "2026-12-18T19:51:58.676Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:2058f8b5b280"
+      ],
+      "topics": [
+        "aesthetic-judgment",
+        "aesthetics",
+        "agent-skill",
+        "art-history",
+        "chinese-aesthetics",
+        "closed-loop",
+        "deepseek-harness",
+        "design-review",
+        "dsh",
+        "dsh-plugin",
+        "euler-formula",
+        "fourier-analysis"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "wdxtub-dsh-wdx-git",
+      "name": "wdxtub/dsh-wdx-git",
+      "description": "Git inside your AI session: one sync button that fetches, pulls, or pushes; a default commit tab; AI-written commit messages for DeepSeek Harness.",
+      "repositoryUrl": "https://github.com/wdxtub/dsh-wdx-git",
+      "defaultBranch": "main",
+      "latestCommit": "dc8c057eb5b6a010d692cc3486b4077ff7746897",
+      "sourceUpdatedAt": "2026-12-18T11:07:40.000Z",
+      "discoveredAt": "2026-12-18T19:41:56.985Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:dc8c057eb5b6"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "git"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "shinji00222-collective-intelligence",
+      "name": "shinji00222/collective-intelligence",
+      "description": "群体智能 · 开源 Windows 数字孪生工作台。创建角色、追溯记忆、让多个角色先独立表态再一起讨论。",
+      "repositoryUrl": "https://github.com/shinji00222/collective-intelligence",
+      "defaultBranch": "main",
+      "latestCommit": "6ba5cf05593ebb23ba581bf120af9cab55849210",
+      "sourceUpdatedAt": "2026-12-18T07:25:09.000Z",
+      "discoveredAt": "2026-12-19T04:23:38.827Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:6ba5cf05593e"
+      ],
+      "topics": [
+        "agent-memory",
+        "ai-agent",
+        "deepseek",
+        "deepseek-harness",
+        "dsh-plugin",
+        "llm",
+        "long-term-memory",
+        "markdown",
+        "memory",
+        "nodejs",
+        "persona",
+        "sqlite"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "aviatorxx-dsh-theme-anastasia",
+      "name": "Aviatorxx/dsh-theme-anastasia",
+      "description": "原神冰神安娜丝塔夏(安娜斯塔夏)动态主题 · Dynamic Genshin Impact Tsaritsa (Anastasya/Anastasia) live wallpaper & frosted-glass theme for DeepSeek Harness (DSH)",
+      "repositoryUrl": "https://github.com/Aviatorxx/dsh-theme-anastasia",
+      "defaultBranch": "main",
+      "latestCommit": "6625f8f2a277a18bff470b8afe50576f612a5037",
+      "sourceUpdatedAt": "2026-12-19T04:36:17.000Z",
+      "discoveredAt": "2026-12-19T04:23:38.827Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:6625f8f2a277"
+      ],
+      "topics": [
+        "anastasia",
+        "anastasya",
+        "deepseek-harness",
+        "dsh-plugin",
+        "dsh-theme",
+        "genshin-impact",
+        "glassmorphism",
+        "live-wallpaper",
+        "snezhnaya",
+        "theme",
+        "tsaritsa",
+        "wallpaper"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "haoenz-dsh-usage-prism",
+      "name": "haoenz/dsh-usage-prism",
+      "description": "Local token usage analytics for DeepSeek Harness (DSH). Track costs, model performance, agent collaboration and activity trends with interactive dashboards.",
+      "repositoryUrl": "https://github.com/haoenz/dsh-usage-prism",
+      "defaultBranch": "main",
+      "latestCommit": "fc004d337dfb2b19fb0fdf4147207c6c1475325e",
+      "sourceUpdatedAt": "2026-12-18T11:22:46.000Z",
+      "discoveredAt": "2026-12-18T19:41:56.985Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:fc004d337dfb"
+      ],
+      "topics": [
+        "cost-tracking",
+        "dashboard",
+        "data-visualization",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "llm",
+        "llm-analytics",
+        "token-usage",
+        "usage-tracker"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "stofone-dsh-cad-studio",
+      "name": "STofone/dsh-cad-studio",
+      "description": "CAD Studio for DeepSeek Harness: FreeCAD bridge for AI plus a live 3D panel (declarative features, STEP-reference assemblies, joints, drawings)",
+      "repositoryUrl": "https://github.com/STofone/dsh-cad-studio",
+      "defaultBranch": "main",
+      "latestCommit": "8fa71769010615e0b4dedfcae178d955425ed99a",
+      "sourceUpdatedAt": "2026-12-18T10:39:09.000Z",
+      "discoveredAt": "2026-12-18T19:41:56.985Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:8fa717690106"
+      ],
+      "topics": [
+        "3d",
+        "cad",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "freecad",
+        "opencascade",
+        "step",
+        "viewer"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "oakcoderx-solopup-memory",
+      "name": "OakcoderX/solopup-memory",
+      "description": "Source-linked project text memory for DeepSeek Harness. 保留原话来源、项目边界和修订记录的文字记忆。MIT.",
+      "repositoryUrl": "https://github.com/OakcoderX/solopup-memory",
+      "defaultBranch": "main",
+      "latestCommit": "cb1dc1a565652354fe247053018aa28a2cacd423",
+      "sourceUpdatedAt": "2026-12-18T09:06:16.000Z",
+      "discoveredAt": "2026-12-19T00:10:22.939Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:cb1dc1a56565"
+      ],
+      "topics": [
+        "agent-memory",
+        "deepseek",
+        "deepseek-harness",
+        "dsh-plugin",
+        "long-term-memory",
+        "project-memory",
+        "provenance",
+        "solopup",
+        "source-linked",
+        "text-memory"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "summertig-dsh-quick-restart",
+      "name": "summertig/dsh-quick-restart",
+      "description": "DSH 快速重启按钮：完全退出→自动重开→浏览器自动回连新地址",
+      "repositoryUrl": "https://github.com/summertig/dsh-quick-restart",
+      "defaultBranch": "main",
+      "latestCommit": "c914e27793aa6c608788ab4eb4f1a65e5c163281",
+      "sourceUpdatedAt": "2026-12-18T05:59:31.000Z",
+      "discoveredAt": "2026-12-19T00:00:38.805Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:c914e27793aa"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "soffits-dsh-web-tweaks",
+      "name": "soffits/dsh-web-tweaks",
+      "description": "Small DeepSeek Harness Web UI fixes in one plugin: custom CSS, sidebar split, file download button, subagent model label, session-scoped model picks",
+      "repositoryUrl": "https://github.com/soffits/dsh-web-tweaks",
+      "defaultBranch": "main",
+      "latestCommit": "bf24309a604b779d1f8388eefedac302628bb12c",
+      "sourceUpdatedAt": "2026-12-18T11:12:41.000Z",
+      "discoveredAt": "2026-12-18T19:41:56.985Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bf24309a604b"
+      ],
+      "topics": [
+        "css",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "web-ui"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "niuniu668-dsh-subagent-board",
+      "name": "niuniu668/dsh-subagent-board",
+      "description": "DeepSeek Harness plugin: Subagents conversation tab for agy/Codex/WorkBuddy model & reasoning-effort switching and 4-provider quota monitoring.",
+      "repositoryUrl": "https://github.com/niuniu668/dsh-subagent-board",
+      "defaultBranch": "main",
+      "latestCommit": "261345ba61e110cd193b340a36f1b66177df79c0",
+      "sourceUpdatedAt": "2026-12-18T11:09:48.000Z",
+      "discoveredAt": "2026-12-18T19:41:56.985Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:261345ba61e1"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "plugin",
+        "quota",
+        "subagent",
+        "subagent-board"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "mxl447676280-dsh-theme-four-seasons",
+      "name": "mxl447676280/dsh-theme-four-seasons",
+      "description": "Four seasonal themes and ambient particle effects for DeepSeek Harness.",
+      "repositoryUrl": "https://github.com/mxl447676280/dsh-theme-four-seasons",
+      "defaultBranch": "main",
+      "latestCommit": "d77baaf26bff63d1dbdb20811ee9814661e6dafa",
+      "sourceUpdatedAt": "2026-12-19T04:47:07.000Z",
+      "discoveredAt": "2026-12-19T04:33:16.127Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:d77baaf26bff"
+      ],
+      "topics": [
+        "dsh-plugin"
       ],
       "status": "discovered",
       "route": "direct-review",
