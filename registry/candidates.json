@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-21T17:59:00.473Z",
+    "updatedAt": "2026-12-21T19:40:06.902Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -103156,6 +103156,450 @@
         "deepseek-harness",
         "dsh-plugin",
         "windows",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-secret",
+      "name": "173787247/dsh-wsl-secret",
+      "description": "DeepSeek Harness WSL plugin: read-only pass/age secrets",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-secret",
+      "defaultBranch": "master",
+      "latestCommit": "176eed7be5cc407f342e79dc8961a0128693e2cd",
+      "sourceUpdatedAt": "2026-12-17T16:03:43.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:176eed7be5cc"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-rclone",
+      "name": "173787247/dsh-wsl-rclone",
+      "description": "Read-only rclone listremotes / lsf / about.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-rclone",
+      "defaultBranch": "master",
+      "latestCommit": "36584a23f50597421f268e9ad335e54ba03eb56f",
+      "sourceUpdatedAt": "2026-12-17T16:03:42.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:36584a23f505"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-search",
+      "name": "173787247/dsh-wsl-search",
+      "description": "Sandboxed ripgrep / fd / ast-grep under allowRoots.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-search",
+      "defaultBranch": "master",
+      "latestCommit": "9caa381e381f17ee73e929209d8c120a9d9a9980",
+      "sourceUpdatedAt": "2026-12-17T16:03:42.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:9caa381e381f"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-registry",
+      "name": "173787247/dsh-wsl-registry",
+      "description": "Read-only Windows registry access from WSL, restricted to an allowlist of key prefixes.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-registry",
+      "defaultBranch": "master",
+      "latestCommit": "6778171be362f2aa639764236ed91043b6c29069",
+      "sourceUpdatedAt": "2026-12-17T16:03:42.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:6778171be362"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "windows",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-power",
+      "name": "173787247/dsh-wsl-power",
+      "description": "Windows power state from WSL: active power plan, battery status and sleep settings.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-power",
+      "defaultBranch": "master",
+      "latestCommit": "76fcd4e4ecae29a993677189093917f5d9d831f5",
+      "sourceUpdatedAt": "2026-12-17T16:03:41.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:76fcd4e4ecae"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "windows",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-port",
+      "name": "173787247/dsh-wsl-port",
+      "description": "DeepSeek Harness tool: diagnose WSL port listening and Windows localhost forwarding.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-port",
+      "defaultBranch": "master",
+      "latestCommit": "35973607ab94574eb332104264a1eea4f4fa42a6",
+      "sourceUpdatedAt": "2026-12-17T16:03:40.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:35973607ab94"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-playwright",
+      "name": "173787247/dsh-wsl-playwright",
+      "description": "Headless Playwright fetch (title + body text) in WSL.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-playwright",
+      "defaultBranch": "master",
+      "latestCommit": "40236083720d113d673679e907f2320d80536967",
+      "sourceUpdatedAt": "2026-12-17T16:03:40.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:40236083720d"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-pkg",
+      "name": "173787247/dsh-wsl-pkg",
+      "description": "Dependency tree summaries: npm / pip / cargo.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-pkg",
+      "defaultBranch": "master",
+      "latestCommit": "ee10f90960edfaa028d1b57e5e2990a649e9ffc7",
+      "sourceUpdatedAt": "2026-12-17T16:03:38.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:ee10f90960ed"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-perf",
+      "name": "173787247/dsh-wsl-perf",
+      "description": "Windows host performance counters from WSL: CPU, memory, disk and top processes.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-perf",
+      "defaultBranch": "master",
+      "latestCommit": "5933c7754596f31c776c310201bd77df6e135ae2",
+      "sourceUpdatedAt": "2026-12-17T16:03:37.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5933c7754596"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "windows",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-path",
+      "name": "173787247/dsh-wsl-path",
+      "description": "DeepSeek Harness tool: convert WSL Linux and Windows paths with /mnt/c caveats.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-path",
+      "defaultBranch": "master",
+      "latestCommit": "653d6df1261cbc54ae5a2ce5c742519b57d250a9",
+      "sourceUpdatedAt": "2026-12-17T16:03:36.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:653d6df1261c"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-obscura",
+      "name": "173787247/dsh-wsl-obscura",
+      "description": "DeepSeek Harness tools: drive Obscura headless browser from WSL.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-obscura",
+      "defaultBranch": "master",
+      "latestCommit": "bf96b4be4f3bc8f56e9ed6eba9cf3928a64be273",
+      "sourceUpdatedAt": "2026-12-17T16:03:34.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bf96b4be4f3b"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "obscura",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-mnt",
+      "name": "173787247/dsh-wsl-mnt",
+      "description": "Warn when the workspace lives on slow /mnt/c and suggest a Linux home path.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-mnt",
+      "defaultBranch": "master",
+      "latestCommit": "d98cb5454631d20daaaa61c07fea281d3ee1d0a2",
+      "sourceUpdatedAt": "2026-12-17T16:03:33.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:d98cb5454631"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-media",
+      "name": "173787247/dsh-wsl-media",
+      "description": "Local media/doc pipeline: ffprobe, extract, thumbnail, PDF, ASR, pandoc, OCR, exif.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-media",
+      "defaultBranch": "master",
+      "latestCommit": "67e35dddaa60e16ca1bbbcfebf735c6b96c853a3",
+      "sourceUpdatedAt": "2026-12-17T16:03:32.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:67e35dddaa60"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-launch",
+      "name": "173787247/dsh-wsl-launch",
+      "description": "DeepSeek Harness tool: launch allowlisted Windows apps from WSL.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-launch",
+      "defaultBranch": "master",
+      "latestCommit": "bfe5b305629087136b359e207a1fc870385cd76b",
+      "sourceUpdatedAt": "2026-12-17T16:03:31.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bfe5b3056290"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-mail",
+      "name": "173787247/dsh-wsl-mail",
+      "description": "Mail list/search via himalaya / notmuch (no send).",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-mail",
+      "defaultBranch": "master",
+      "latestCommit": "3f4bb3d56dd0df73562d7cc5ad77a9bf14e2cd15",
+      "sourceUpdatedAt": "2026-12-17T16:03:30.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:3f4bb3d56dd0"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-llamacpp",
+      "name": "173787247/dsh-wsl-llamacpp",
+      "description": "OpenAI-compatible client for llama.cpp / Unsloth Desktop (default :8080).",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-llamacpp",
+      "defaultBranch": "master",
+      "latestCommit": "6c15bc364838c23c372a9580b2f7f5b7471cea22",
+      "sourceUpdatedAt": "2026-12-17T16:03:30.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:6c15bc364838"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-k8s",
+      "name": "173787247/dsh-wsl-k8s",
+      "description": "Read-only kubectl get / describe / logs for dsh on WSL.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-k8s",
+      "defaultBranch": "master",
+      "latestCommit": "253ddaf8543185e50c700e2bba5f48d809d6ea36",
+      "sourceUpdatedAt": "2026-12-17T16:03:29.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:253ddaf85431"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-hostsvc",
+      "name": "173787247/dsh-wsl-hostsvc",
+      "description": "Probe Windows-host services (Ollama, etc.) from WSL and suggest baseURL.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-hostsvc",
+      "defaultBranch": "master",
+      "latestCommit": "04bac8f8507872fe2d77af67bf336d4d7c87402c",
+      "sourceUpdatedAt": "2026-12-17T16:03:27.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:04bac8f85078"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-helm",
+      "name": "173787247/dsh-wsl-helm",
+      "description": "Read-only Helm list / status / history.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-helm",
+      "defaultBranch": "master",
+      "latestCommit": "70a75e5d872d6d625b51960fb5aaf9dd41b2f77b",
+      "sourceUpdatedAt": "2026-12-17T16:03:26.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:70a75e5d872d"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "wsl"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "173787247-dsh-wsl-gpu",
+      "name": "173787247/dsh-wsl-gpu",
+      "description": "DeepSeek Harness tool: probe nvidia-smi / GPU visibility inside WSL.",
+      "repositoryUrl": "https://github.com/173787247/dsh-wsl-gpu",
+      "defaultBranch": "master",
+      "latestCommit": "14dc439f7c4f7d4afab1b94c049a3368fb7cc528",
+      "sourceUpdatedAt": "2026-12-17T16:03:25.000Z",
+      "discoveredAt": "2026-12-19T13:27:30.833Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:14dc439f7c4f"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
         "wsl"
       ],
       "status": "discovered",
