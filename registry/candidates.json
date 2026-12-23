@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-23T05:05:50.757Z",
+    "updatedAt": "2026-12-23T08:36:48.626Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -46674,31 +46674,6 @@
       "status": "discovered",
       "route": "direct-review",
       "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
-    },
-    {
-      "id": "frederico-kluser-dsh-worktree-jump",
-      "name": "frederico-kluser/dsh-worktree-jump",
-      "description": "DeepSeek Harness plugin: a New-Conversation trigger that creates a git worktree — or starts inside an existing one — and moves the conversation into it (session fork with the worktree as cwd).",
-      "repositoryUrl": "https://github.com/frederico-kluser/dsh-worktree-jump",
-      "defaultBranch": "main",
-      "latestCommit": "37a11ff277279c4c821fa67a863321c379951da8",
-      "sourceUpdatedAt": "2026-10-27T20:00:36.000Z",
-      "discoveredAt": "2026-11-24T01:22:27.550Z",
-      "discoverySources": [
-        "github-plugin-scout-scan",
-        "fixed-commit:37a11ff27727"
-      ],
-      "topics": [
-        "cordis",
-        "deepseek-harness",
-        "dsh",
-        "dsh-plugin",
-        "git",
-        "worktree"
-      ],
-      "status": "rejected",
-      "route": "blocked",
-      "statusReason": "SUBMISSION_PATCH_AMBIGUOUS: Patch package identity requires review"
     },
     {
       "id": "samyra312007-open-source-auto-pilot",
@@ -107798,6 +107773,427 @@
       "status": "discovered",
       "route": "direct-review",
       "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "yangjiechao-dsh-plugin-local-memory",
+      "name": "yangjiechao/dsh-plugin-local-memory",
+      "description": "Manual, project-isolated local SQLite memory for DeepSeek Harness. No Hindsight server, extra API calls or automatic transcript capture.",
+      "repositoryUrl": "https://github.com/yangjiechao/dsh-plugin-local-memory",
+      "defaultBranch": "main",
+      "latestCommit": "7089b735e893e76d0bcd7234328ad8096e013f9a",
+      "sourceUpdatedAt": "2026-11-25T08:15:44.000Z",
+      "discoveredAt": "2026-12-20T12:12:27.811Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:7089b735e893"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "adamcjm-dsh-workbuddy-sky-theme",
+      "name": "adamcjm/dsh-workbuddy-sky-theme",
+      "description": "WorkBuddy 5.13.1 sky-blue light / deep-slate dark theme for DeepSeek Harness (158 color tokens)",
+      "repositoryUrl": "https://github.com/adamcjm/dsh-workbuddy-sky-theme",
+      "defaultBranch": "main",
+      "latestCommit": "07408493f11663d83cce41b2ea57fa6dfbded320",
+      "sourceUpdatedAt": "2026-12-17T08:49:23.000Z",
+      "discoveredAt": "2026-12-19T09:05:41.439Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:07408493f116"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-theme",
+        "workbuddy"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "lide4144-dsh-notify-readaloud",
+      "name": "lide4144/dsh-notify-readaloud",
+      "description": "DeepSeek Harness (DSH) plugin: desktop notification + sound when a turn finishes or needs you, and auto read-aloud of replies. DSH 完成提醒 + 自动朗读",
+      "repositoryUrl": "https://github.com/lide4144/dsh-notify-readaloud",
+      "defaultBranch": "main",
+      "latestCommit": "9dd25d923fc1be394d7ad63a9b4cce3a85c56491",
+      "sourceUpdatedAt": "2026-12-17T08:47:29.000Z",
+      "discoveredAt": "2026-12-18T19:51:51.834Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:9dd25d923fc1"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "notifications",
+        "text-to-speech"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "naletko-dsh-asqie-proactive",
+      "name": "naletko/dsh-asqie-proactive",
+      "description": "Asqie Proactive for DeepSeek Harness: turns recent work into a shared feed and ideas, sends them to time.asqie.pro, and brings phone replies and approvals back into the right local DSH chat.",
+      "repositoryUrl": "https://github.com/naletko/dsh-asqie-proactive",
+      "defaultBranch": "main",
+      "latestCommit": "bee943bdc74391281670b4e707442e1a762ee8aa",
+      "sourceUpdatedAt": "2026-12-17T11:11:58.000Z",
+      "discoveredAt": "2026-12-19T22:23:43.807Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bee943bdc743"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zzdwymk-dsh-notify-on-done",
+      "name": "zzdwymk/dsh-notify-on-done",
+      "description": "Session-named completion and user-attention notifications for DeepSeek Harness.",
+      "repositoryUrl": "https://github.com/zzdwymk/dsh-notify-on-done",
+      "defaultBranch": "main",
+      "latestCommit": "67f884feba1f10e8036e5131e0627c0a70dc61a5",
+      "sourceUpdatedAt": "2026-12-17T10:57:36.000Z",
+      "discoveredAt": "2026-12-19T22:23:43.807Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:67f884feba1f"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "brick0808-dsh-connect-lobsterai",
+      "name": "brick0808/dsh-connect-lobsterai",
+      "description": "将本机已登录的 LobsterAI 模型接入 DeepSeek Harness（DSH），带积分倍率、只读积分概览、逐模型设置、多账号账号池与每日签到。",
+      "repositoryUrl": "https://github.com/brick0808/dsh-connect-lobsterai",
+      "defaultBranch": "main",
+      "latestCommit": "da1a5d31656ff5aff3651354baaf419566160d49",
+      "sourceUpdatedAt": "2026-12-16T15:41:38.000Z",
+      "discoveredAt": "2026-12-20T08:48:30.667Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:da1a5d31656f"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "iftimeee-dsh-config-sync",
+      "name": "IfTimeee/dsh-config-sync",
+      "description": "同步多端DeepSeek Harness的配置",
+      "repositoryUrl": "https://github.com/IfTimeee/dsh-config-sync",
+      "defaultBranch": "main",
+      "latestCommit": "07370b8b0b1969d26009409ff4ac981ba21a74ac",
+      "sourceUpdatedAt": "2026-12-16T09:26:41.000Z",
+      "discoveredAt": "2026-12-20T12:12:24.496Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:07370b8b0b19"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zjk648491625-dsh-connect-opencode",
+      "name": "zjk648491625/dsh-connect-opencode",
+      "description": "DeepSeek Harness 插件：把 OpenCode CLI 的模型接入 DSH（模型端点，非第二意见工具）",
+      "repositoryUrl": "https://github.com/zjk648491625/dsh-connect-opencode",
+      "defaultBranch": "main",
+      "latestCommit": "29c0cb30749bc7bf632a6f50989da927b93e1faf",
+      "sourceUpdatedAt": "2026-12-17T08:37:50.000Z",
+      "discoveredAt": "2026-12-19T22:42:30.210Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:29c0cb30749b"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zjk648491625-dsh-connect-chatglm",
+      "name": "zjk648491625/dsh-connect-chatglm",
+      "description": "DeepSeek Harness 插件：连接客户端账号并接入模型",
+      "repositoryUrl": "https://github.com/zjk648491625/dsh-connect-chatglm",
+      "defaultBranch": "main",
+      "latestCommit": "92dc8f6c38af5d1267dbafea4f0778fd5f514866",
+      "sourceUpdatedAt": "2026-12-17T08:37:27.000Z",
+      "discoveredAt": "2026-12-19T22:42:30.210Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:92dc8f6c38af"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zjk648491625-dsh-connect-atomcode",
+      "name": "zjk648491625/dsh-connect-atomcode",
+      "description": "DeepSeek Harness 插件：把 AtomCode CodingPlan 模型作为常规 DSH 模型接入（模型端点，非第二意见工具）",
+      "repositoryUrl": "https://github.com/zjk648491625/dsh-connect-atomcode",
+      "defaultBranch": "main",
+      "latestCommit": "71f3c098b6a7dd0f55c866576c153965f48fe7e1",
+      "sourceUpdatedAt": "2026-12-17T08:37:01.000Z",
+      "discoveredAt": "2026-12-19T22:42:30.210Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:71f3c098b6a7"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "hipple-dsh-go-magpie",
+      "name": "Hipple/dsh-go-magpie",
+      "description": "Hipple/dsh-go-magpie（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/Hipple/dsh-go-magpie",
+      "defaultBranch": "master",
+      "latestCommit": "8a4ba61ed97340cbb950801d66fbe57729f54db7",
+      "sourceUpdatedAt": "2026-12-17T09:07:49.000Z",
+      "discoveredAt": "2026-12-19T22:33:11.612Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:8a4ba61ed973"
+      ],
+      "topics": [
+        "dsh-bundle",
+        "dsh-go",
+        "dsh-plugin",
+        "magpie"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "wanyi424-dsh-quick-translate",
+      "name": "Wanyi424/dsh-quick-translate",
+      "description": "不离开 DSH 就能中英互译：复用已配置的模型，免填 API Key；译文边生成边显示，提示词可自定义，历史自动存在本地，可随时回看重译。",
+      "repositoryUrl": "https://github.com/Wanyi424/dsh-quick-translate",
+      "defaultBranch": "main",
+      "latestCommit": "5f51d097dd897006c90f50cfcb20a4b913d4aaf5",
+      "sourceUpdatedAt": "2026-12-17T09:17:31.000Z",
+      "discoveredAt": "2026-12-19T22:33:11.612Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5f51d097dd89"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "kouzakiumi-dsh-volcengine-provider",
+      "name": "KouzakiUmi/dsh-volcengine-provider",
+      "description": "火山方舟 Agent Plan / Coding Plan 插件：网页登录、账号管理、模型同步和套餐额度。",
+      "repositoryUrl": "https://github.com/KouzakiUmi/dsh-volcengine-provider",
+      "defaultBranch": "main",
+      "latestCommit": "aeca9ac3287d5af3a83f37effa2bb0c35f531f69",
+      "sourceUpdatedAt": "2026-12-17T09:28:10.000Z",
+      "discoveredAt": "2026-12-19T22:14:33.496Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:aeca9ac3287d"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "mrbisnb-dsh-session-cleaner",
+      "name": "mrbISNB/dsh-session-cleaner",
+      "description": "DSH 会话管理插件：批量查看、搜索、导出与安全删除 DSH 会话（多版本兼容）",
+      "repositoryUrl": "https://github.com/mrbISNB/dsh-session-cleaner",
+      "defaultBranch": "main",
+      "latestCommit": "fac6365b87b3e8ef5dc2e4f649f714069b0298ad",
+      "sourceUpdatedAt": "2026-12-17T09:21:53.000Z",
+      "discoveredAt": "2026-12-19T09:05:13.073Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:fac6365b87b3"
+      ],
+      "topics": [
+        "dsh",
+        "dsh-plugin",
+        "session-manager"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zhangpan-soft-dsh-fish-mind-dafeiyu",
+      "name": "zhangpan-soft/dsh-fish-mind-dafeiyu",
+      "description": "给 dafeiyu-life 做的记忆星图：按人记忆、人物备注、上下文交接、QQ 接入",
+      "repositoryUrl": "https://github.com/zhangpan-soft/dsh-fish-mind-dafeiyu",
+      "defaultBranch": "main",
+      "latestCommit": "78aa30f82c12abd44cc22e3ab40504655ecac8fd",
+      "sourceUpdatedAt": "2026-12-17T10:21:32.000Z",
+      "discoveredAt": "2026-12-19T18:16:52.408Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:78aa30f82c12"
+      ],
+      "topics": [
+        "dafeiyu",
+        "dsh-pack",
+        "dsh-plugin",
+        "memory",
+        "starmap"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ltw2522-dsh-plugin-groups",
+      "name": "ltw2522/dsh-plugin-groups",
+      "description": "ltw2522/dsh-plugin-groups（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/ltw2522/dsh-plugin-groups",
+      "defaultBranch": "main",
+      "latestCommit": "6dc3d7efe830ba2a9dfe0a34f27acbe78538c1a8",
+      "sourceUpdatedAt": "2026-11-26T20:37:22.000Z",
+      "discoveredAt": "2026-12-20T12:02:23.930Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:6dc3d7efe830"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "libo0118-dsh-magpie-sync",
+      "name": "libo0118/dsh-magpie-sync",
+      "description": "DSH plugin to sync model capacities, modalities and reasoning efforts from Magpie /models",
+      "repositoryUrl": "https://github.com/libo0118/dsh-magpie-sync",
+      "defaultBranch": "main",
+      "latestCommit": "5351718384dc46bc3939bbbd21e5359d731b3d93",
+      "sourceUpdatedAt": "2026-11-26T09:09:27.000Z",
+      "discoveredAt": "2026-12-20T12:02:23.930Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5351718384dc"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "bcdws-dsh-ssh-helper",
+      "name": "bcdws/dsh-ssh-helper",
+      "description": "DSH plugin for personal server operations: pooled SSH connections, log analysis, and a guard for machine-destruction commands.",
+      "repositoryUrl": "https://github.com/bcdws/dsh-ssh-helper",
+      "defaultBranch": "main",
+      "latestCommit": "a9aec74168af89c0bc67d0ea8afa96f9d21824c3",
+      "sourceUpdatedAt": "2026-11-26T06:50:10.000Z",
+      "discoveredAt": "2026-12-20T12:02:23.930Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:a9aec74168af"
+      ],
+      "topics": [
+        "dsh",
+        "dsh-plugin",
+        "server-ops",
+        "ssh"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "hbycwzm001-dsh-plugin-biandao",
+      "name": "hbycwzm001/dsh-plugin-biandao",
+      "description": "hbycwzm001/dsh-plugin-biandao（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/hbycwzm001/dsh-plugin-biandao",
+      "defaultBranch": "main",
+      "latestCommit": "77b86ebe00196528edb83cbfe4f05a6df865c931",
+      "sourceUpdatedAt": "2026-11-26T05:41:55.000Z",
+      "discoveredAt": "2026-12-20T12:02:23.930Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:77b86ebe0019"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ban-sky-dsh-github",
+      "name": "ban-sky/dsh-github",
+      "description": "DSH plugin: official GitHub device-flow sign-in, clone/pull/commit/push from the settings page or the session folder. Security first.",
+      "repositoryUrl": "https://github.com/ban-sky/dsh-github",
+      "defaultBranch": "main",
+      "latestCommit": "25e59782fb1da35bd8eac74a5b784d615ccf3309",
+      "sourceUpdatedAt": "2026-11-25T21:26:30.000Z",
+      "discoveredAt": "2026-12-20T12:02:23.930Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:25e59782fb1d"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "frederico-kluser-dsh-worktree-jump",
+      "name": "frederico-kluser/dsh-worktree-jump",
+      "description": "DeepSeek Harness plugin: a New-Conversation trigger that creates a git worktree — or starts inside an existing one — and moves the conversation into it (session fork with the worktree as cwd).",
+      "repositoryUrl": "https://github.com/frederico-kluser/dsh-worktree-jump",
+      "defaultBranch": "main",
+      "latestCommit": "b5694ece7a93f64138f77ededbef7d5edd2c3bd7",
+      "sourceUpdatedAt": "2026-12-05T21:05:40.000Z",
+      "discoveredAt": "2026-11-24T01:22:27.550Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b5694ece7a93"
+      ],
+      "topics": [
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "git",
+        "worktree"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达在新的固定 Commit b5694ece7a93 重新登记，等待商城重新探测。"
     }
   ]
 }
