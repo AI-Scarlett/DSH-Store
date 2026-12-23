@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-23T18:06:13.325Z",
+    "updatedAt": "2026-12-23T19:45:30.522Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -111004,6 +111004,473 @@
       "topics": [
         "dsh-plugin",
         "dsh-plugins"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "laniakea5c-dsh-comfyui-canvas-control",
+      "name": "Laniakea5C/dsh-comfyui-canvas-control",
+      "description": "需分开安装：DSH 装插件，ComfyUI 的 custom_nodes 目录装节点 ZIP。Two installs for DSH: the plugin and the ComfyUI node. Edit and run the live canvas in split view, or use the node alone for local HTTP MCP.",
+      "repositoryUrl": "https://github.com/Laniakea5C/dsh-comfyui-canvas-control",
+      "defaultBranch": "main",
+      "latestCommit": "00327ab9a55a668655f54c6507b75740c9f0493c",
+      "sourceUpdatedAt": "2026-12-15T15:56:20.000Z",
+      "discoveredAt": "2026-12-21T09:37:07.409Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:00327ab9a55a"
+      ],
+      "topics": [
+        "agent-skill",
+        "claude-code",
+        "comfyui",
+        "cursor",
+        "dsh-plugin",
+        "kimi",
+        "mcp",
+        "mcp-server",
+        "trae",
+        "workflow-automation"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "smazinge-cangjie",
+      "name": "Smazinge/cangjie",
+      "description": "Smazinge/cangjie（由插件雷达发现，待固定源码审阅）",
+      "repositoryUrl": "https://github.com/Smazinge/cangjie",
+      "defaultBranch": "main",
+      "latestCommit": "37997d8dacaba322444df6655d772ebe68fc7dbd",
+      "sourceUpdatedAt": "2026-12-15T01:46:01.000Z",
+      "discoveredAt": "2026-12-21T09:47:39.793Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:37997d8dacab"
+      ],
+      "topics": [
+        "deepseek",
+        "distill",
+        "dsh",
+        "dsh-plugin",
+        "skill"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dxy1397-dsh-server-control",
+      "name": "dxy1397/dsh-server-control",
+      "description": "DSH settings page plugin: restart the dsh web service safely and pin its login token (opt-in).",
+      "repositoryUrl": "https://github.com/dxy1397/dsh-server-control",
+      "defaultBranch": "main",
+      "latestCommit": "d2aa99c04a67402c9ffe96ca758d77f5af87156d",
+      "sourceUpdatedAt": "2026-12-17T04:01:04.000Z",
+      "discoveredAt": "2026-12-20T07:29:20.324Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:d2aa99c04a67"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "eppen-dsh-plugin-cursor-plan",
+      "name": "eppen/dsh-plugin-cursor-plan",
+      "description": "dsh-plugin-cursor-plan",
+      "repositoryUrl": "https://github.com/eppen/dsh-plugin-cursor-plan",
+      "defaultBranch": "main",
+      "latestCommit": "2493b4b69b75cdd9d1132a85e17d0cbbc28f8e8b",
+      "sourceUpdatedAt": "2026-11-19T02:18:16.000Z",
+      "discoveredAt": "2026-12-21T09:48:02.759Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:2493b4b69b75"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "wyhwtf-dsh-plugin-screen-map",
+      "name": "WYHWTF/dsh-plugin-screen-map",
+      "description": "Compacts screen_read UI trees into a tight screen map, keeping element ids and coordinates. Pure host-side DSH plugin, no dependencies. Keeps head+tail when truncating.",
+      "repositoryUrl": "https://github.com/WYHWTF/dsh-plugin-screen-map",
+      "defaultBranch": "main",
+      "latestCommit": "7fcfe374c6e76cddb3b303f656966b490b123111",
+      "sourceUpdatedAt": "2026-11-18T14:42:57.000Z",
+      "discoveredAt": "2026-12-21T09:48:02.759Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:7fcfe374c6e7"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "wyhwtf-dsh-plugin-dup-guard",
+      "name": "WYHWTF/dsh-plugin-dup-guard",
+      "description": "Blocks a repeated whole-file read or a repeated fetch of the same URL. Pure host-side DSH plugin, no dependencies. Blocks once per target and keeps counters.",
+      "repositoryUrl": "https://github.com/WYHWTF/dsh-plugin-dup-guard",
+      "defaultBranch": "main",
+      "latestCommit": "fd65d1257ad2844941efecab540f54d7b48e109b",
+      "sourceUpdatedAt": "2026-11-18T14:42:39.000Z",
+      "discoveredAt": "2026-12-21T09:48:02.759Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:fd65d1257ad2"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "litterbit-dsh-plugin-moss-tts",
+      "name": "litterbit/dsh-plugin-moss-tts",
+      "description": "dsh-plugin，windows本地部署语音合成插件。CPU推理、基于moss TTS nano模型。资源占用低、多音色、支持音色克隆。",
+      "repositoryUrl": "https://github.com/litterbit/dsh-plugin-moss-tts",
+      "defaultBranch": "main",
+      "latestCommit": "25ae0f5257d66d36503fd33146dadd6f5d0e13e7",
+      "sourceUpdatedAt": "2026-11-18T14:19:15.000Z",
+      "discoveredAt": "2026-12-21T09:48:02.759Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:25ae0f5257d6"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "codermryan-dsh-team-bot",
+      "name": "CoderMrYan/dsh-team-bot",
+      "description": "dsh-plugin",
+      "repositoryUrl": "https://github.com/CoderMrYan/dsh-team-bot",
+      "defaultBranch": "main",
+      "latestCommit": "400da32c55312b1b2c53e58ed153a666ab2c52f2",
+      "sourceUpdatedAt": "2026-11-18T05:13:52.000Z",
+      "discoveredAt": "2026-12-21T09:48:02.760Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:400da32c5531"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dsh-plugins-dsh-inline-shell",
+      "name": "dsh-plugins/dsh-inline-shell",
+      "description": "Run a shell command from the conversation: a prompt starting with ! executes locally and the command and its output enter the same conversation.",
+      "repositoryUrl": "https://github.com/dsh-plugins/dsh-inline-shell",
+      "defaultBranch": "main",
+      "latestCommit": "bb53dc2fb63588045a3d1c0d8321b908e20ff5df",
+      "sourceUpdatedAt": "2026-12-17T03:13:25.000Z",
+      "discoveredAt": "2026-12-21T09:48:12.944Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:bb53dc2fb635"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "hielo19-dsh-think-chinese",
+      "name": "Hielo19/dsh-think-chinese",
+      "description": "DSH plugin: force the model thinking chain (reasoning) to always be written in Chinese",
+      "repositoryUrl": "https://github.com/Hielo19/dsh-think-chinese",
+      "defaultBranch": "main",
+      "latestCommit": "cf0fcc72fc3f058fb97d728c8158b32eb0977d7f",
+      "sourceUpdatedAt": "2026-12-17T03:09:02.000Z",
+      "discoveredAt": "2026-12-11T19:04:19.478Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:cf0fcc72fc3f"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "liqihaoshuai-dsh-relay",
+      "name": "liqihaoshuai/dsh-relay",
+      "description": "DSH 审核返修环插件：派活给子代理执行、另一个模型独立审核，不通过带驳回意见打回重做。含派发前确认清单、连续驳回后人工升级，以及按会话列出每次子模型调用及其报告与判定的面板。",
+      "repositoryUrl": "https://github.com/liqihaoshuai/dsh-relay",
+      "defaultBranch": "main",
+      "latestCommit": "c0d6da94b2fc5d4f72017363e702874b9a958c04",
+      "sourceUpdatedAt": "2026-12-17T01:30:44.000Z",
+      "discoveredAt": "2026-12-19T13:16:46.337Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:c0d6da94b2fc"
+      ],
+      "topics": [
+        "code-review",
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "llm",
+        "multi-agent",
+        "subagent"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ivan4242-dsh-plugin-ssh-remote",
+      "name": "IVAN4242/dsh-plugin-ssh-remote",
+      "description": "Multi-host SSH toolbelt for DeepSeek Harness: server registry, /ssh, run/put/get tools, destructive-command guard, secret redaction, audit log",
+      "repositoryUrl": "https://github.com/IVAN4242/dsh-plugin-ssh-remote",
+      "defaultBranch": "main",
+      "latestCommit": "aa88511dcddba014d65fd2814ef94f15739e9a9e",
+      "sourceUpdatedAt": "2026-11-17T16:49:52.000Z",
+      "discoveredAt": "2026-12-21T14:09:24.295Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:aa88511dcddb"
+      ],
+      "topics": [
+        "cordis",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "remote",
+        "scp",
+        "ssh",
+        "vps"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "czyt1988-dsh-workflow-orchestrator",
+      "name": "czyt1988/dsh-workflow-orchestrator",
+      "description": "Visual workflow orchestrator for DeepSeek Harness (DSH): drag task nodes onto a canvas, wire them into sequential, parallel or gateway-joined graphs, then run. Each node spawns a real DSH task session in its workspace; judge and terminate nodes can end a run early. Live run log, auto-save, zero runt",
+      "repositoryUrl": "https://github.com/czyt1988/dsh-workflow-orchestrator",
+      "defaultBranch": "main",
+      "latestCommit": "2819c23f27172b2ab217d5518bc70131498f1285",
+      "sourceUpdatedAt": "2026-12-17T01:14:37.000Z",
+      "discoveredAt": "2026-12-19T13:16:46.337Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:2819c23f2717"
+      ],
+      "topics": [
+        "deepseek",
+        "deepseek-harness",
+        "deepseek-harness-plugin",
+        "dsh",
+        "dsh-plugin",
+        "dsh-plugins",
+        "workflow",
+        "workflow-orchestration"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zhaoyanbo1-dsh-screenshot",
+      "name": "zhaoyanbo1/dsh-screenshot",
+      "description": "Screenshot button for the DeepSeek Harness composer on macOS and Windows - drag-select a region, get an attachment.",
+      "repositoryUrl": "https://github.com/zhaoyanbo1/dsh-screenshot",
+      "defaultBranch": "main",
+      "latestCommit": "88ba365568f42c96162099a6cec8f2dc081348f7",
+      "sourceUpdatedAt": "2026-12-17T01:43:13.000Z",
+      "discoveredAt": "2026-12-19T13:16:46.337Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:88ba365568f4"
+      ],
+      "topics": [
+        "csharp",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "macos",
+        "screencapturekit",
+        "screenshot",
+        "snip",
+        "win32",
+        "windows"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "venpor-dsh-session-workspace-manager",
+      "name": "Venpor/dsh-session-workspace-manager",
+      "description": "Session manager for DeepSeek Harness: archive sessions, assign ungrouped ones to workspaces, and delete archived sessions into a restorable trash.",
+      "repositoryUrl": "https://github.com/Venpor/dsh-session-workspace-manager",
+      "defaultBranch": "main",
+      "latestCommit": "48c78e7add529d88700593eb77bdafb7bd904e7e",
+      "sourceUpdatedAt": "2026-12-17T02:20:26.000Z",
+      "discoveredAt": "2026-12-19T13:16:46.337Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:48c78e7add52"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "session-management",
+        "workspace"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "coolluo-dsh-plugin-artemis",
+      "name": "coolluo/dsh-plugin-artemis",
+      "description": "dsh-plugin-artemis",
+      "repositoryUrl": "https://github.com/coolluo/dsh-plugin-artemis",
+      "defaultBranch": "main",
+      "latestCommit": "f321498c66fe9d11dee9fc608ef060979e305b9c",
+      "sourceUpdatedAt": "2026-12-17T02:06:50.000Z",
+      "discoveredAt": "2026-12-18T20:01:24.866Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:f321498c66fe"
+      ],
+      "topics": [
+        "android",
+        "artemis",
+        "deepseek-harness",
+        "deepseek-harness-desktop",
+        "deepseek-harness-plugin",
+        "deepseek-harness-plugins",
+        "dsh-plugin",
+        "dsh-plugin-desktop",
+        "dsh-plugin-market",
+        "dsh-plugins",
+        "mcp",
+        "mobile-automation"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "sorbte-dsh-session-archive-delete",
+      "name": "sorbte/dsh-session-archive-delete",
+      "description": "Delete archived DeepSeek Harness sessions from the session menu, with a recoverable trash folder and no restart.",
+      "repositoryUrl": "https://github.com/sorbte/dsh-session-archive-delete",
+      "defaultBranch": "main",
+      "latestCommit": "980c69b1412cdace30b4554b49f01cfd29ec586f",
+      "sourceUpdatedAt": "2026-12-17T02:01:23.000Z",
+      "discoveredAt": "2026-12-19T13:16:46.337Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:980c69b1412c"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dragonovei-dsh-warm-paper",
+      "name": "dragonoveI/dsh-warm-paper",
+      "description": "Warm-paper prompt drawer for DeepSeek Harness — inspect and trim what each turn sends",
+      "repositoryUrl": "https://github.com/dragonoveI/dsh-warm-paper",
+      "defaultBranch": "main",
+      "latestCommit": "3dbaaacea4d7c2f62fbe52c9f37bb8274d448e73",
+      "sourceUpdatedAt": "2026-12-17T01:19:44.000Z",
+      "discoveredAt": "2026-12-20T04:21:14.011Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:3dbaaacea4d7"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "easonquantico-dsh-prompt-enhance-ultra",
+      "name": "EasonQuantico/dsh-prompt-enhance-ultra",
+      "description": "DSH plugin: turn a composer draft into an executable prompt. Automatic mode returns a concise pass plus the best-fit methodology; advanced mode covers code (workspace-aware), creative and documentation, with three length levels.",
+      "repositoryUrl": "https://github.com/EasonQuantico/dsh-prompt-enhance-ultra",
+      "defaultBranch": "main",
+      "latestCommit": "6aeb041de304a533cd2fe0fa3070a2cfe4ff6a61",
+      "sourceUpdatedAt": "2026-11-17T08:02:18.000Z",
+      "discoveredAt": "2026-12-21T14:32:36.633Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:6aeb041de304"
+      ],
+      "topics": [
+        "aishort",
+        "coding-agent",
+        "composer",
+        "cordis",
+        "cordis-plugin",
+        "deepseek",
+        "deepseek-harness",
+        "documentation",
+        "dsh",
+        "dsh-plugin",
+        "langgpt",
+        "prompt"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "oropezaraul-agy-dsh-plugin",
+      "name": "OropezaRaul/agy-dsh-plugin",
+      "description": "Google Antigravity CLI (agy acp) integration plugin for DeepSeek Harness (DSH)",
+      "repositoryUrl": "https://github.com/OropezaRaul/agy-dsh-plugin",
+      "defaultBranch": "main",
+      "latestCommit": "a5b84049427ae70a6041d9cb5fe8c6f5183efdbf",
+      "sourceUpdatedAt": "2026-11-16T12:24:48.000Z",
+      "discoveredAt": "2026-12-21T14:32:36.633Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:a5b84049427a"
+      ],
+      "topics": [
+        "acp",
+        "antigravity",
+        "cordis",
+        "deepseek-harness",
+        "dsh-plugin",
+        "mcp",
+        "typescript"
       ],
       "status": "discovered",
       "route": "direct-review",
