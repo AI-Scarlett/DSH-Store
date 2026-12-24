@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-24T11:42:50.450Z",
+    "updatedAt": "2026-12-24T13:36:35.668Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -115734,6 +115734,496 @@
         "dsh-plugin",
         "evidence",
         "policy"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-duty-separation-proof",
+      "name": "dongsheng123132/dsh-duty-separation-proof",
+      "description": "Offline content-addressed duty-separation evidence for supplied DSH workflow receipts",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-duty-separation-proof",
+      "defaultBranch": "main",
+      "latestCommit": "ba8e48e52c789fd3cd9f94827ce3823694b86b13",
+      "sourceUpdatedAt": "2026-11-06T14:24:47.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:ba8e48e52c78"
+      ],
+      "topics": [
+        "audit-evidence",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "mcp",
+        "separation-of-duties"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-deployment-rollback-proof",
+      "name": "dongsheng123132/dsh-deployment-rollback-proof",
+      "description": "Offline, deterministic evidence that every declared deployment target stopped serving one failed artifact and converged within the stated RTO to the same last-known-good digest. Verifies supplied evidence only, never executes a rollback. ｜ 部署回滚收敛核验。",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-deployment-rollback-proof",
+      "defaultBranch": "main",
+      "latestCommit": "e00af06b3ed526058df6d4351522f3993e729d48",
+      "sourceUpdatedAt": "2026-11-06T14:24:46.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:e00af06b3ed5"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "deployment-rollback",
+        "dsh",
+        "dsh-plugin",
+        "evidence",
+        "supply-chain"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-change-window-proof",
+      "name": "dongsheng123132/dsh-change-window-proof",
+      "description": "Offline content-addressed DSH proof for change-window settlement evidence",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-change-window-proof",
+      "defaultBranch": "main",
+      "latestCommit": "2a3cc20bfd58af71cec98a90bd3a5af606d16f5f",
+      "sourceUpdatedAt": "2026-11-06T14:24:44.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:2a3cc20bfd58"
+      ],
+      "topics": [
+        "change-management",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "evidence",
+        "maintenance-window"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-build-hermeticity-proof",
+      "name": "dongsheng123132/dsh-build-hermeticity-proof",
+      "description": "Offline hash-only proof that recorded build accesses stayed within a declared closure",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-build-hermeticity-proof",
+      "defaultBranch": "main",
+      "latestCommit": "ed54bf078c1dae63bcb65d88e750b7db67f15d2b",
+      "sourceUpdatedAt": "2026-11-06T14:24:41.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:ed54bf078c1d"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "hermetic-build",
+        "mcp",
+        "supply-chain"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-canary-decision-proof",
+      "name": "dongsheng123132/dsh-canary-decision-proof",
+      "description": "Offline, deterministic evidence that a recorded canary promote / abort / pause decision follows one explicit, hash-only policy. It recomputes the decision from supplied evidence and never runs a rollout or queries live metrics. ｜ 金丝雀决策核验。",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-canary-decision-proof",
+      "defaultBranch": "main",
+      "latestCommit": "7b4884e3eb8157113253642044ca653964a96b16",
+      "sourceUpdatedAt": "2026-11-06T14:24:41.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:7b4884e3eb81"
+      ],
+      "topics": [
+        "canary",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "evidence",
+        "progressive-delivery"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-break-glass-settlement-proof",
+      "name": "dongsheng123132/dsh-break-glass-settlement-proof",
+      "description": "Offline content-addressed DSH proof for break-glass session settlement evidence",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-break-glass-settlement-proof",
+      "defaultBranch": "main",
+      "latestCommit": "312a4d5c67de2ff1a3d4980207993887b00da6c2",
+      "sourceUpdatedAt": "2026-11-06T14:24:38.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:312a4d5c67de"
+      ],
+      "topics": [
+        "break-glass",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "emergency-access",
+        "evidence"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-attestation-proof",
+      "name": "dongsheng123132/dsh-attestation-proof",
+      "description": "Offline content-addressed DSSE/in-toto attestation proof for DeepSeek Harness",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-attestation-proof",
+      "defaultBranch": "main",
+      "latestCommit": "f580386042a7fc0963daecd22b3886d242ad2be6",
+      "sourceUpdatedAt": "2026-11-06T14:24:38.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:f580386042a7"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsse",
+        "in-toto",
+        "supply-chain-security"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-artifact-promotion-proof",
+      "name": "dongsheng123132/dsh-artifact-promotion-proof",
+      "description": "Offline proof that one immutable artifact followed a declared promotion chain",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-artifact-promotion-proof",
+      "defaultBranch": "main",
+      "latestCommit": "b76c1a585e409b1dbadbade22f028e8f423d3384",
+      "sourceUpdatedAt": "2026-11-06T14:24:36.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b76c1a585e40"
+      ],
+      "topics": [
+        "artifact-promotion",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "mcp",
+        "supply-chain"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "dongsheng123132-dsh-access-review-proof",
+      "name": "dongsheng123132/dsh-access-review-proof",
+      "description": "Offline, deterministic evidence for one narrow question: does the supplied access-review campaign cover every declared entitlement, satisfy its risk-based review stages and close each keeper. Headless core ships as a DSH bundle, MCP stdio server, JS API and CLI. ｜ 访问复核覆盖核验。",
+      "repositoryUrl": "https://github.com/dongsheng123132/dsh-access-review-proof",
+      "defaultBranch": "main",
+      "latestCommit": "0079a6b08ef9215069da4f66881768aa0d715fa2",
+      "sourceUpdatedAt": "2026-11-06T14:24:35.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:0079a6b08ef9"
+      ],
+      "topics": [
+        "access-review",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "evidence",
+        "identity-governance"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xun-prog-dsh-xdpool-billing",
+      "name": "Xun-Prog/dsh-xdpool-billing",
+      "description": "XD Pool (WorkBuddy) 积分计费面板 · Credit meter for DeepSeek Harness",
+      "repositoryUrl": "https://github.com/Xun-Prog/dsh-xdpool-billing",
+      "defaultBranch": "main",
+      "latestCommit": "f1e8f2279d235175bc3d91bf89b073357fbe97e5",
+      "sourceUpdatedAt": "2026-11-06T14:20:43.000Z",
+      "discoveredAt": "2026-12-22T00:04:08.529Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:f1e8f2279d23"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "workbuddy"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jiandanzhineng-dsh-plugin-undersilicon",
+      "name": "jiandanzhineng/dsh-plugin-undersilicon",
+      "description": "DeepSeek Harness 插件：让 AI agent 查看与控制「硅基之下控制中心」设备与客户端",
+      "repositoryUrl": "https://github.com/jiandanzhineng/dsh-plugin-undersilicon",
+      "defaultBranch": "main",
+      "latestCommit": "1c755f836c1e27bcf4fe0af3f794aa33643d5395",
+      "sourceUpdatedAt": "2026-11-09T12:01:41.000Z",
+      "discoveredAt": "2026-12-22T00:04:15.786Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:1c755f836c1e"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "rixodx-dsh-plugin-codex-control",
+      "name": "rixodx/dsh-plugin-codex-control",
+      "description": "Harness Control 本机桥接：从 CLI/Codex 操作 DeepSeek Harness GUI 会话、查看进度与取消任务。",
+      "repositoryUrl": "https://github.com/rixodx/dsh-plugin-codex-control",
+      "defaultBranch": "main",
+      "latestCommit": "1455363030b8290fd0f8fba0bf6f3ba5e47a93dc",
+      "sourceUpdatedAt": "2026-11-09T11:47:02.000Z",
+      "discoveredAt": "2026-12-22T00:04:15.787Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:1455363030b8"
+      ],
+      "topics": [
+        "bridge",
+        "cli",
+        "codex",
+        "deepseek-harness",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xuxiaoxiang0721-tech-javmem-dsh-plugin",
+      "name": "xuxiaoxiang0721-tech/javmem-dsh-plugin",
+      "description": "DeepSeek Harness (Tobs) plugin: read-only memory tools from memv2 and Javis for the Bots you list, with no per-Bot private MCP card.",
+      "repositoryUrl": "https://github.com/xuxiaoxiang0721-tech/javmem-dsh-plugin",
+      "defaultBranch": "main",
+      "latestCommit": "0341f8ef84120f9e01cfd1351ea910c6095db7a1",
+      "sourceUpdatedAt": "2026-11-09T05:45:13.000Z",
+      "discoveredAt": "2026-12-22T00:04:15.787Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:0341f8ef8412"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh-plugin",
+        "mcp",
+        "memory"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "fm1503-dsh-ui-layout",
+      "name": "FM1503/dsh-ui-layout",
+      "description": "DSH plugin: layout contract, headless measurement and rule-based audit for UI work (web pages, Godot scenes, declared layouts), plus a GUI panel with violations and annotated breakpoints.",
+      "repositoryUrl": "https://github.com/FM1503/dsh-ui-layout",
+      "defaultBranch": "main",
+      "latestCommit": "31ca17139538ee8dfd799cfc0546d3f32799763b",
+      "sourceUpdatedAt": "2026-11-08T20:21:20.000Z",
+      "discoveredAt": "2026-12-22T00:04:15.787Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:31ca17139538"
+      ],
+      "topics": [
+        "accessibility",
+        "audit",
+        "deepseek-harness",
+        "dsh-plugin",
+        "godot",
+        "layout",
+        "ui"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ray144165154-dsh-team-board",
+      "name": "Ray144165154/dsh-team-board",
+      "description": "DSH 插件：多 agent 协作看板。GO 派发把任务推给指定会话，拍板答案与人的传话自动投进 agent 会话；macOS / Windows 通用，任务卡带指挥/执行/验收角色与验收清单，agent 通过 3 个工具读写。",
+      "repositoryUrl": "https://github.com/Ray144165154/dsh-team-board",
+      "defaultBranch": "main",
+      "latestCommit": "065076ba3389918a44dc08fc45afbb562b07c7af",
+      "sourceUpdatedAt": "2026-12-15T03:35:16.000Z",
+      "discoveredAt": "2026-12-21T09:26:37.823Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:065076ba3389"
+      ],
+      "topics": [
+        "agent-collaboration",
+        "cross-platform",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "kanban",
+        "macos",
+        "multi-agent",
+        "windows"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "garinz-dsh-sidebar-view",
+      "name": "GarinZ/dsh-sidebar-view",
+      "description": "DeepSeek Harness sidebar plugin: repository/worktree grouping, time and tag views, status tabs, workspace icons and session tags. Seats on the shipped workspace browser and falls back safely.",
+      "repositoryUrl": "https://github.com/GarinZ/dsh-sidebar-view",
+      "defaultBranch": "main",
+      "latestCommit": "8f05ab1279c79306a78cdc4d5ae4d52b31f93a1d",
+      "sourceUpdatedAt": "2026-12-12T13:33:14.000Z",
+      "discoveredAt": "2026-12-22T01:13:59.488Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:8f05ab1279c7"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "git",
+        "productivity",
+        "repository-grouping",
+        "session-list",
+        "session-management",
+        "sidebar",
+        "time-grouping",
+        "ui",
+        "worktree"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "lvye-ux-dsh-desktop-icon-studio",
+      "name": "Lvye-ux/dsh-desktop-icon-studio",
+      "description": "Upload, crop and apply custom icons to Windows desktop shortcuts from DeepSeek Harness. Rounded or square corners, transparent PNG, seven icon sizes, and one-click restore.",
+      "repositoryUrl": "https://github.com/Lvye-ux/dsh-desktop-icon-studio",
+      "defaultBranch": "main",
+      "latestCommit": "7060cb6f27372b2d2940b7e8aaa8377ee4b4f5c8",
+      "sourceUpdatedAt": "2026-12-16T09:53:51.000Z",
+      "discoveredAt": "2026-12-19T17:55:36.821Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:7060cb6f2737"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "desktop-icons",
+        "dsh",
+        "dsh-plugin",
+        "windows"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jhdjdbdjzbjdns-dsh-research-first",
+      "name": "jhdjdbdjzbjdns/dsh-research-first",
+      "description": "A DeepSeek Harness plugin that gates action tools until research is retrieved with sources, then verifies citations and grounding.",
+      "repositoryUrl": "https://github.com/jhdjdbdjzbjdns/dsh-research-first",
+      "defaultBranch": "main",
+      "latestCommit": "7108a6fe676c1f1a8f2fcafb99809c233e5cc05e",
+      "sourceUpdatedAt": "2026-12-16T09:27:08.000Z",
+      "discoveredAt": "2026-12-20T12:12:24.496Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:7108a6fe676c"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "sunspotalgo-dsh-pin-default-model",
+      "name": "SunspotAlgo/dsh-pin-default-model",
+      "description": "Pins the DeepSeek Harness default model so switching models inside a session no longer changes what new sessions start with.",
+      "repositoryUrl": "https://github.com/SunspotAlgo/dsh-pin-default-model",
+      "defaultBranch": "main",
+      "latestCommit": "fa3ad7eaaa6f75da6905f38bfb4a0abdb4e41ea6",
+      "sourceUpdatedAt": "2026-12-16T08:55:55.000Z",
+      "discoveredAt": "2026-12-19T17:55:36.821Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:fa3ad7eaaa6f"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "default-model",
+        "dsh",
+        "dsh-pack",
+        "dsh-plugin",
+        "dsh-plugins",
+        "model",
+        "plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "kimichen2000-dsh-conversation-costs",
+      "name": "KimiChen2000/dsh-conversation-costs",
+      "description": "Per-conversation and per-turn DeepSeek model cost estimates for DeepSeek Harness. 对话费用统计。",
+      "repositoryUrl": "https://github.com/KimiChen2000/dsh-conversation-costs",
+      "defaultBranch": "main",
+      "latestCommit": "4822b5bdd95e22ab037fd08f2595794de191897f",
+      "sourceUpdatedAt": "2026-11-06T12:45:12.000Z",
+      "discoveredAt": "2026-12-22T01:14:09.572Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:4822b5bdd95e"
+      ],
+      "topics": [
+        "cost-tracking",
+        "deepseek-harness",
+        "dsh-plugin",
+        "token-usage"
       ],
       "status": "discovered",
       "route": "direct-review",
