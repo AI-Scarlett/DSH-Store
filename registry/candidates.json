@@ -3,7 +3,7 @@
   "registry": {
     "name": "DSH STORE Candidate Discovery Registry",
     "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
-    "updatedAt": "2026-12-24T01:59:36.904Z",
+    "updatedAt": "2026-12-24T03:39:11.467Z",
     "trustBoundary": {
       "installActionsDisabled": true,
       "catalogPromotionRequired": true,
@@ -113361,6 +113361,429 @@
       "discoverySources": [
         "github-plugin-scout-scan",
         "fixed-commit:ec25a468d903"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "korotky-dsh-peak-cost",
+      "name": "korotky/dsh-peak-cost",
+      "description": "Know when DeepSeek bills double and what the session has cost so far — peak period, countdown and per-token pricing right in the Harness composer row.",
+      "repositoryUrl": "https://github.com/korotky/dsh-peak-cost",
+      "defaultBranch": "main",
+      "latestCommit": "fc3e69f6c67ad80e5b83a6f691ffcd34949955b7",
+      "sourceUpdatedAt": "2026-12-15T08:30:58.000Z",
+      "discoveredAt": "2026-12-20T16:35:15.279Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:fc3e69f6c67a"
+      ],
+      "topics": [
+        "cost",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "pricing",
+        "usage"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "suyunxing-dsh-effort-slider",
+      "name": "suyunxing/dsh-effort-slider",
+      "description": "A reasoning-effort slider that replaces the DSH composer model selector: starfield rail, per-model effort mapping, and model switches that never fail.",
+      "repositoryUrl": "https://github.com/suyunxing/dsh-effort-slider",
+      "defaultBranch": "main",
+      "latestCommit": "d8ad19f097499111a1eab29116dcbd25184c76c4",
+      "sourceUpdatedAt": "2026-12-15T08:00:08.000Z",
+      "discoveredAt": "2026-12-20T16:35:15.279Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:d8ad19f09749"
+      ],
+      "topics": [
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "reasoning-effort"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "lbunc-dsh-composer-glass",
+      "name": "Lbunc/dsh-composer-glass",
+      "description": "替换 DSH 对话界面为均匀的毛玻璃，底层铺一张壁纸或循环视频 | one uniform frosted-glass layer for the DSH conversation UI, with a wallpaper or looping video underneath",
+      "repositoryUrl": "https://github.com/Lbunc/dsh-composer-glass",
+      "defaultBranch": "main",
+      "latestCommit": "7ee2a46a759cb45dabb7829dfafe208d1bcbca3a",
+      "sourceUpdatedAt": "2026-12-13T14:39:34.000Z",
+      "discoveredAt": "2026-12-21T19:18:35.259Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:7ee2a46a759c"
+      ],
+      "topics": [
+        "cordis",
+        "dsh",
+        "dsh-plugin",
+        "ui"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "xiaobu573040026-dsh-zh-thinking",
+      "name": "xiaobu573040026/dsh-zh-thinking",
+      "description": "🔒 2026-12-13 已归档 · 停止维护（只读，最后版本 v0.13.3）｜DSH 插件：在 llm/stream 上扣住 reasoning 开头判语言，英文整段丢弃并重采样。判据用 4 万条真实事件 + 747 块语料标定，误杀 0.13%，真机 retry 7.28%→0。⚠️ 准确率代价从未测量。MIT，可 fork。",
+      "repositoryUrl": "https://github.com/xiaobu573040026/dsh-zh-thinking",
+      "defaultBranch": "main",
+      "latestCommit": "5aaa47cc034b94d9490ecf3b2073037379f0bef9",
+      "sourceUpdatedAt": "2026-12-13T14:16:13.000Z",
+      "discoveredAt": "2026-12-21T19:18:35.260Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5aaa47cc034b"
+      ],
+      "topics": [
+        "chain-of-thought",
+        "chinese",
+        "chinese-thinking",
+        "cordis",
+        "cot",
+        "deepseek",
+        "deepseek-runtime",
+        "dsh",
+        "dsh-plugin",
+        "language-enforcement",
+        "llm",
+        "observability"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "mjyoke1111-dsh-gemini-web",
+      "name": "mjyoke1111/dsh-gemini-web",
+      "description": "One-command Gemini Web cookie-quota provider & gemini-web2api-go bridge for DeepSeek Harness — zero-alloc Go SSE (17.38x, 0 allocs/op), Rust N-API v3 (6.05x SSE), and atomic 0600 installer.",
+      "repositoryUrl": "https://github.com/mjyoke1111/dsh-gemini-web",
+      "defaultBranch": "main",
+      "latestCommit": "1b0da290bc1894099083a9d3395ce2350e2f38e5",
+      "sourceUpdatedAt": "2026-12-16T15:34:39.000Z",
+      "discoveredAt": "2026-12-20T08:48:30.667Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:1b0da290bc18"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "muhib-karim-dsh-warden",
+      "name": "muhib-karim/dsh-warden",
+      "description": "Warden watchdog for DeepSeek Harness: cross-session bus, VM health, and disk hygiene with rust/warden-fast N-API v3 acceleration (527x bus open).",
+      "repositoryUrl": "https://github.com/muhib-karim/dsh-warden",
+      "defaultBranch": "main",
+      "latestCommit": "fa57014e088ef692a31031eb06efdb750448aac4",
+      "sourceUpdatedAt": "2026-12-16T15:33:28.000Z",
+      "discoveredAt": "2026-12-20T08:48:30.667Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:fa57014e088e"
+      ],
+      "topics": [
+        "automation",
+        "deepseek",
+        "devops",
+        "nodejs",
+        "self-hosted",
+        "systemd",
+        "vps"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "jeatricy-dsh-token-count",
+      "name": "Jeatricy/DSH_Token_Count",
+      "description": "DeepSeek Harness 对话 Token 与费用统计插件：逐轮、会话累计、人民币/美元、缓存与峰谷计价",
+      "repositoryUrl": "https://github.com/Jeatricy/DSH_Token_Count",
+      "defaultBranch": "main",
+      "latestCommit": "69eb7862bf010e7fe0f533c2745f5440408009b0",
+      "sourceUpdatedAt": "2026-12-16T14:43:44.000Z",
+      "discoveredAt": "2026-12-20T11:42:15.855Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:69eb7862bf01"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "crushlyh-dsh-replan-if",
+      "name": "Crushlyh/dsh-replan-if",
+      "description": "Re-plan if guardrails, Plan Mode read-only lock, enter_plan_mode handback tool, and failure circuit breaker for DeepSeek Harness (dsh).",
+      "repositoryUrl": "https://github.com/Crushlyh/dsh-replan-if",
+      "defaultBranch": "main",
+      "latestCommit": "de349c1d93a7b4d815c4c97ee8121f77ef89ea3a",
+      "sourceUpdatedAt": "2026-12-16T14:36:22.000Z",
+      "discoveredAt": "2026-12-20T11:42:15.855Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:de349c1d93a7"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "orangeofcarl0-sys-dsh-fresh-start",
+      "name": "orangeofcarl0-sys/dsh-fresh-start",
+      "description": "DSH /fresh command: summarize conversation, start new session, archive old one",
+      "repositoryUrl": "https://github.com/orangeofcarl0-sys/dsh-fresh-start",
+      "defaultBranch": "master",
+      "latestCommit": "cd56c2f2eba64313acebd7daf3db83371bbe6bd2",
+      "sourceUpdatedAt": "2026-12-16T14:20:57.000Z",
+      "discoveredAt": "2026-12-20T08:58:17.325Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:cd56c2f2eba6"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "yhprime-dsh-exp-lib-provider",
+      "name": "yhPrime/dsh-exp-lib-provider",
+      "description": "经验库：dsh-mnemon 的记忆空间 Provider（exp-lib），同时注册 exp_recall / exp_record 工具（JitRL 优势排序）。",
+      "repositoryUrl": "https://github.com/yhPrime/dsh-exp-lib-provider",
+      "defaultBranch": "main",
+      "latestCommit": "ba715618b06932db350fdd754e883e3fddbb746e",
+      "sourceUpdatedAt": "2026-11-07T13:21:40.000Z",
+      "discoveredAt": "2026-12-21T19:39:42.753Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:ba715618b069"
+      ],
+      "topics": [
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "omdsh-dev-dsh-better-workbench",
+      "name": "omdsh-dev/dsh-better-workbench",
+      "description": "DSH 工作台插件，把常用的页面或者应用，Pin 在工作台",
+      "repositoryUrl": "https://github.com/omdsh-dev/dsh-better-workbench",
+      "defaultBranch": "main",
+      "latestCommit": "5bbef063695e24ed5280f4a862bed59a72400c6a",
+      "sourceUpdatedAt": "2026-11-07T12:30:48.000Z",
+      "discoveredAt": "2026-12-21T19:39:42.753Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:5bbef063695e"
+      ],
+      "topics": [
+        "dsh",
+        "dsh-plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "ginoxiang-dsh-dailyboard",
+      "name": "GinoXiang/dsh-dailyboard",
+      "description": "DailyBoard — 日常工作任务板：日历、清单、时间轴、周期任务与长期进展（入口在周视图「任务列表」标题栏）；进展/已归档标签页与置顶/归档/延长/删除；周视图可编辑与子任务；完成日绿色大勾与打卡统计；邮件提醒、按任务导出 CSV。A daily work task board for the DSH Web GUI.",
+      "repositoryUrl": "https://github.com/GinoXiang/dsh-dailyboard",
+      "defaultBranch": "main",
+      "latestCommit": "b300e23453ea281ba45e3a167d5e43b783ff9f90",
+      "sourceUpdatedAt": "2026-12-16T17:44:45.000Z",
+      "discoveredAt": "2026-12-20T07:29:23.196Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:b300e23453ea"
+      ],
+      "topics": [
+        "dsh-plugin",
+        "dsh-plugin-desktop",
+        "dsh-plugin-market",
+        "dsh-plugins"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "hanhan9999999999999999999-dsh-vpn-panel",
+      "name": "hanhan9999999999999999999/dsh-vpn-panel",
+      "description": "DSH plugin: a Settings section that starts/stops a local mihomo proxy, switches nodes, measures speed and refreshes subscriptions.",
+      "repositoryUrl": "https://github.com/hanhan9999999999999999999/dsh-vpn-panel",
+      "defaultBranch": "main",
+      "latestCommit": "aff6f72c8714722783fe08a40a2bdd4909ad82b6",
+      "sourceUpdatedAt": "2026-11-14T14:39:56.000Z",
+      "discoveredAt": "2026-12-21T18:59:27.140Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:aff6f72c8714"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "tinysunspot-dsh-history",
+      "name": "tinysunspot/dsh-history",
+      "description": "Quickly view, search, and jump to all the messages you sent in a long conversation (DSH plugin)",
+      "repositoryUrl": "https://github.com/tinysunspot/dsh-history",
+      "defaultBranch": "main",
+      "latestCommit": "a9b6a1b5de474e7761d512c3894a26f4a5d720ec",
+      "sourceUpdatedAt": "2026-11-14T07:46:05.000Z",
+      "discoveredAt": "2026-12-21T18:59:27.140Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:a9b6a1b5de47"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "1050911587-dsh-atri-tts",
+      "name": "1050911587/dsh-atri-tts",
+      "description": "ATRI local voice GPT-SoVITS v2Pro DSH plugin",
+      "repositoryUrl": "https://github.com/1050911587/dsh-atri-tts",
+      "defaultBranch": "main",
+      "latestCommit": "3ef78d74ce46c073fb9875d406febe724d863d65",
+      "sourceUpdatedAt": "2026-11-13T05:22:44.000Z",
+      "discoveredAt": "2026-12-21T19:18:27.988Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:3ef78d74ce46"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "zjj1769404838-dsh-prompt-optimizer",
+      "name": "zjj1769404838/dsh-prompt-optimizer",
+      "description": "DSH plugin: one-click prompt optimizer button in the composer (host slot based)",
+      "repositoryUrl": "https://github.com/zjj1769404838/dsh-prompt-optimizer",
+      "defaultBranch": "main",
+      "latestCommit": "1b8cf8edf155a6d83074c30cabb9b8e786331d93",
+      "sourceUpdatedAt": "2026-11-12T23:08:15.000Z",
+      "discoveredAt": "2026-12-21T19:18:27.988Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:1b8cf8edf155"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "mjyoke1111-dsh-go-colab",
+      "name": "mjyoke1111/dsh-go-colab",
+      "description": "Google Colab compute-unit dashboard plugin for DSH-Go with live balance, burn-rate forecast, one-tap stop, and Rust N-API v3 acceleration (15.33x burn-rate stats, 2.80x history scan).",
+      "repositoryUrl": "https://github.com/mjyoke1111/dsh-go-colab",
+      "defaultBranch": "main",
+      "latestCommit": "22e329a597105c8f2ba25463c0a559a31d8a43cf",
+      "sourceUpdatedAt": "2026-12-16T15:33:21.000Z",
+      "discoveredAt": "2026-12-21T19:18:39.084Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:22e329a59710"
+      ],
+      "topics": [
+        "colab",
+        "compute-units",
+        "dashboard",
+        "dsh-go",
+        "gpu",
+        "plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "3410708040-dsh-thinking-dial",
+      "name": "3410708040/dsh-thinking-dial",
+      "description": "DSH 插件：在输入框右侧显示随推理等级换形态的鲸鱼娘立绘（困/半醒/清醒/燃），四态动效，无滑杆无按钮。",
+      "repositoryUrl": "https://github.com/3410708040/dsh-thinking-dial",
+      "defaultBranch": "main",
+      "latestCommit": "834d0b7c75f2f738916f51e2f6fed9be62d8d6e9",
+      "sourceUpdatedAt": "2026-12-16T14:26:21.000Z",
+      "discoveredAt": "2026-12-19T17:44:10.809Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:834d0b7c75f2"
+      ],
+      "topics": [
+        "dsh",
+        "dsh-plugin",
+        "mascot",
+        "plugin"
+      ],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "13760455897aw-del-dsh-plugin-goal-ledger",
+      "name": "13760455897aw-del/dsh-plugin-goal-ledger",
+      "description": "????:??????????(????????????????),???????? + ??????????",
+      "repositoryUrl": "https://github.com/13760455897aw-del/dsh-plugin-goal-ledger",
+      "defaultBranch": "master",
+      "latestCommit": "8371b620c02e6048a87fb41e6c9525d7cef2719e",
+      "sourceUpdatedAt": "2026-11-11T14:54:45.000Z",
+      "discoveredAt": "2026-12-21T20:40:20.506Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:8371b620c02e"
+      ],
+      "topics": [],
+      "status": "discovered",
+      "route": "direct-review",
+      "statusReason": "插件雷达规则预检通过；仍需 DSH STORE 固定源码审阅、兼容与安装证据，候选不可安装，未进入 Catalog。"
+    },
+    {
+      "id": "tuweizhi-dsh-notify",
+      "name": "TuWeiZhi/dsh-notify",
+      "description": "DSH plugin: center-screen always-on-top Windows popups when the main session finishes or needs you (approval / question / error). ?????????????????????????",
+      "repositoryUrl": "https://github.com/TuWeiZhi/dsh-notify",
+      "defaultBranch": "main",
+      "latestCommit": "eb79f01d8a90fe0a625eb923912d28f558941642",
+      "sourceUpdatedAt": "2026-11-11T13:38:57.000Z",
+      "discoveredAt": "2026-12-21T20:40:20.506Z",
+      "discoverySources": [
+        "github-plugin-scout-scan",
+        "fixed-commit:eb79f01d8a90"
       ],
       "topics": [],
       "status": "discovered",
