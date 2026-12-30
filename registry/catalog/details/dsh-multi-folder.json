@@ -23,24 +23,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "445a803cdfdb917ab6d46b09aaf700be36bbf186",
-  "version": "0.3.4",
+  "commit": "c27e3228a9e14ef4581faeaad2cc6bf95e9bd966",
+  "version": "0.3.5",
   "categories": [
     "tools"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-10-23T04:51:45.000Z",
-    "observedAt": "2026-10-23T13:09:02.000Z",
+    "updatedAt": "2026-12-24T15:05:11.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-10-23T13:09:02.000Z",
-      "evidenceUrl": "https://github.com/AngelosZou/dsh-multi-folder/commit/445a803cdfdb917ab6d46b09aaf700be36bbf186",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/AngelosZou/dsh-multi-folder/commit/c27e3228a9e14ef4581faeaad2cc6bf95e9bd966",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,14 +79,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "65cb7e0e2d934959beaf3aa853dde8746eac14ddc70e49f02d36a3f3d89df4be",
+    "binding": "db279d66f4fe6a9c2de35db3f92593b3a83123a56644e8ac9c3f188cad21610f",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "unverified",
     "coverage": "complete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6e229699735bb0344a944715d03ab6a9b3acc4e0705434d46d15ece6f5735e9a"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "dsh-multi-folder"
@@ -111,27 +111,9 @@
       "0.1.7-rc.2": "compatible",
       "0.1.6-alpha.1": "compatible",
       "0.1.2-alpha.1": "compatible",
-      "0.2.1-rc.1": "unknown",
-      "0.2.1-rc.2": "unknown",
-      "0.2.1-rc.3": "unknown",
-      "0.2.1-rc.4": "unknown",
-      "0.2.2-alpha.2": "unknown",
-      "0.2.1-rc.5": "unknown",
-      "0.2.2-alpha.3": "unknown",
-      "0.2.2-rc.1": "unknown",
-      "0.2.2-rc.2": "unknown",
-      "0.2.2-rc.3": "unknown",
-      "0.2.2-rc.4": "unknown",
-      "0.2.2-rc.5": "unknown",
-      "0.2.3-alpha.1": "unknown",
-      "0.2.3-alpha.2": "unknown",
-      "0.2.3-alpha.3": "unknown",
-      "0.2.3-alpha.4": "unknown",
-      "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.2": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.4.0-rc.1": "unknown",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -218,127 +200,19 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.1-rc.1": {
+      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.1-rc.2": {
+      "0.4.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.1-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-alpha.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.3-alpha.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.4": {
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

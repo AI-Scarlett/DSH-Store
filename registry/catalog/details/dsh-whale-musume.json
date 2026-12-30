@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "bbe17fd93584fa2c62d5c143dc445a6c42e1eaa1",
-  "version": "2.5.4",
+  "commit": "1a51447d282d8277499b13bbb7877d9de069ce2b",
+  "version": "2.5.5",
   "categories": [
     "themes"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-20T09:15:20.000Z",
-    "observedAt": "2026-12-20T14:07:56.000Z",
+    "updatedAt": "2026-12-29T10:49:23.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-20T14:07:56.000Z",
-      "evidenceUrl": "https://github.com/Sutera-Diffusus/dsh-whale-musume/commit/bbe17fd93584fa2c62d5c143dc445a6c42e1eaa1",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/Sutera-Diffusus/dsh-whale-musume/commit/1a51447d282d8277499b13bbb7877d9de069ce2b",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "bef4b65a46772f4b1601bd200a41df1ef78e345a8c11b0eb7482045202153273",
+    "binding": "66e814b19a03c4c0daee4a00c0fb818a7afa57888eaad9106423d48a91e6979f",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime source contains the files permission signal; runtime source contains the network permission signal; dynamic module loading or code evaluation requires separate review",
   "compatibility": {
-    "dsh": ">=0.1.0-rc.6 <0.3.0-0",
+    "dsh": ">=0.1.0-rc.6 <=0.4.0-rc.1",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -120,9 +120,26 @@
       "0.2.2-alpha.2": "unknown",
       "0.2.2-alpha.3": "unknown",
       "0.2.2-rc.1": "compatible",
-      "0.3.0-rc.2": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.2.2-rc.2": "compatible",
+      "0.2.2-rc.3": "compatible",
+      "0.2.2-rc.4": "compatible",
+      "0.2.2-rc.5": "compatible",
+      "0.2.3-alpha.1": "compatible",
+      "0.2.3-alpha.2": "compatible",
+      "0.2.3-alpha.3": "compatible",
+      "0.2.3-alpha.4": "compatible",
+      "0.3.0-alpha.1": "compatible",
+      "0.3.0-rc.1": "compatible",
+      "0.3.0-rc.2": "compatible",
+      "0.3.0-rc.3": "compatible",
+      "0.3.0-rc.4": "compatible",
+      "0.3.0-rc.5": "compatible",
+      "0.4.0-alpha.1": "compatible",
+      "0.4.0-alpha.2": "compatible",
+      "0.4.0-alpha.3": "compatible",
+      "0.4.0-rc.1": "compatible",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -269,6 +286,66 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
+      "0.2.2-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.2-rc.3": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.2-rc.4": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.2-rc.5": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.3-alpha.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.3-alpha.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.3-alpha.3": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.2.3-alpha.4": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.3.0-alpha.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.3.0-rc.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
       "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
@@ -282,6 +359,48 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.4": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.3.0-rc.5": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-alpha.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-alpha.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-alpha.3": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

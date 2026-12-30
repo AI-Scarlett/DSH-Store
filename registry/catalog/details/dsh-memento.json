@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "7efdbe280d12b1ff06ce8ea8c4b06da613bc20c7",
-  "version": "0.6.5",
+  "commit": "8d936894fd177e8d85893007e5f72ebc4ff9103f",
+  "version": "0.6.9",
   "categories": [
     "memory"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-20T09:46:56.000Z",
-    "observedAt": "2026-12-20T14:07:56.000Z",
+    "updatedAt": "2026-12-29T01:20:18.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-20T14:07:56.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/7efdbe280d12b1ff06ce8ea8c4b06da613bc20c7",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/8d936894fd177e8d85893007e5f72ebc4ff9103f",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,11 +78,11 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "acc0c88ff0b83d7dbe9dee30a45f2833018f7ede98273caeaa607f3444bc39f0",
+    "binding": "c8beb745dd19596474f4963d3e3ac2bd1d9e9bb6ee9c94283f69c8b40dc3c493",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
-    "state": "review-required",
+    "state": "incomplete",
     "sourceContract": "verified",
-    "coverage": "complete",
+    "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
     "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
@@ -92,9 +92,9 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
+  "statusReason": "Automatic policy blocked installation: package contains unsupported artifacts requiring review: docs/assets/dsh-memento-demo.mp4; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.2.2-0 <0.4.0-0",
+    "dsh": ">=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -104,9 +104,9 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.3.0-rc.2": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.4.0-rc.1": "unknown",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -157,26 +157,26 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.2": {
+      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.3": {
+      "0.4.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.4": {
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       }
     },
-    "node": "^24.22.3 || >=26.13.1",
+    "node": ">=24.9.0 <25 || >=26.13.1",
     "systems": [],
     "profiles": [
       "web"

@@ -20,24 +20,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "8ba5af4c77ec5432afb81648f01e2ca407e02257",
-  "version": "0.2.9",
+  "commit": "11de77cf0f9f24aa380f8f46f2140acec68d1986",
+  "version": "0.3.0",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-19T09:02:11.000Z",
-    "observedAt": "2026-12-19T13:54:04.000Z",
+    "updatedAt": "2026-12-27T16:56:53.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-19T13:54:04.000Z",
-      "evidenceUrl": "https://github.com/stone-brick/dsh-report-ledger/commit/8ba5af4c77ec5432afb81648f01e2ca407e02257",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/stone-brick/dsh-report-ledger/commit/11de77cf0f9f24aa380f8f46f2140acec68d1986",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -76,7 +76,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "e08a6d1feec12eb9e70cf40b91e1d64ea821f87efd0233d880e123ff33960fc9",
+    "binding": "7157877a16daaffdd5e2ddda3e6220f54b84a04accf003e564ccca0d3f4bb71a",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
@@ -92,7 +92,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": ">=0.2.0-rc.2 <0.4.0",
+    "dsh": ">=0.2.3 <0.5.0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -102,15 +102,12 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.2.0-rc.2": "compatible",
-      "0.2.1-rc.2": "compatible",
-      "0.2.1-rc.3": "compatible",
-      "0.2.1-rc.4": "compatible",
-      "0.2.2-rc.3": "compatible",
-      "0.2.2-rc.5": "compatible",
       "0.3.0-rc.3": "compatible",
       "0.3.0-rc.4": "compatible",
-      "0.3.0-rc.2": "unknown"
+      "0.3.0-rc.5": "compatible",
+      "0.4.0-rc.1": "compatible",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -161,42 +158,6 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.0-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.1-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.2.2-rc.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.3.0-rc.3": {
         "install": "unknown",
         "start": "unknown",
@@ -209,7 +170,25 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.2": {
+      "0.3.0-rc.5": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

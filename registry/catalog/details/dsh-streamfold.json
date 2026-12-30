@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "source-verified",
-  "commit": "9138582481b77af8c5aaa7fb48ab74b433ceaf35",
-  "version": "0.7.18",
+  "commit": "cf5e8ae1e53cadd76dff46b775ccfcba70aa0e38",
+  "version": "0.7.19",
   "categories": [
     "ui"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-17T13:44:39.000Z",
-    "observedAt": "2026-12-17T14:54:56.000Z",
+    "updatedAt": "2026-12-22T16:40:47.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-update-v3",
-      "checkedAt": "2026-12-17T14:54:56.000Z",
-      "evidenceUrl": "https://github.com/rezon-aki/dsh-streamfold/commit/9138582481b77af8c5aaa7fb48ab74b433ceaf35",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/rezon-aki/dsh-streamfold/commit/cf5e8ae1e53cadd76dff46b775ccfcba70aa0e38",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "98db23b12fcf3831d758ff999c2c094c0124ef18841e6c19f47c04ae5ae34f3b",
+    "binding": "291c28d5607096836ece44c0b98df01887225f9cf9905860102485855e667904",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "source-verified",
     "sourceContract": "verified",
@@ -108,8 +108,9 @@
       "0.2.1-rc.4": "compatible",
       "0.2.2-rc.2": "compatible",
       "0.3.0-rc.2": "compatible",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.4.0-rc.1": "unknown",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -184,13 +185,19 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.3": {
+      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.4": {
+      "0.4.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -198,11 +205,11 @@
       }
     },
     "latestWindow": {
-      "state": "current",
+      "state": "recheck-required",
       "releases": [
-        "0.3.0-rc.2",
-        "0.3.0-rc.3",
-        "0.3.0-rc.4"
+        "0.4.0-rc.1",
+        "0.4.0-rc.2",
+        "0.4.1-alpha.1"
       ]
     },
     "node": ">=20",

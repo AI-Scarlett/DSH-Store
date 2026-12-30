@@ -27,8 +27,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "source-verified",
-  "commit": "d623ee0eff1cf492ccd060929a3973f98500ac51",
-  "version": "1.0.10",
+  "commit": "03237492a1a88e1a885d50d5da03108a0d315185",
+  "version": "1.0.11",
   "categories": [
     "files",
     "tools"
@@ -36,16 +36,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-19T14:31:01.000Z",
-    "observedAt": "2026-12-19T19:34:41.000Z",
+    "updatedAt": "2026-12-21T04:37:20.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-update-v3",
-      "checkedAt": "2026-12-19T19:34:41.000Z",
-      "evidenceUrl": "https://github.com/kw78/dsh-office-tools/commit/d623ee0eff1cf492ccd060929a3973f98500ac51",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/kw78/dsh-office-tools/commit/03237492a1a88e1a885d50d5da03108a0d315185",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -84,7 +84,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "3e34e79631837685a2a581ab8f67134398d0aff8e684a60614348f650a8385c3",
+    "binding": "54e197d76ed8d52ee77955c1c8c0cded8ae96fcbe1a9425eec84e6a632c1acff",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "source-verified",
     "sourceContract": "verified",
@@ -100,7 +100,7 @@
   "status": "approved",
   "statusReason": null,
   "compatibility": {
-    "dsh": "^0.1.0-rc.6 || ^0.1.1-rc.0 || ^0.1.2-alpha.0 || ^0.1.5-alpha.0 || ^0.2.0-rc.1 || ^0.2.1-rc.3 || ^0.2.2-rc.5 || ^0.3.0-rc.3",
+    "dsh": "^0.1.0-rc.6 || ^0.1.1-rc.0 || ^0.1.2-alpha.0 || ^0.1.5-alpha.0 || ^0.2.0-rc.1 || ^0.2.1-rc.3 || ^0.2.2-rc.5 || ^0.3.0-rc.2 || ^0.3.0-rc.3",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -116,9 +116,11 @@
       "0.2.0-rc.1": "compatible",
       "0.2.1-rc.3": "compatible",
       "0.2.2-rc.5": "compatible",
+      "0.3.0-rc.2": "compatible",
       "0.3.0-rc.3": "compatible",
-      "0.3.0-rc.2": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.4.0-rc.1": "unknown",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -205,19 +207,31 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.3.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.4": {
+      "0.3.0-rc.3": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -225,11 +239,11 @@
       }
     },
     "latestWindow": {
-      "state": "current",
+      "state": "recheck-required",
       "releases": [
-        "0.3.0-rc.2",
-        "0.3.0-rc.3",
-        "0.3.0-rc.4"
+        "0.4.0-rc.1",
+        "0.4.0-rc.2",
+        "0.4.1-alpha.1"
       ]
     },
     "node": ">=20",
