@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import test from 'node:test'
 import { catalogBridgeBuffer, compareVersions, loadCatalogFromFiles, splitCatalogDocument } from '../src/catalog.mjs'
-import { createRankingSnapshot, isDshDiscoveryCandidate, MAX_RANKING_DESCRIPTION_CHARS, MAX_RANKING_SNAPSHOT_BYTES } from '../marketplace/rankings/model.js'
+import { createRankingSnapshot, isDshDiscoveryCandidate, MAX_RANKING_DESCRIPTION_CHARS, MAX_RANKING_SNAPSHOT_BYTES, rankingChoicesSnapshot } from '../marketplace/rankings/model.js'
 import { staticSeoCopy } from '../scripts/static-marketplace-seo-copy.mjs'
 import { COMPATIBILITY_HOLD_PREFIX } from '../src/catalog-compatibility-policy.mjs'
 
@@ -203,6 +203,42 @@ test('static marketplace reuses a valid prior ranking snapshot and preserves cha
   assert.match(reuse.stdout, /STATIC_MARKETPLACE_OK/)
   const after = JSON.parse(await readFile(priorPath, 'utf8'))
   assert.equal(after.starsObservedAt, observed)
+  assert.deepEqual(after.entries.map(entry => entry.id), before.entries.map(entry => entry.id))
+  assert.ok(after.entries.every(entry => typeof entry.description === 'string'))
+  if (reuse.stderr.includes('Ranking preview shortened')) {
+    assert.ok(after.entries.every(entry => Array.from(entry.description).length <= 32))
+  }
+  const bytes = await readFile(join(output, 'marketplace/rankings/choices.json'))
+  assert.ok(bytes.length <= 512 * 1024)
+  const wire = JSON.parse(bytes)
+  const expected = rankingChoicesSnapshot(after)
+  assert.equal(wire.schemaVersion, Buffer.byteLength(JSON.stringify(expected) + '\n') > 512 * 1024 ? 2 : 1)
+  assert.equal(wire.sourceCommit, after.sourceCommit)
+  if (wire.schemaVersion === 2) {
+    const ids = after.entries.map(entry => entry.id)
+    assert.equal(wire.idsSha256, sha256(JSON.stringify(ids)))
+    for (const board of Object.values(wire.boards)) {
+      for (const key of ['automatic', 'selectable']) board[key] = board[key].map(index => ids[index])
+    }
+  }
+  assert.deepEqual(wire.boards, expected.boards)
+  // Run the actual Pages loader offline: corrupt primary, offline secondary, valid mirror.
+  const workflow = await readFile(new URL('.github/workflows/pages.yml', root), 'utf8')
+  const loader = workflow.split('id: ranking_state')[1].split('run: |\n')[1].split('\n      - name:')[0].replace(/^ {10}/gm, '')
+  const script = `curl() {
+    case "$*" in
+      *dsh-store.cn*) echo invalid > "$candidate" ;;
+      *dsh.store*) return 22 ;;
+      *ai-scarlett.github.io/DSH-Store/marketplace/rankings/data.json*) cp "$FIXTURE" "$candidate" ;;
+      *) return 1 ;;
+    esac
+  }\n${loader}`
+  const runLoader = fixture => execFileAsync('bash', ['-ec', script], { cwd: rootPath,
+    env: { PATH: process.env.PATH, RUNNER_TEMP: output, GITHUB_OUTPUT: join(output, 'outputs'), FIXTURE: fixture } })
+  const result = await runLoader(priorPath)
+  assert.match(result.stdout, /Loaded prior rankings from https:\/\/ai-scarlett.github.io/)
+  assert.deepEqual(await readFile(join(output, 'previous-rankings.json')), await readFile(priorPath))
+  await assert.rejects(runLoader(join(output, 'outputs')), /refusing to reset chart history/)
   assert.ok(after.entries.some(entry => entry.stars === 123), 'valid prior chart counters must be retained')
 })
 

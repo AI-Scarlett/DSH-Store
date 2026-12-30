@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 
 const SIMPLE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$/
 const COMMIT_SHA = /^[0-9a-f]{40}$/
-const MAX_CANDIDATE_BYTES = 5 * 1024 * 1024
+export const MAX_CANDIDATE_BYTES = 5 * 1024 * 1024
 // Feed provenance carries a fixed Commit, bounded source path, content hash,
 // observation time, and owner identity. Keep it intact for auditability while
 // still bounding the field independently from short display labels/topics.
@@ -11,6 +11,20 @@ const FORBIDDEN_INSTALL_FIELDS = ['packageName', 'manifestPath', 'installPath', 
 
 export const DEFAULT_CANDIDATES_URL =
   'https://raw.githubusercontent.com/AI-Scarlett/DSH-Store/main/registry/candidates.json'
+
+// Mirror Scout's wire format for both the change check and final plan hash.
+// Keep existing pretty registries byte-stable until a write needs compaction;
+// never expand a compact registry on a later admission or Catalog-only run.
+export function candidateRegistryBuffer(document, original) {
+  const firstLF = original.indexOf(10)
+  if (firstLF !== -1 && firstLF !== original.length - 1) {
+    const pretty = Buffer.from(`${JSON.stringify(document, null, 2)}\n`)
+    if (pretty.length <= MAX_CANDIDATE_BYTES) return pretty
+  }
+  const bytes = Buffer.from(`${JSON.stringify(document)}\n`)
+  if (bytes.length > MAX_CANDIDATE_BYTES) throw new Error('candidate registry exceeds the 5 MiB client limit after compaction')
+  return bytes
+}
 
 function nonEmptyString(value, label, max = 2_000) {
   if (typeof value !== 'string' || value.trim() === '' || value.length > max) {
