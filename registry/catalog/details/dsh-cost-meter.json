@@ -26,8 +26,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "56f39573961121face91a4f99726e75dcbeb98ba",
-  "version": "1.9.120",
+  "commit": "93b5911a3ac1f5801c916b6390647279fa235b33",
+  "version": "1.9.143",
   "categories": [
     "visualization",
     "tools"
@@ -35,16 +35,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-17T12:41:52.000Z",
-    "observedAt": "2026-12-17T14:54:56.000Z",
+    "updatedAt": "2026-12-30T04:21:17.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-17T14:54:56.000Z",
-      "evidenceUrl": "https://github.com/Han-1413141/dsh-cost-meter/commit/56f39573961121face91a4f99726e75dcbeb98ba",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/Han-1413141/dsh-cost-meter/commit/93b5911a3ac1f5801c916b6390647279fa235b33",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -83,11 +83,11 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "b5b1aa5cda4a30b8858e5267c9a24254f74d2bdb2ed468123cd6af831a979f94",
+    "binding": "fdbfd30874986c51db7734d24f307120a6ed98c7aa2c2e337d7f571f448760e3",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
-    "state": "review-required",
+    "state": "incomplete",
     "sourceContract": "verified",
-    "coverage": "complete",
+    "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
     "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
@@ -97,7 +97,7 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal; dynamic module loading or code evaluation requires separate review",
+  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; scanner budget source-total-bytes: package actual=8582928 maximum=8388608; store scanner review required; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the credentials permission signal; dynamic module loading or code evalu",
   "compatibility": {
     "dsh": "*",
     "dshReleases": {
@@ -122,7 +122,12 @@
       "0.3.0-rc.1": "compatible",
       "0.3.0-rc.2": "compatible",
       "0.3.0-rc.3": "compatible",
-      "0.3.0-rc.4": "compatible"
+      "0.3.0-rc.4": "compatible",
+      "0.3.0-rc.5": "compatible",
+      "0.4.0-alpha.2": "compatible",
+      "0.4.0-rc.1": "compatible",
+      "0.4.0-rc.2": "compatible",
+      "0.4.1-alpha.1": "compatible"
     },
     "dshOperations": {
       "rc.7": {
@@ -256,6 +261,36 @@
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
+      },
+      "0.3.0-rc.5": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-alpha.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.1-alpha.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
       }
     },
     "node": ">=20",
@@ -282,7 +317,8 @@
       ]
     },
     "externalDependencies": [
-      "acorn"
+      "acorn",
+      "playwright-core"
     ],
     "reviewStatus": "automated-scan"
   },

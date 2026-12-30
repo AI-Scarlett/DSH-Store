@@ -26,8 +26,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "57a8fff314bc5ec88867c6c11f19c6e0741e9606",
-  "version": "0.17.0",
+  "commit": "92c4cf46852b7b02ddb8f035ff817105c159d972",
+  "version": "0.18.0",
   "categories": [
     "tools",
     "memory"
@@ -35,16 +35,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-17T13:27:44.000Z",
-    "observedAt": "2026-12-17T14:54:56.000Z",
+    "updatedAt": "2026-12-24T06:46:22.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-17T14:54:56.000Z",
-      "evidenceUrl": "https://github.com/Scorp1o117/dsh-soul-md/commit/57a8fff314bc5ec88867c6c11f19c6e0741e9606",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/Scorp1o117/dsh-soul-md/commit/92c4cf46852b7b02ddb8f035ff817105c159d972",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -83,7 +83,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "8e871128e435a181a4fbfc92a28acd6224479050faee678802812f380e87594e",
+    "binding": "6a1f4ca91fdaf9ed7edfa0e2b45350d36fa32f889c4281549fe1bd93674f9fb9",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
@@ -99,7 +99,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: package contains unsupported artifacts requiring review: vendor/KUBAI-LICENSE; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal",
   "compatibility": {
-    "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.1 || >=0.2.2-rc.1",
+    "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.1 || >=0.2.2-rc.1 || >=0.3.0-rc.3",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -125,9 +125,11 @@
       "0.2.1-rc.5": "compatible",
       "0.2.2-rc.1": "compatible",
       "0.2.2-rc.2": "compatible",
-      "0.3.0-rc.2": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.3.0-rc.3": "compatible",
+      "0.3.0-rc.4": "compatible",
+      "0.4.0-rc.1": "unknown",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -274,12 +276,6 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
       "0.3.0-rc.3": {
         "install": "unknown",
         "start": "unknown",
@@ -287,6 +283,24 @@
         "rollback": "unknown"
       },
       "0.3.0-rc.4": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.1": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.0-rc.2": {
+        "install": "unknown",
+        "start": "unknown",
+        "uninstall": "unknown",
+        "rollback": "unknown"
+      },
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

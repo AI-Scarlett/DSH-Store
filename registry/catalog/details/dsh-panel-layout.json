@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "source-verified",
-  "commit": "7bca4612620e262987b729fc665be83b8bb18770",
-  "version": "0.2.6",
+  "commit": "a78a7a1e32664c33be7c53a840d57e8773865b9e",
+  "version": "0.2.8",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-13T03:47:41.000Z",
-    "observedAt": "2026-12-13T09:15:41.000Z",
+    "updatedAt": "2026-12-28T13:16:14.000Z",
+    "observedAt": "2026-12-30T08:24:19.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-update-v3",
-      "checkedAt": "2026-12-13T09:15:41.000Z",
-      "evidenceUrl": "https://github.com/devome/dsh-panel-layout/commit/7bca4612620e262987b729fc665be83b8bb18770",
+      "checkedAt": "2026-12-30T08:24:19.000Z",
+      "evidenceUrl": "https://github.com/devome/dsh-panel-layout/commit/a78a7a1e32664c33be7c53a840d57e8773865b9e",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,14 +78,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "97d4f83f6449b978b318af31814d77e3ce0b8f59594d43bc618c0b89b7976fc3",
+    "binding": "baeebd7fc11afbe2df17adffd7e0abc0e0099174dfac8afdb38622177b0dabbb",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "source-verified",
     "sourceContract": "verified",
     "coverage": "complete",
     "capabilities": "low-risk-static",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "6c289f3ac2f4eb799f1848d9b7fbc3c738a03fa7166e8e4212a6988fc568d27c"
+    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
   },
   "entryIds": [
     "dsh-panel-layout"
@@ -94,7 +94,7 @@
   "status": "approved",
   "statusReason": null,
   "compatibility": {
-    "dsh": "^0.2.1-rc.3 || ^0.2.2-0 || ^0.3.0-0",
+    "dsh": ">=0.2.1-rc.3",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -116,10 +116,9 @@
       "0.2.2-rc.5": "compatible",
       "0.3.0-alpha.1": "compatible",
       "0.3.0-rc.1": "compatible",
-      "0.2.3-alpha.4": "unknown",
-      "0.3.0-rc.2": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown"
+      "0.4.0-rc.1": "compatible",
+      "0.4.0-rc.2": "unknown",
+      "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
       "rc.7": {
@@ -242,25 +241,19 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.2.3-alpha.4": {
+      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.2": {
+      "0.4.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.4": {
+      "0.4.1-alpha.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
@@ -268,11 +261,11 @@
       }
     },
     "latestWindow": {
-      "state": "recheck-required",
+      "state": "current",
       "releases": [
-        "0.3.0-rc.2",
-        "0.3.0-rc.3",
-        "0.3.0-rc.4"
+        "0.4.0-rc.1",
+        "0.4.0-rc.2",
+        "0.4.1-alpha.1"
       ]
     },
     "node": ">=22",
