@@ -30,7 +30,7 @@ test('client peer declarations match the official Host pre-install contract', as
 test('every declared client dependency publishes every version its peer range names', async () => {
   const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   const fixture = JSON.parse(await readFile(new URL('fixtures/official-client-packages.json', import.meta.url), 'utf8'))
-  const latestThree = ['0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3']
+  const latestThree = ['0.4.0-rc.1', '0.4.0-rc.2', '0.4.1-alpha.1']
   for (const name of manifest.dsh.client.inject) {
     const published = new Set(fixture.packages[name])
     assert.ok(published.size > 0, `${name} must be a known official client package`)
@@ -66,8 +66,10 @@ test('Host Connection authentication dependency is declared and actually injecte
   const patch = await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
   const host = await readFile(new URL('../src/index.mjs', import.meta.url), 'utf8')
   const fixture = JSON.parse(await readFile(new URL('fixtures/official-client-packages.json', import.meta.url), 'utf8'))
-  assert.equal(manifest.peerDependencies['@deepseek-ai/dsh-client-connection'], '0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3')
-  assert.ok(fixture.packages['@deepseek-ai/dsh-client-connection'].includes('0.3.0-rc.3'))
+  const connection = '@deepseek-ai/dsh-client-connection'
+  assert.deepEqual(manifest.peerDependencies[connection].split(' || '), fixture.packages[connection])
+  // New Cordis normalizes dotted service keys to colons. Retain the legacy
+  // spelling so the same static Patch still activates on the 0.3 line.
   assert.match(patch, /name:\s+dsh-safe-plugin-manager\s*\n\s+repository:\s+AI-Scarlett\/DSH-Store\s*\n\s+inject:\s*\n\s+- connection\s*\n\s+- connection\.authentication/)
   assert.match(host, /export const inject = \['connection', 'connection\.authentication'\]/)
 })
@@ -81,7 +83,12 @@ test('RC support is exact across the host and published UI peers without future 
     assert.ok(!range.includes('*'))
     assert.ok(!range.split(' || ').some(part => /^>=0\.2\./.test(part)))
   }
-  assert.equal(manifest.version, '0.9.51')
+  for (const range of [manifest.engines.dsh, manifest.dsh.compatibility.dsh, ...Object.keys(manifest.peerDependencies).filter(name => name.startsWith('@deepseek-ai/')).map(name => manifest.peerDependencies[name])]) {
+    for (const release of ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.1', '0.4.0-rc.2', '0.4.1-alpha.1']) {
+      assert.ok(range.split(' || ').includes(release), `missing ${release}`)
+    }
+  }
+  assert.equal(manifest.version, '0.9.52')
   assert.ok(['unknown', 'compatible'].includes(manifest.dsh.compatibility.dshReleases['0.2.1-rc.1']))
   assert.equal(manifest.dsh.compatibility.dshReleases['0.2.2-rc.1'], 'compatible')
   assert.equal(manifest.dsh.compatibility.dshOperations['0.2.1-rc.1'].rollback, 'unknown')
@@ -214,5 +221,5 @@ test('release smoke tests cannot exempt an incompatible bundle', async () => {
   assert.doesNotMatch(smoke, /allow-version|--accept-risk/)
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(pkg.engines.dsh, pkg.dsh.compatibility.dsh)
-  assert.ok(!pkg.engines.dsh.includes('0.3.0-rc.4'))
+  assert.ok(!pkg.engines.dsh.split(' || ').includes('0.4.1-alpha.2'))
 })

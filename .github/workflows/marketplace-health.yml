@@ -1,0 +1,52 @@
+name: Marketplace update health
+
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Detect repeated failures or missing successful runs on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          const { GH_TOKEN, GITHUB_REPOSITORY, GITHUB_STEP_SUMMARY } = process.env
+          const api = `https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows`
+          for (const [workflow, hours] of [['catalog-automation.yml', 24], ['pages.yml', 12]]) {
+            let problem = ''
+            let lastSuccess = 'unknown'
+            try {
+              const response = await fetch(`${api}/${workflow}/runs?branch=main&status=completed&per_page=100`, {
+                headers: { Authorization: `Bearer ${GH_TOKEN}` },
+                signal: AbortSignal.timeout(30000),
+              })
+              if (!response.ok) throw new Error('History unavailable')
+              const { workflow_runs: runs } = await response.json()
+              const success = runs.find(run => run.conclusion === 'success')
+              if (success) lastSuccess = new Date(success.updated_at).toISOString()
+              const outcomes = runs.filter(run => !['skipped', 'cancelled'].includes(run.conclusion))
+              if (outcomes.length >= 3 && outcomes.slice(0, 3).every(run => run.conclusion !== 'success')) {
+                problem = 'Three consecutive unsuccessful runs'
+              } else if (!success || Date.now() - Date.parse(lastSuccess) >= hours * 3600000) {
+                problem = `No successful run in ${hours}h among the last 100 completed runs`
+              }
+            } catch {
+              problem = 'Cannot verify Actions history'
+            }
+            const url = `https://github.com/${GITHUB_REPOSITORY}/actions/workflows/${workflow}?query=branch%3Amain`
+            appendFileSync(GITHUB_STEP_SUMMARY, `- [${workflow}](${url}): ${problem || 'OK'}; last success: ${lastSuccess}\n`)
+            if (problem) {
+              console.error(`::error title=${workflow}::${problem}. ${url}`)
+              process.exitCode = 1
+            }
+          }
+          NODE

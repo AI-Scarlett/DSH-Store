@@ -4,7 +4,7 @@ import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promi
 import { dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compareCatalogEntries, compareVersions, loadCatalogFromFiles, MARKET_PAGE_SIZE } from '../src/catalog.mjs'
-import { validateCandidateRegistry } from '../src/candidates.mjs'
+import { MAX_CANDIDATE_BYTES, validateCandidateRegistry } from '../src/candidates.mjs'
 import { automationReportRunId, buildAutomationStatus } from '../src/automation-status.mjs'
 import { enrichRankingSnapshot } from './ranking-github-metadata.mjs'
 import { applyRankingRefreshState, createRankingSnapshot, MAX_RANKING_SNAPSHOT_BYTES, validateRankingSnapshot, normalizeStorefrontCuration, sanitizeCurationForSnapshot, rankingChoicesSnapshot, rankingPage, renderRankingRows } from '../marketplace/rankings/model.js'
@@ -102,7 +102,12 @@ if (catalogIndex.schemaVersion !== 2 || !Array.isArray(catalogIndex.entries)
   || catalogBridge.registry?.indexEntryCount !== catalogIndex.entries.length) {
   throw new Error('The static build catalog index does not match the validated Catalog bridge')
 }
-const candidateRegistry = validateCandidateRegistry(JSON.parse(await readFile(resolve(projectRoot, 'registry/candidates.json'), 'utf8')))
+const candidateBytes = await readFile(resolve(projectRoot, 'registry/candidates.json'))
+if (candidateBytes.length > MAX_CANDIDATE_BYTES) throw new Error('Candidate registry exceeds client capacity')
+if (candidateBytes.length >= MAX_CANDIDATE_BYTES * 0.9) {
+  console.warn(`::warning::Candidate registry at ${candidateBytes.length}/${MAX_CANDIDATE_BYTES} bytes`)
+}
+const candidateRegistry = validateCandidateRegistry(JSON.parse(candidateBytes))
 const discoveryIndexBytes = await readFile(resolve(projectRoot, 'registry/discovery-index.json'))
 if (discoveryIndexBytes.byteLength > 12 * 1024 * 1024) throw new Error('Public discovery index exceeds the static-build byte bound')
 const discoveryIndex = JSON.parse(discoveryIndexBytes.toString('utf8'))
@@ -999,8 +1004,23 @@ if (refreshRankingStars) {
   console.log(`RANKING_METADATA ${JSON.stringify(enriched.summary)}`)
 }
 rankings = applyRankingRefreshState(rankings, previousRankings, rankingRefreshMode)
-const rankingsBytes = Buffer.from(JSON.stringify(rankings) + '\n')
+// Only the public preview is elastic. Never drop entries, eligibility, reasons,
+// scores or history. Rebuild descriptions from the registry on every run.
+let rankingsBytes = Buffer.from(JSON.stringify(rankings) + '\n')
+for (const chars of [32, 16, 0]) {
+  if (rankingsBytes.length <= MAX_RANKING_SNAPSHOT_BYTES * 0.95) break
+  for (const entry of rankings.entries) {
+    if (entry.packageName === null) delete entry.packageName
+    const text = Array.from(entry.description)
+    if (text.length > chars) entry.description = chars ? text.slice(0, chars - 1).join('') + '…' : ''
+  }
+  rankingsBytes = Buffer.from(JSON.stringify(rankings) + '\n')
+  console.warn(`::warning::Ranking preview shortened to ${chars} characters (${rankingsBytes.length} bytes)`)
+}
 if (rankingsBytes.length > MAX_RANKING_SNAPSHOT_BYTES) throw new Error('Rankings snapshot exceeds the byte bound')
+if (rankingsBytes.length >= MAX_RANKING_SNAPSHOT_BYTES * 0.9) {
+  console.warn(`::warning::Ranking snapshot at ${rankingsBytes.length}/${MAX_RANKING_SNAPSHOT_BYTES} bytes`)
+}
 await writeFile(resolve(outputRoot, 'marketplace/rankings/data.json'), rankingsBytes)
 let rankingCuration = normalizeStorefrontCuration(null)
 if (storefrontCuration) {
@@ -1011,8 +1031,26 @@ if (storefrontCuration) {
 const curationBytes = Buffer.from(`${JSON.stringify(rankingCuration)}\n`)
 if (curationBytes.length > 256 * 1024) throw new Error('Storefront curation exceeds the 256 KiB bound')
 await writeFile(resolve(outputRoot, 'marketplace/rankings/curation.json'), curationBytes)
-const choicesBytes = Buffer.from(`${JSON.stringify(rankingChoicesSnapshot(rankings))}\n`)
-if (choicesBytes.length > 512 * 1024) throw new Error('Ranking choices exceed the 512 KiB bound')
+const choices = rankingChoicesSnapshot(rankings)
+const choicesLimit = 512 * 1024
+let choicesBytes = Buffer.from(`${JSON.stringify(choices)}\n`)
+if (choicesBytes.length > choicesLimit) {
+  // Eight lists of at most 10,000 four-digit positions fit in 400 KiB.
+  // Bind the dictionary even when two builds have the same source commit.
+  const ids = rankings.entries.map(entry => entry.id)
+  const positions = new Map(ids.map((id, index) => [id, index]))
+  const encode = id => {
+    if (!positions.has(id)) throw new Error('Unknown ranking choice')
+    return positions.get(id)
+  }
+  const boards = Object.fromEntries(Object.entries(choices.boards).map(([type, board]) => [type, {
+    automatic: board.automatic.map(encode), selectable: board.selectable.map(encode),
+  }]))
+  const idsSha256 = createHash('sha256').update(JSON.stringify(ids)).digest('hex')
+  choicesBytes = Buffer.from(`${JSON.stringify({ ...choices, schemaVersion: 2, idsSha256, boards })}\n`)
+  console.log(`RANKING_CHOICES_INDEXED ${choicesBytes.length}`)
+}
+if (choicesBytes.length > choicesLimit) throw new Error('Indexed ranking choices exceed the 512 KiB bound')
 await writeFile(resolve(outputRoot, 'marketplace/rankings/choices.json'), choicesBytes)
 const rankingsPath = resolve(outputRoot, 'marketplace/rankings/index.html')
 let rankingsHtml = await readFile(rankingsPath, 'utf8')

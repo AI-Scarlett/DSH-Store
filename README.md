@@ -418,6 +418,10 @@ Host API 和设置页显示验证。单元、契约和事务测试已通过；�
 `registry/storefront-curation.json` 统一维护。该文件是人工编排的唯一来源，构建时校验、
 裁剪失效条目后再发布为 `marketplace/rankings/curation.json`，同时生成
 `marketplace/rankings/choices.json` 供插件雷达与管理端读取自动顺序和可选池。
+自动顺序和可选池合计超过 512 KiB 时，构建端改用 v2：两个列表中的整数是同次构建
+`data.json` 的 `entries` 零基位置。读取端须匹配 `sourceCommit` 和 `idsSha256`
+（有序 ID 数组的紧凑 JSON 的 UTF-8 SHA-256），不匹配时刷新，不跨版本套用位置。
+较小文件继续使用 v1 的完整 ID。旧雷达不识别 v2 会退回本地估算，请升级后再人工编排。
 
 ```json
 {

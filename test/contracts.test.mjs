@@ -7,7 +7,16 @@ const project = new URL('../', import.meta.url)
 test('package exposes a standard DSH bundle and client', async () => {
   const pkg = JSON.parse(await readFile(new URL('package.json', project), 'utf8'))
   assert.equal(pkg.name, 'dsh-safe-plugin-manager')
-  assert.equal(pkg.version, '0.9.51')
+  assert.equal(pkg.version, '0.9.52')
+  for (const release of ['0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.1', '0.4.0-rc.2', '0.4.1-alpha.1']) {
+    assert.ok(pkg.engines.dsh.split(' || ').includes(release))
+    const verdict = pkg.dsh.compatibility.dshReleases[release]
+    assert.ok(['unknown', 'compatible'].includes(verdict))
+    const result = verdict === 'compatible' ? 'passed' : 'unknown'
+    assert.deepEqual(pkg.dsh.compatibility.dshOperations[release], {
+      install: result, start: result, uninstall: result, rollback: 'unknown',
+    })
+  }
   assert.ok(pkg.dsh.compatibility.dsh.split(' || ').every(version => pkg.engines.dsh.split(' || ').includes(version)))
   for (const release of ['0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3']) {
     assert.ok(pkg.engines.dsh.split(' || ').includes(release))
@@ -94,7 +103,7 @@ test('package exposes a standard DSH bundle and client', async () => {
   const legacyClientRange = '0.0.1-rc.5 || >=0.1.0-rc.6 <0.2.0 || 0.1.5-alpha.1 || 0.1.5-alpha.2'
   const rcClientRange = `${legacyClientRange} || 0.1.5-rc.1`
   const nextClientRange = `${rcClientRange} || 0.2.0-rc.1`
-  const currentClientRange = `${nextClientRange} || 0.2.0-rc.2 || 0.2.1-alpha.1 || 0.2.1-alpha.2 || 0.2.1-alpha.3 || 0.2.1-alpha.4 || 0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-alpha.2 || 0.2.2-alpha.3 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.2.3-alpha.4 || 0.3.0-alpha.1 || 0.3.0-rc.2 || 0.3.0-rc.3`
+  const currentClientRange = `${nextClientRange} || 0.2.0-rc.2 || 0.2.1-alpha.1 || 0.2.1-alpha.2 || 0.2.1-alpha.3 || 0.2.1-alpha.4 || 0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-alpha.2 || 0.2.2-alpha.3 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.2.3-alpha.4 || 0.3.0-alpha.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5 || 0.4.0-rc.1 || 0.4.0-rc.2 || 0.4.1-alpha.1`
   const desktopClientRange = [...currentClientRange.split(' || '), '0.1.5-rc.2'].sort()
   assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-api-remotes'], currentClientRange)
   for (const dependency of [

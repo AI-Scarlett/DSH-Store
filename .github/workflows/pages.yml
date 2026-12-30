@@ -82,10 +82,12 @@ jobs:
           esac
           previous="$RUNNER_TEMP/previous-rankings.json"
           valid=false
-          for origin in https://dsh-store.cn https://dsh.store; do
+          max_bytes=$(node --input-type=module -e "import { MAX_RANKING_SNAPSHOT_BYTES } from './marketplace/rankings/model.js'; console.log(MAX_RANKING_SNAPSHOT_BYTES)")
+          for origin in https://dsh-store.cn https://dsh.store https://ai-scarlett.github.io/DSH-Store/marketplace; do
             candidate="$RUNNER_TEMP/rankings-candidate.json"
-            if ! curl --fail --silent --show-error --location --max-redirs 2 --max-time 60 --retry 2 --retry-delay 2 \
+            if ! curl --fail --silent --show-error --location --max-redirs 2 --max-filesize "$max_bytes" --max-time 45 --retry 1 --retry-delay 2 \
               -H 'Cache-Control: no-cache' "$origin/rankings/data.json" -o "$candidate"; then
+              echo "::warning::Ranking history unavailable at $origin; trying next mirror"
               continue
             fi
             bytes=$(wc -c < "$candidate")
@@ -101,6 +103,8 @@ jobs:
               echo "Loaded prior rankings from $origin ($bytes bytes)"
               valid=true
               break
+            else
+              echo "::warning::Invalid ranking history at $origin; trying next mirror"
             fi
           done
           if [ "$valid" != true ]; then

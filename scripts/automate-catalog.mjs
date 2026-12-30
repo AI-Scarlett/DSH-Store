@@ -38,7 +38,7 @@ import {
   validateCatalog,
 } from '../src/catalog.mjs'
 import { assertNoExcludedCandidates, excludedRepositoryKeys, pruneExcludedCandidates } from '../src/repository-exclusions.mjs'
-import { validateCandidateRegistry } from '../src/candidates.mjs'
+import { candidateRegistryBuffer, validateCandidateRegistry } from '../src/candidates.mjs'
 import { isBoundedSourceLineage, isNoCommonAncestorError } from '../src/automation-source-policy.mjs'
 import { assertNoExcludedRecommendations, isBlockedAuthor, isWithdrawnRepository, pruneExcludedRecommendations } from '../src/author-exclusions.mjs'
 import { validateCommunityRecommendations } from '../marketplace/lib/community-recommendations.js'
@@ -1743,7 +1743,7 @@ const catalogChanged = report.updatedEntries.length > 0 || report.addedEntries.l
   || report.removedEntries.length > 0 || report.relocalizedEntries.length > 0 || report.compatibilityPolicy.catalogChanged
 // Discovery can add or refresh Candidate records without entering any of the
 // decision lists above. Bind the write decision to the actual file contents.
-const prospectiveCandidatesBuffer = Buffer.from(`${JSON.stringify(candidates, null, 2)}\n`)
+const prospectiveCandidatesBuffer = candidateRegistryBuffer(candidates, originalCandidates)
 const candidatesChanged = !prospectiveCandidatesBuffer.equals(originalCandidates)
 if (report.removedRecommendations.length > 0) recommendations.updatedAt = observedAt
 const recommendationsBuffer = Buffer.from(`${JSON.stringify(recommendations, null, 2)}\n`)
@@ -1757,11 +1757,11 @@ const validatedCandidates = validateCandidateRegistry(candidates)
 const split = splitCatalogDocument(catalog, { detailsPath: catalog.registry.detailsPath })
 const catalogBuffer = catalogBridgeBuffer(split.bridge)
 const catalogIndexBuffer = Buffer.from(`${JSON.stringify(split.index, null, 2)}\n`)
-const candidatesBuffer = Buffer.from(`${JSON.stringify({
+const candidatesBuffer = candidateRegistryBuffer({
   schemaVersion: validatedCandidates.schemaVersion,
   registry: validatedCandidates.registry,
   entries: validatedCandidates.entries.map(({ installable, allowedActions, ...entry }) => entry),
-}, null, 2)}\n`)
+}, originalCandidates)
 const validatedRecommendations = validateCommunityRecommendations(recommendations)
 const canonicalRecommendationsBuffer = Buffer.from(`${JSON.stringify(validatedRecommendations, null, 2)}\n`)
 if (!candidatesChanged && !candidatesBuffer.equals(originalCandidates)) {
