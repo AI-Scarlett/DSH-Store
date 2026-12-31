@@ -200,6 +200,7 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Report the independent review decision
+        id: decision
         run: |
           node - <<'NODE'
           const fs = require('node:fs')
@@ -210,6 +211,7 @@ jobs:
             const plan = decision.lowRisk.proposal
             fs.mkdirSync(`${process.env.RUNNER_TEMP}/low-risk-proposal`)
             fs.writeFileSync(`${process.env.RUNNER_TEMP}/low-risk-proposal/${plan.planId}.json`, JSON.stringify(plan,null,2)+'\n', {flag:'wx'})
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'propose=true\n')
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Dedicated plan PR required: registry/low-risk/${plan.planId}.json\n`)
           }
           NODE
@@ -294,3 +296,12 @@ jobs:
           done
           test -n "$pages_run_id"
           gh run watch "$pages_run_id" --exit-status --interval 10
+      - name: Open a single-file proposal for independent approval
+        if: steps.decision.outputs.propose == 'true' && inputs.plan_id == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+          MERGED_SHA: ${{ steps.pull_request.outputs.merge_sha }}
+        run: |
+          set -euo pipefail
+          node scripts/open-low-risk-proposal.mjs | tee -a "$GITHUB_STEP_SUMMARY"
