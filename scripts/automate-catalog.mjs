@@ -52,6 +52,7 @@ import {
   fetchOfficialDshReleaseWindow,
 } from '../src/catalog-compatibility-policy.mjs'
 import { validateManualScanPlan } from './manual-scan-plan.mjs'
+import { assessLowRisk, verifyPlanOnMain } from './low-risk-admission.mjs'
 import {
   inspectRejectedCandidateCompatibility,
   isDurableRejectedCandidateDecision,
@@ -1162,11 +1163,16 @@ async function updateExistingEntries(catalog, policy, github, observedAt, report
 }
 
 async function inspectCandidateAutoAdmissions(catalog, candidates, policy, github, observedAt, report, dshReleaseWindow, probe) {
+  const reviewed = process.env.LOW_RISK_PLAN_ID ? verifyPlanOnMain(process.env.LOW_RISK_PLAN_ID) : null
+  if (reviewed && (probe.mode !== 'dump-config-dry-run' || reviewed.repositoryUrl !== probe.repository || reviewed.commit !== probe.commit)) throw new Error('Reviewed probe target changed')
   const candidate = candidates.entries.find(entry => entry
     && typeof entry.repositoryUrl === 'string'
     && entry.repositoryUrl.toLowerCase() === probe.repository.toLowerCase()
     && entry.latestCommit === probe.commit)
   if (!candidate) throw new Error('candidate probe does not match an entry in the Candidate Registry')
+  if (reviewed && (candidate.status !== 'reviewing' || candidate.route !== 'direct-review' ||
+    candidates.entries.filter(e => e.repositoryUrl.toLowerCase() === candidate.repositoryUrl.toLowerCase()).length !== 1 ||
+    catalog.entries.some(e => e.repositoryUrl.toLowerCase() === candidate.repositoryUrl.toLowerCase()))) throw new Error('Reviewed candidate is no longer eligible')
   if (candidate.status === 'rejected') throw new Error('candidate was already rejected; a new fixed Commit needs a new probe')
   if (isWithdrawnRepository(candidate.repositoryUrl, policy)
     || excludedRepositoryKeys(policy).has(candidate.repositoryUrl.toLowerCase())) {
@@ -1196,6 +1202,7 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
   if (probe.mode === 'dump-config-dry-run' && !dshReleaseWindow.releases.every(release =>
     probe.results.some(row => row.version === release && row.method === 'config-composition' && row.status === 'unknown'))) {
     report.candidateAutoAdmission.deferred = 'Incomplete current release window; retain for retry'
+    if (reviewed) throw new Error('Fresh three-version composition required')
     return
   }
   let checked
@@ -1205,6 +1212,7 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
     }))
     checked = result.candidate
   } catch (error) {
+    if (reviewed) throw error
     if (error?.code === 'CATALOG_REPOSITORY_MIGRATION_REQUIRED') {
       report.candidateAutoAdmission.deferred = 'Verify repository migration; preserve the existing candidate and fixed Commit.'
       return
@@ -1221,6 +1229,7 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
     return
   }
   if (checked.repositoryUrl.toLowerCase() !== candidate.repositoryUrl.toLowerCase() || checked.commit !== probedCommit) {
+    if (reviewed) throw new Error('Fixed candidate identity changed')
     candidate.status = 'rejected'
     candidate.route = routeForFailure('CANDIDATE_COMMIT_UNAVAILABLE')
     candidate.statusReason = 'Candidate auto-admission blocked: the probed fixed Commit is no longer the source returned by the canonical repository manifest.'
@@ -1235,15 +1244,28 @@ async function inspectCandidateAutoAdmissions(catalog, candidates, policy, githu
   }
   const analysis = await retryInfrastructure(() => analyzeFixedSource(checked, policy, github))
   const entry = automatedEntry(checked, analysis, observedAt)
-  if (probe.mode === 'dump-config-dry-run' && entry.admission.state !== 'rejected') {
+  if (probe.mode === 'dump-config-dry-run') {
+    const outcome = assessLowRisk({candidate,entry,analysis,probe,releases:dshReleaseWindow.releases})
+    report.candidateAutoAdmission.lowRisk = outcome
+    if (reviewed) {
+      if (!outcome.proposal || stableJson(reviewed) !== stableJson(outcome.proposal)) throw new Error(`Low-risk evidence changed: ${outcome.reason}`)
+      bindFixedSourceLatestDshWindow(entry, dshReleaseWindow)
+      report.candidateAutoAdmission.reviewedPlanId = reviewed.planId
+    }
+  }
+  if (!reviewed && probe.mode === 'dump-config-dry-run' && entry.admission.state !== 'rejected') {
     candidate.status = 'reviewing'
-    candidate.statusReason = boundedText(`Configuration composed; not installable. ${entry.statusReason || 'Separate fixed-source admission plan required.'}`, 'Review required.')
+    const reason = report.candidateAutoAdmission.lowRisk.reason === 'missing-exact-lifecycle-evidence'
+      ? 'Need exact compatible DSH release and matching install/start/uninstall evidence. Version ranges alone do not qualify.'
+      : 'Separate fixed-source admission plan required.'
+    candidate.statusReason = boundedText(`Configuration composed; not installable. ${entry.statusReason || reason}`, 'Review required.')
     report.candidateAutoAdmission.staticReview = { state: entry.admission.state, binding: entry.admission.binding,
       sourceDigest: analysis.sourceDigest, declaredReleases: checked.compatibility.dshReleases }
     report.candidateAutoAdmission.deferred = candidate.statusReason
     return
   }
   if (entry.status !== 'approved' || !supportsDshReleaseWindow(entry, dshReleaseWindow.releases)) {
+    if (reviewed) throw new Error('Reviewed entry failed the current release gate')
     candidate.status = 'rejected'
     candidate.route = routeForFailure('AUTOMATIC_POLICY_REJECTED')
     candidate.statusReason = boundedText(

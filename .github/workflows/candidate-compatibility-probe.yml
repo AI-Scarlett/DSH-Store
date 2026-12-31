@@ -16,6 +16,11 @@ on:
         required: false
         default: ''
         type: string
+      plan_id:
+        description: Optional independently reviewed low-risk plan ID on main
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -37,6 +42,7 @@ jobs:
         run: node scripts/resolve-dsh-upgrade-matrix.mjs
       - name: Validate inputs
         env:
+          PLAN_ID: ${{ inputs.plan_id }}
           REPOSITORY: ${{ inputs.repository }}
           COMMIT: ${{ inputs.commit }}
           VERSIONS: ${{ inputs.versions || join(fromJSON(steps.window.outputs.releases), ',') }}
@@ -48,7 +54,13 @@ jobs:
           if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) throw new Error('repository must be owner/repo')
           if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('commit must be a full 40-character SHA')
           const rows = require('./registry/candidates.json').entries.filter(row => row.repositoryUrl.toLowerCase() === `https://github.com/${repository}`.toLowerCase())
-          if (rows.length !== 1 || rows[0].latestCommit !== commit || rows[0].status !== 'discovered' || rows[0].route !== 'direct-review') throw new Error('Not an eligible fixed candidate')
+          const plan = process.env.PLAN_ID
+          if (plan && !/^[a-f0-9]{64}$/.test(plan)) throw new Error('Invalid plan ID')
+          if (rows.length !== 1 || rows[0].latestCommit !== commit || rows[0].status !== (plan ? 'reviewing' : 'discovered') || rows[0].route !== 'direct-review') throw new Error('Not an eligible fixed candidate')
+          if (plan) {
+            const record = require(`./registry/low-risk/${plan}.json`)
+            if (record.planId !== plan || record.commit !== commit || record.repositoryUrl !== `https://github.com/${repository}`) throw new Error('Plan mismatch')
+          }
           if (versions.length < 1 || versions.length > 3) throw new Error('versions must contain 1 to 3 values')
           if (versions.some(v => !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(v))) throw new Error('invalid DSH version')
           NODE
@@ -145,9 +157,20 @@ jobs:
           path: ${{ runner.temp }}/probe
       - name: Validate the current authority before admission
         run: npm run validate:registry
+      - name: Require this exact dry run, never a supplied boot verdict
+        env:
+          REPOSITORY: ${{ inputs.repository }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          node - <<'NODE'
+          const p = JSON.parse(require('node:fs').readFileSync(process.env.RUNNER_TEMP + '/probe/compatibility.json'))
+          if (p.mode !== 'dump-config-dry-run' || p.repository !== process.env.REPOSITORY || p.commit !== process.env.COMMIT) throw Error('Mismatched probe')
+          NODE
       - name: Apply candidate auto admission
         id: automate
         env:
+          LOW_RISK_PLAN_ID: ${{ inputs.plan_id }}
+          GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           CATALOG_BASE_COMMIT: ${{ steps.base.outputs.sha }}
         run: |
@@ -176,6 +199,27 @@ jobs:
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Report the independent review decision
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs')
+          const decision = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/candidate-admission-report.json')).candidateAutoAdmission
+          const state = decision.reviewedPlanId ? 'reviewed-plan-rechecked' : decision.lowRisk?.reason || 'deferred-or-rejected'
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Low-risk policy: ${state}. Configuration composition is not runtime proof.\n`)
+          if (!decision.reviewedPlanId && decision.lowRisk?.proposal) {
+            const plan = decision.lowRisk.proposal
+            fs.mkdirSync(`${process.env.RUNNER_TEMP}/low-risk-proposal`)
+            fs.writeFileSync(`${process.env.RUNNER_TEMP}/low-risk-proposal/${plan.planId}.json`, JSON.stringify(plan,null,2)+'\n', {flag:'wx'})
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Dedicated plan PR required: registry/low-risk/${plan.planId}.json\n`)
+          }
+          NODE
+      - name: Preserve proposal for independent review
+        uses: actions/upload-artifact@v4
+        with:
+          name: low-risk-proposal-${{ github.run_id }}
+          path: ${{ runner.temp }}/low-risk-proposal/*.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Validate the complete repository after admission
         if: steps.automate.outputs.changed == 'true'
         run: npm run check
@@ -194,8 +238,8 @@ jobs:
           CATALOG_BRANCH="$branch" node scripts/create-catalog-commit.mjs --output "$RUNNER_TEMP/create-catalog-commit-response.json"
           commit_oid=$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' "$RUNNER_TEMP/create-catalog-commit-response.json")
           pr_url=$(gh pr create --base main --head "$branch" \
-            --title "chore: record static candidate triage" \
-            --body "Generated by the candidate auto-admission path. It re-ran the fixed-source precheck and policy analysis for the probed repository at its fixed Commit, and recorded only static triage. Composition alone cannot approve installation. The probe ran on an isolated read-only runner with no secrets. The PR passed npm run check and CodeQL before merge.")
+            --title "chore: record candidate policy decision" \
+            --body "Fixed-source policy and configuration composition rechecked. Composition alone cannot approve installation. Low-risk promotion requires a separate reviewed plan. Registry checks and CodeQL must pass before merge. [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)")
           echo "url=$pr_url" >> "$GITHUB_OUTPUT"
           gh workflow run registry.yml --ref "$branch"
           validation_run_id=''
