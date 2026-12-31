@@ -16,6 +16,7 @@ on:
     paths:
       - registry/candidates.json
       - registry/scout-review-queue.json
+      - 'registry/low-risk/*.json'
 
 permissions:
   contents: read
@@ -28,17 +29,26 @@ jobs:
       matrix: ${{ steps.find.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Select candidates awaiting a probe
         id: find
         env:
           SCOUT_BATCH: ${{ inputs.scout_batch }}
+          BEFORE: ${{ github.event.before }}
         run: |
           node --input-type=module - <<'NODE'
           import fs from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          import { readPlan } from './scripts/low-risk-admission.mjs'
           import { readScoutReviewQueue, selectProbes, selectScoutBatch } from './scripts/probe-queue.mjs'
           const registry = JSON.parse(fs.readFileSync('registry/candidates.json', 'utf8'))
           const hints = readScoutReviewQueue('registry/scout-review-queue.json')
-          const selected = process.env.SCOUT_BATCH
+          const added = process.env.GITHUB_EVENT_NAME === 'push' && /^[0-9a-f]{40}$/.test(process.env.BEFORE)
+            ? execFileSync('git',['diff','--diff-filter=A','--name-only',process.env.BEFORE,'HEAD','--','registry/low-risk'],{encoding:'utf8'}).trim().split('\n').filter(Boolean) : []
+          if (added.length > 1) throw new Error('Only one reviewed candidate per PR')
+          const plan = added.length ? readPlan(/^registry\/low-risk\/([a-f0-9]{64})\.json$/.exec(added[0])?.[1]) : null
+          const selected = plan ? [{repository:plan.repositoryUrl.slice(19),commit:plan.commit,plan:plan.planId}] : process.env.SCOUT_BATCH
             ? selectScoutBatch(registry.entries, process.env.SCOUT_BATCH)
             : hints?.size
             ? selectProbes(registry.entries, Number(process.env.GITHUB_RUN_NUMBER), hints)
@@ -64,6 +74,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ matrix.repository }}
           COMMIT: ${{ matrix.commit }}
+          PLAN_ID: ${{ matrix.plan }}
         run: |
           gh workflow run candidate-compatibility-probe.yml --ref main \
-            -f repository="$REPOSITORY" -f commit="$COMMIT"
+            -f repository="$REPOSITORY" -f commit="$COMMIT" -f plan_id="$PLAN_ID"
