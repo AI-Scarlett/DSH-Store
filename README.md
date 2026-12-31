@@ -1,6 +1,6 @@
 # DSH STORE | DeepSeek Harness Plugin Marketplace
 
-> **DSH Store 0.9.51**：支持 DSH 0.3.0-rc.1、rc.2、rc.3，修复目录同仓多包漏显，分开显示候选和公开索引的更新时间。请参阅 [0.9.51 安装说明](INSTALL.md)。下方 Catalog 命令跟随独立审核的固定版本，可能晚于 GitHub Release。未声明真实 Desktop UI 或降级回滚通过。
+> **DSH Store 0.9.52**：新增 DSH 0.3.0-rc.4、rc.5、0.4.0-rc.1、rc.2 和 0.4.1-alpha.1 的 Web 兼容性验证。请使用下方 Catalog 固定安装命令。未声明真实 Desktop UI 或降级回滚通过。
 <img width="900" height="383" alt="cover_dsh_plugin_market_900x383" src="https://github.com/user-attachments/assets/2b03ff48-a39b-427d-87c1-62190560a496" />
 
 DSH STORE is a third-party DeepSeek Harness (DSH) plugin marketplace and guarded lifecycle manager. It is the canonical project behind [dsh.store](https://dsh.store/), where users discover plugins, inspect pinned sources and permissions, and follow a recoverable access path.
@@ -75,10 +75,10 @@ DSH 从此版本优先读取插件的 `engines.dsh`，缺少它时才检查所�
 - 源码 `0.9.33` 已由 PR [#1728](https://github.com/AI-Scarlett/DSH-Store/pull/1728) 合并：响应式铺开商城导航，提供 DSH 官方组件与已安装插件只读视图；审核建议改为白话说明、技术原因可展开查看，最终安装结果仍以 DSH Desktop 官方管理器为准；必装榜补位项显示类别、可核对星标顺序和未知星标提示。源码 `0.9.34` 将官方插件与已安装插件收纳到“本机插件”下的两个子 Tab，并进一步拉开主导航间距。源码 `0.9.34` 已由 PR [#1729](https://github.com/AI-Scarlett/DSH-Store/pull/1729) 合并并于此前固定到 Catalog；源码 `0.9.35` 已由 PR [#1731](https://github.com/AI-Scarlett/DSH-Store/pull/1731) 合并，本次 Catalog 固定该版本。真实 Desktop 的新界面仍需加载后单独验收。
 - 源码 `0.9.35` 修正 `0.9.34` 导航在宽屏被等分拉伸、入口散开的布局；标签改为固定间距并按屏幕宽度换行。“本机插件”中的官方插件与已安装插件使用单独的二级 Tab。完整目录、推荐榜与必装榜恢复 DSH Desktop 适配声明筛选，明确区分“已声明适配”与“未声明”，未声明不表示不兼容。该版本已固定到 Catalog；真实 Desktop 中的筛选和导航仍需回归验收。
 源码 `0.9.28` 修复旧版商城无法提交自身更新的问题：只要 DSH 清单确认安装的是同一 Store 仓库且当前版本低于 Catalog 固定版本，更新入口就会把目标固定 Commit 直接交给 DSH `installBundle()`，不要求旧安装来源可解析为完整 Commit，也不调用 `removeBundle()`。DSH 明确拒绝时保留其错误；不确定结果只核对一次，不会重试。该修复包含在源码 `0.9.29` 中，并已通过独立 Catalog 发布；截至本次发布，Catalog 固定至 `0.9.44`。
-通过 DSH 官方 CLI 安装 Catalog 当前固定的 `0.9.50` Commit：
+通过 DSH 官方 CLI 安装 Catalog 当前固定的 `0.9.52` Commit：
 
 ```bash
-dsh plugin --profile web add --ignore-scripts --config.auto-install-peers=false 'git+https://github.com/AI-Scarlett/DSH-Store.git#cd3cc83514412bd30fa7ce21086f38cb2a0431a2'
+dsh plugin --profile web add --ignore-scripts --config.auto-install-peers=false 'git+https://github.com/AI-Scarlett/DSH-Store.git#20a284ba8581a50e92d9d4d6236d668544a5d4d1'
 ```
 
 这条命令会修改目标 Profile 的依赖、锁文件、工作区文件、`node_modules` 和 Bundle 列表。
@@ -122,7 +122,7 @@ Bundle 启停通过 DSH 官方 `inspect`、`installBundle`、`removeBundle`、`s
 
 | 项目 | 当前状态 |
 | --- | --- |
-| Catalog 固定版本 | `0.9.50`（完整目录数据源改为 GitHub 项目，去掉网站来源与官网外链；DSH 0.2.2-rc.3–rc.5 与 Node.js `>=24.9.0` 不变，真实 Desktop UI 与回滚未验收） |
+| Catalog 固定版本 | `0.9.52`（已验证 DSH 0.4.0-rc.1、rc.2 和 0.4.1-alpha.1 的 Web 安装、启动与卸载；真实 Desktop UI 与回滚未验收） |
 | 收录条目 | 以 GitHub `registry/catalog-index.json` 的实时 `entries.length` 为准 |
 | Catalog 审核通过 | 以实时 Catalog 中 `status: approved` 的条目数为准 |
 | Desktop 可交由 DSH 检查 | Catalog 项使用固定 Commit；公开 DSH 插件目录项使用规范 GitHub 仓库；每次操作经明确确认，Store 审核状态与兼容建议不决定 DSH 的最终结果 |

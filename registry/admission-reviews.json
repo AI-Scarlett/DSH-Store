@@ -2630,6 +2630,30 @@
         "https://github.com/AI-Scarlett/DSH-Store/actions/runs/49453908223",
         "https://github.com/AI-Scarlett/DSH-Store/blob/cd3cc83514412bd30fa7ce21086f38cb2a0431a2/docs/reviews/store-0950-rc2-source-review-20261215.json"
       ]
+    },
+    {
+      "commit": "20a284ba8581a50e92d9d4d6236d668544a5d4d1",
+      "binding": "047a4a23accc626c939b9fd7e3113691f1bb4da7f43f2a1271a2c2513b5ba150",
+      "repositoryUrl": "https://github.com/AI-Scarlett/DSH-Store",
+      "verdict": "approved",
+      "reviewer": "DSH AI source review (owner requested)",
+      "reviewedAt": "2026-12-31T01:40:26.698Z",
+      "permissions": {
+        "level": "high",
+        "files": "write",
+        "network": "any",
+        "commands": "restricted",
+        "credentials": [
+          "api-key",
+          "web-session-token"
+        ]
+      },
+      "rationale": "Complete bounded-source-v3: 91 of 91 runtime files, 1734835 bytes, MIT, unchanged entry and high-risk capabilities. All six child-process warnings match the previous reviewed source exactly; restricted argument-array execution remains sensitive. No install hooks, runtime or optional dependencies, dynamic code loading, native artifacts or protected DSH mutation detected. Reviewed client directory identity and candidate guards, compatibility changes and bounded serialization. 739 checks passed. PR 2744 exact-tree Web matrix passed. Not an independent audit or Desktop acceptance.",
+      "evidenceUrls": [
+        "https://github.com/AI-Scarlett/DSH-Store/commit/20a284ba8581a50e92d9d4d6236d668544a5d4d1",
+        "https://github.com/AI-Scarlett/DSH-Store/pull/2744",
+        "https://github.com/AI-Scarlett/DSH-Store/actions/runs/52710001988"
+      ]
     }
   ]
 }

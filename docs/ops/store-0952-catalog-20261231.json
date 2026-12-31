@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "type": "first-party-store-catalog-release",
+  "planPath": "docs/ops/store-0952-catalog-20261231.json",
+  "sourceReviewPath": "docs/reviews/store-0952-source-review-20261231.json",
+  "version": "0.9.52",
+  "reviewMode": "first-party-owner-reviewed",
+  "baseCommit": "9b3c7d336ecb64efd203413431de80f95d71d145",
+  "sourceCommit": "20a284ba8581a50e92d9d4d6236d668544a5d4d1",
+  "sourceHead": "248a8d3b902b6c10a943a07358a87694b3c74bf0",
+  "sourceTree": "02b510b6f63313be2a55e6e8959e7cda84ccbfae",
+  "latestDshWindow": [
+    "0.4.0-rc.1",
+    "0.4.0-rc.2",
+    "0.4.1-alpha.1"
+  ],
+  "targetDshRelease": "0.4.1-alpha.1",
+  "scope": [
+    "registry/catalog.json",
+    "registry/catalog-index.json",
+    "registry/catalog/details/dsh-safe-plugin-manager.json",
+    "registry/admission-reviews.json",
+    ".github/workflows/registry.yml",
+    "docs/reviews/store-0952-source-review-20261231.json",
+    "docs/ops/store-0952-catalog-20261231.json",
+    "README.md",
+    "test/marketplace-static-build.test.mjs",
+    "test/store-release-plan.test.mjs",
+    "scripts/verify-store-release-plan.mjs"
+  ],
+  "preconditions": {
+    "registry/catalog.json": "368d25326de95b5c3084e07c43aa9b6c6c9ddf25577c84606329d2ff5e8ff2ee",
+    "registry/catalog-index.json": "61e3a4ef7f8483aaa07205d049bd85278c23b3ee468611d676bc87aa4f0af6f1",
+    "registry/catalog/details/dsh-safe-plugin-manager.json": "43ffac352ed9bd5bcad5a0e72dadc3354c41cb8df0a7f747253ff923f8d33210",
+    "registry/admission-reviews.json": "a4b004ab2cf353057c49dfc4e880d8c8a830cfccd15398c5079d67a64ba60506",
+    ".github/workflows/registry.yml": "6483bfee3adac8acc9cee4da104878803f86a1b1f6a22ed081eefa062b0f5903",
+    "docs/reviews/store-0952-source-review-20261231.json": null,
+    "docs/ops/store-0952-catalog-20261231.json": null,
+    "README.md": "d672912591a967e48d0127bf7168f96352b456e0d18d6a85719d19d23dae3d69",
+    "test/marketplace-static-build.test.mjs": "4317ec3cbb203175f5deb54b404f0f5c60d0de3c8889240d8fe4a3adc5feecf9",
+    "test/store-release-plan.test.mjs": "5c0222ec5fef6604665f248f275deec776022f38955a420d396345033753d859",
+    "scripts/verify-store-release-plan.mjs": "1735d64c1a96ee58fdd6e01d25aa8c05a9712e807ab4a2407c9339ce92e2f3f3"
+  },
+  "postconditions": {
+    "registry/admission-reviews.json": "c78cc1f5a7bf9df216c8c752aa3d51c4337c920cfcfd2c651b7c91e82a755db4",
+    "registry/catalog.json": "d75ed701d444c24b6e8899f8ab8ae8c93b0e4f6da4c75dacf89fb23e2e9baf88",
+    "registry/catalog-index.json": "91a49fa994f05bad6308078a67697d0ba2e9bc2546fca5646b9af8922c9db387",
+    "registry/catalog/details/dsh-safe-plugin-manager.json": "49718f761a98813f4916c82fff37cf4104b3a1fb733c9842c8f110eff0cefcd5",
+    ".github/workflows/registry.yml": "c37899b4a410ff5b62dfc2bf444b948faabebfa4729ed46789b7eaa03850ee52",
+    "docs/reviews/store-0952-source-review-20261231.json": "9983b1cb19a36b0813eeaaebb903e6eddf5b28b28c547f755d906ef68d116633",
+    "README.md": "6cf6446229caf80edec1d2931ec14779db21ba7be2dd4eba35f140f728486dc4",
+    "test/marketplace-static-build.test.mjs": "3203c4e7ddc35a522487150ceb9a6af4b8f855cc96f1ee8c3b80777030ae8f3f",
+    "test/store-release-plan.test.mjs": "0927545040d5f6be47c7e414a2333f251622fa69a7c07aecd07fd235eaf6b27e",
+    "scripts/verify-store-release-plan.mjs": "68fb8b0e7f1349e122a6db818e65ed9fdf9b385a2b7e61a178e81f0c4a84d483"
+  },
+  "authorization": {
+    "source": "direct-user-request",
+    "githubWriteCredential": "existing-credential-explicitly-authorized",
+    "request": "确认正式上架 DSH STORE 0.9.52",
+    "credentialExceptionRequest": "确认仅本次使用现有 OAuth 上架 0.9.52",
+    "expiresAt": "2026-12-31T03:20:00Z",
+    "branch": "release/store-0952-1231",
+    "repository": "AI-Scarlett/DSH-Store",
+    "account": "AI-Scarlett"
+  },
+  "rollback": "Revert via a checked PR restoring only the Store pin and consistent index metadata; preserve review history."
+}

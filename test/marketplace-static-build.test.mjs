@@ -146,10 +146,8 @@ test('ranking snapshot byte bound is shared by the build, browser, and Pages his
   assert.match(browser, new RegExp(`model\\.js\\?v=${version}`))
 })
 
-test('ranking snapshot capacity preserves the full Candidate Registry population', async () => {
-  // Current main snapshot is 2,151,058 bytes with 2,293 candidates. This
-  // regression test guards the measured incident population and proves no
-  // candidates need to be dropped to fit the public ranking artifact.
+test('ranking snapshot capacity preserves the full Candidate Registry population', async t => {
+  // Compare the published artifact with the complete, unabridged population.
   const candidates = JSON.parse(await readFile(new URL('../registry/candidates.json', import.meta.url), 'utf8'))
   assert.ok(candidates.entries.length >= 2200)
   const catalog = await loadCatalogFromFiles({ indexUrl: new URL('../registry/catalog.json', import.meta.url) })
@@ -162,7 +160,13 @@ test('ranking snapshot capacity preserves the full Candidate Registry population
   })
   const bytes = Buffer.byteLength(JSON.stringify(snapshot) + '\n')
   assert.ok(bytes > 2 * 1024 * 1024, `fixture must reproduce the retired bound: ${bytes}`)
-  assert.ok(bytes < MAX_RANKING_SNAPSHOT_BYTES, `full candidate population must fit without loss: ${bytes}`)
+  const output = await mkdtemp(new URL('.tmp-marketplace-capacity-', root))
+  t.after(() => rm(output, { recursive: true, force: true }))
+  await execFileAsync(process.execPath, [staticBuilderPath, '--out', relative(rootPath, output), '--source-sha', snapshot.sourceCommit], { cwd: rootPath })
+  const published = await readFile(join(output, 'marketplace/rankings/data.json'))
+  assert.ok(published.length <= MAX_RANKING_SNAPSHOT_BYTES, `published bytes: ${published.length}`)
+  const identity = ({ id, repositoryUrl, reviewStatus, listingStatus }) => [id, repositoryUrl, reviewStatus, listingStatus]
+  assert.deepEqual(JSON.parse(published).entries.map(identity), snapshot.entries.map(identity))
   assert.equal(snapshot.entries.filter(entry => entry.source === 'candidate').length > 0, true)
 })
 

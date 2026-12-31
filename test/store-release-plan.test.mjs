@@ -1,7 +1,21 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
-import { validateStoreRelease } from '../scripts/verify-store-release-plan.mjs'
+import { authorized0952, validateStoreRelease } from '../scripts/verify-store-release-plan.mjs'
+import { readFileSync } from 'node:fs'
+
+test('owner OAuth receipt binds only the exact reviewed 0.9.52 plan', () => {
+  const plan = JSON.parse(readFileSync(new URL('../docs/ops/store-0952-catalog-20261231.json', import.meta.url)))
+  assert.equal(authorized0952(plan), true)
+  for (const mutate of [p => p.version = '0.9.53', p => p.baseCommit = 'a'.repeat(40),
+    p => p.sourceCommit = 'b'.repeat(40), p => p.scope.push('other'),
+    p => p.postconditions['registry/catalog.json'] = 'f'.repeat(64),
+    p => p.authorization.expiresAt = '2099-01-01T00:00:00Z']) {
+    const changed = structuredClone(plan)
+    mutate(changed)
+    assert.equal(authorized0952(changed), false)
+  }
+})
 
 test('Store release gate binds fixed source, exact latest-three compatibility and output hashes', () => {
   const hash = value => createHash('sha256').update(value).digest('hex')
