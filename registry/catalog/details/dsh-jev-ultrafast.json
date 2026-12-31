@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "4435f3d84fd935eb970c9b59bd83f1c21cf5d948",
-  "version": "0.1.0",
+  "commit": "9f633cba12cb941dccdebfa5e6df9a945bcdfaff",
+  "version": "0.2.0",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-26T01:36:58.000Z",
-    "observedAt": "2026-12-30T08:24:19.000Z",
+    "updatedAt": "2026-12-31T01:18:47.000Z",
+    "observedAt": "2026-12-31T05:23:09.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-30T08:24:19.000Z",
-      "evidenceUrl": "https://github.com/xingzhen199186/dsh-jev-ultrafast/commit/4435f3d84fd935eb970c9b59bd83f1c21cf5d948",
+      "checkedAt": "2026-12-31T05:23:09.000Z",
+      "evidenceUrl": "https://github.com/xingzhen199186/dsh-jev-ultrafast/commit/9f633cba12cb941dccdebfa5e6df9a945bcdfaff",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,14 +78,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "0ab9c8e2877634e5d16b009d1f40f19ca22199e8982cca91ac330c1341b88db0",
+    "binding": "dc5f28985c8c0a7ebade9f0a02c8a59996f557eadd306612c92d44d88fa2b55b",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "unverified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
+    "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
   },
   "entryIds": [
     "dsh-jev-ultrafast"
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: GitHub repository license metadata is NOASSERTION; fixed-source license evidence needs manual review; install lifecycle scripts are present: prepare; runtime artifact is missing from the distributable surface: lib/index.mjs; runtime artifact is missing from the distributable surface: ./lib/index.d.mts; runtime artifact is missing from the distributable surface: ./lib/index.mjs; runtime artifact is missing from the distributable surface: ./lib/client.js; runtime artifact is missing from the distributable surface: lib/index.d.mts; fixed-source scan is incom",
   "compatibility": {
-    "dsh": "^0.3.0-rc.1",
+    "dsh": ">=0.3.0-rc.1 <0.5.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",

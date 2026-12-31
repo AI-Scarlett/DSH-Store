@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "61d68ed52c51428b1a39df72287fe58df4d939be",
-  "version": "0.4.3",
+  "commit": "86e995fb932393919503f5265fb2b06aa1038003",
+  "version": "0.5.0",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-29T15:46:32.000Z",
-    "observedAt": "2026-12-30T08:24:19.000Z",
+    "updatedAt": "2026-12-31T05:00:15.000Z",
+    "observedAt": "2026-12-31T05:23:09.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-30T08:24:19.000Z",
-      "evidenceUrl": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget/commit/61d68ed52c51428b1a39df72287fe58df4d939be",
+      "checkedAt": "2026-12-31T05:23:09.000Z",
+      "evidenceUrl": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget/commit/86e995fb932393919503f5265fb2b06aa1038003",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,23 +78,23 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "068a70a8f71f8c97906db72780a68b8acbefb9847a8e11c13214056df22470b5",
+    "binding": "9e9ba7b474e82526c73a3682d150ab054323889f8b30b5e9a9a2e9ed452921ae",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "unverified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
+    "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
   },
   "entryIds": [
     "dsh-whale-widget"
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: DSH compatibility is not explicitly declared; Node.js compatibility is not explicitly declared; package contains unsupported artifacts requiring review: assets/D1.mp3, assets/D2.mp3, assets/Ya1.mp3, assets/Ya2.mp3, assets/approve-default.wav; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the commands permission signal; runtime source contains the cre",
+  "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; package contains unsupported artifacts requiring review: assets/D1.mp3, assets/D2.mp3, assets/Ya1.mp3, assets/Ya2.mp3, assets/approve-default.wav; local module is missing from the distributable surface: lib/desktop/rhythm.mjs -> ./dsh-whale/asset/mods/audio-beat/index.js; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime",
   "compatibility": {
-    "dsh": null,
+    "dsh": ">=0.2.3-alpha.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -178,7 +178,9 @@
     },
     "node": null,
     "systems": [],
-    "profiles": []
+    "profiles": [
+      "web"
+    ]
   },
   "details": {
     "pluginType": "unknown",
