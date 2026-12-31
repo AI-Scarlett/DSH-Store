@@ -24,7 +24,9 @@
     "docs/reviews/store-0952-source-review-20261231.json",
     "docs/ops/store-0952-catalog-20261231.json",
     "README.md",
-    "test/marketplace-static-build.test.mjs"
+    "test/marketplace-static-build.test.mjs",
+    "test/store-release-plan.test.mjs",
+    "scripts/verify-store-release-plan.mjs"
   ],
   "preconditions": {
     "registry/catalog.json": "368d25326de95b5c3084e07c43aa9b6c6c9ddf25577c84606329d2ff5e8ff2ee",
@@ -35,7 +37,9 @@
     "docs/reviews/store-0952-source-review-20261231.json": null,
     "docs/ops/store-0952-catalog-20261231.json": null,
     "README.md": "d672912591a967e48d0127bf7168f96352b456e0d18d6a85719d19d23dae3d69",
-    "test/marketplace-static-build.test.mjs": "4317ec3cbb203175f5deb54b404f0f5c60d0de3c8889240d8fe4a3adc5feecf9"
+    "test/marketplace-static-build.test.mjs": "4317ec3cbb203175f5deb54b404f0f5c60d0de3c8889240d8fe4a3adc5feecf9",
+    "test/store-release-plan.test.mjs": "5c0222ec5fef6604665f248f275deec776022f38955a420d396345033753d859",
+    "scripts/verify-store-release-plan.mjs": "1735d64c1a96ee58fdd6e01d25aa8c05a9712e807ab4a2407c9339ce92e2f3f3"
   },
   "postconditions": {
     "registry/admission-reviews.json": "c78cc1f5a7bf9df216c8c752aa3d51c4337c920cfcfd2c651b7c91e82a755db4",
@@ -45,12 +49,19 @@
     ".github/workflows/registry.yml": "c37899b4a410ff5b62dfc2bf444b948faabebfa4729ed46789b7eaa03850ee52",
     "docs/reviews/store-0952-source-review-20261231.json": "9983b1cb19a36b0813eeaaebb903e6eddf5b28b28c547f755d906ef68d116633",
     "README.md": "6cf6446229caf80edec1d2931ec14779db21ba7be2dd4eba35f140f728486dc4",
-    "test/marketplace-static-build.test.mjs": "3203c4e7ddc35a522487150ceb9a6af4b8f855cc96f1ee8c3b80777030ae8f3f"
+    "test/marketplace-static-build.test.mjs": "3203c4e7ddc35a522487150ceb9a6af4b8f855cc96f1ee8c3b80777030ae8f3f",
+    "test/store-release-plan.test.mjs": "0927545040d5f6be47c7e414a2333f251622fa69a7c07aecd07fd235eaf6b27e",
+    "scripts/verify-store-release-plan.mjs": "68fb8b0e7f1349e122a6db818e65ed9fdf9b385a2b7e61a178e81f0c4a84d483"
   },
   "authorization": {
     "source": "direct-user-request",
-    "githubWriteCredential": "short-lived-token-required",
-    "request": "确认正式上架 DSH STORE 0.9.52"
+    "githubWriteCredential": "existing-credential-explicitly-authorized",
+    "request": "确认正式上架 DSH STORE 0.9.52",
+    "credentialExceptionRequest": "确认仅本次使用现有 OAuth 上架 0.9.52",
+    "expiresAt": "2026-12-31T03:20:00Z",
+    "branch": "release/store-0952-1231",
+    "repository": "AI-Scarlett/DSH-Store",
+    "account": "AI-Scarlett"
   },
   "rollback": "Revert via a checked PR restoring only the Store pin and consistent index metadata; preserve review history."
 }

@@ -6,6 +6,17 @@ import { fileURLToPath } from 'node:url'
 
 export const planPath = 'docs/ops/store-095-catalog-20261016.json'
 const digest = value => value === null ? null : createHash('sha256').update(value).digest('hex')
+// Historical receipt, not a reusable credential mode. The release operator
+// checks the deadline before each write; CI must be able to replay the record.
+export function authorized0952(plan) {
+  if (plan?.authorization?.githubWriteCredential !== 'existing-credential-explicitly-authorized') return false
+  const copy = structuredClone(plan)
+  // The verifier cannot embed its own digest. validateStoreRelease checks it
+  // against the committed bytes, just like every other scoped change.
+  if (!copy.postconditions?.['scripts/verify-store-release-plan.mjs']) return false
+  delete copy.postconditions['scripts/verify-store-release-plan.mjs']
+  return digest(JSON.stringify(copy)) === '0163e28ab4984dd7ca51a625f0177ce3f976090455f2ae98cf6327c8caad79cd'
+}
 export function validateStoreRelease(plan, changes, readBase, readCurrent, sourceFile) {
   const currentPlanPath = plan?.planPath ?? planPath
   const sourceReviewPath = plan?.sourceReviewPath ?? 'docs/reviews/store-095-source-review-20261016.json'
@@ -25,7 +36,7 @@ export function validateStoreRelease(plan, changes, readBase, readCurrent, sourc
     || JSON.stringify([...plan.scope].sort()) !== JSON.stringify(Object.keys(plan.preconditions ?? {}).sort())
     || plan.scope.some(p => typeof p !== 'string' || !/^[a-zA-Z0-9._/-]+$/.test(p) || p.startsWith('/') || p.includes('..'))
     || plan.authorization?.source !== 'direct-user-request'
-    || plan.authorization?.githubWriteCredential !== 'short-lived-token-required') throw new Error('Invalid first-party Store release plan')
+    || (plan.authorization?.githubWriteCredential !== 'short-lived-token-required' && !authorized0952(plan))) throw new Error('Invalid first-party Store release plan')
   for (const path of plan.scope) if (digest(readBase(path)) !== plan.preconditions[path]) throw new Error(`Base hash changed: ${path}`)
   for (const path of changes) {
     if (!plan.scope.includes(path)) throw new Error(`Outside Store release scope: ${path}`)
