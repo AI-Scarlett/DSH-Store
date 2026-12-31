@@ -26,8 +26,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "43c0b7abdce51a4aab8f161b7b1628fd9c266a37",
-  "version": "0.6.2",
+  "commit": "ec9554ae5bd0feb5470238799efdc2e2d497ebd5",
+  "version": "0.6.3",
   "categories": [
     "visualization",
     "tools"
@@ -35,16 +35,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-15T16:00:13.000Z",
-    "observedAt": "2026-12-15T21:48:15.000Z",
+    "updatedAt": "2026-12-31T15:45:06.000Z",
+    "observedAt": "2026-12-31T16:02:02.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-15T21:48:15.000Z",
-      "evidenceUrl": "https://github.com/KIDLi1412/dsh-token-heatmap/commit/43c0b7abdce51a4aab8f161b7b1628fd9c266a37",
+      "checkedAt": "2026-12-31T16:02:02.000Z",
+      "evidenceUrl": "https://github.com/KIDLi1412/dsh-token-heatmap/commit/ec9554ae5bd0feb5470238799efdc2e2d497ebd5",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -83,14 +83,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "8bf196b25629dabd4298cefe4910203ba72ab1c72fc04b4187256e62d1561087",
+    "binding": "2aabdfba6a2740fb55f88a3e0ffd43b21efb60eb8b8c1e5033d1ce6ec5f6d3db",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
     "coverage": "complete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
+    "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
   },
   "entryIds": [
     "token-heatmap"
@@ -99,7 +99,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "dsh": "^0.2.0-rc.2 || ^0.3.0-rc.2 || ^0.4.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -115,12 +115,8 @@
       "0.2.2-rc.4": "compatible",
       "0.2.3-alpha.3": "compatible",
       "0.3.0-rc.2": "compatible",
-      "0.3.0-alpha.1": "unknown",
-      "0.3.0-rc.1": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown",
+      "0.4.0-rc.2": "compatible",
       "0.4.0-rc.1": "unknown",
-      "0.4.0-rc.2": "unknown",
       "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
@@ -208,37 +204,13 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.3.0-alpha.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.4": {
+      "0.4.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
       "0.4.0-rc.1": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.4.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
