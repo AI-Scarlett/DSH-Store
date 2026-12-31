@@ -27,8 +27,8 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "354b28354b632466ef98fd91a722db263446355d",
-  "version": "0.4.3",
+  "commit": "6892249743a332fcf73cd534379ababbc3d941b0",
+  "version": "0.4.4",
   "categories": [
     "visualization",
     "tools"
@@ -36,16 +36,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-24T13:50:33.000Z",
-    "observedAt": "2026-12-30T08:24:19.000Z",
+    "updatedAt": "2026-12-31T15:30:45.000Z",
+    "observedAt": "2026-12-31T15:43:24.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-30T08:24:19.000Z",
-      "evidenceUrl": "https://github.com/KIDLi1412/dsh-session-cost/commit/354b28354b632466ef98fd91a722db263446355d",
+      "checkedAt": "2026-12-31T15:43:24.000Z",
+      "evidenceUrl": "https://github.com/KIDLi1412/dsh-session-cost/commit/6892249743a332fcf73cd534379ababbc3d941b0",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -84,14 +84,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "44fa85f5dfbf0891b5ceec2444194c5353d5d8078c09ec5d459125496589a543",
+    "binding": "8dddce57a5ef297f2f13ee1ca1547f496203e32e17019d826dfde2ab19802e8c",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "review-required",
     "sourceContract": "verified",
     "coverage": "complete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
+    "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
   },
   "entryIds": [
     "session-cost"
@@ -100,7 +100,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": "^0.2.0-rc.2 || ^0.2.1-rc.2 || ^0.2.2-rc.1 || ^0.2.3-alpha.1 || ^0.3.0-rc.2",
+    "dsh": "^0.2.0-rc.2 || ^0.2.1-rc.2 || ^0.2.2-rc.1 || ^0.2.3-alpha.1 || ^0.3.0-rc.2 || ^0.4.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -115,8 +115,8 @@
       "0.2.1-rc.5": "compatible",
       "0.2.2-rc.4": "compatible",
       "0.3.0-rc.2": "compatible",
+      "0.4.0-rc.2": "compatible",
       "0.4.0-rc.1": "unknown",
-      "0.4.0-rc.2": "unknown",
       "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
@@ -198,13 +198,13 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.4.0-rc.1": {
+      "0.4.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.4.0-rc.2": {
+      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
