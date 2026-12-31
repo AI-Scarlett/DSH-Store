@@ -24,7 +24,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "3edab17c2e3bcb39f0be6b1af7336f2a2f751f06",
+  "commit": "2ac0a106ae2fc66de24a22c5f2944be6cf6247f7",
   "version": "0.6.4",
   "categories": [
     "experimental"
@@ -32,16 +32,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-24T03:15:36.000Z",
-    "observedAt": "2026-12-30T08:24:19.000Z",
+    "updatedAt": "2026-12-31T17:49:07.000Z",
+    "observedAt": "2026-12-31T21:48:36.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-30T08:24:19.000Z",
-      "evidenceUrl": "https://github.com/HuanLinOTO/dsh-plugin-better-plan/commit/3edab17c2e3bcb39f0be6b1af7336f2a2f751f06",
+      "checkedAt": "2026-12-31T21:48:36.000Z",
+      "evidenceUrl": "https://github.com/HuanLinOTO/dsh-plugin-better-plan/commit/2ac0a106ae2fc66de24a22c5f2944be6cf6247f7",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -80,14 +80,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "c294e7853485d900ea42977da3146beab49754db5a5d9ffb530a5448c54aa521",
+    "binding": "6b0382770a948e40a33306c55dd060a18e28ce7f379bfe32045218cccde1184d",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "unverified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
+    "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
   },
   "entryIds": [
     "better-plan"
@@ -96,7 +96,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: manifest repository does not match the canonical GitHub repository; GitHub repository license metadata is NOASSERTION; fixed-source license evidence needs manual review; runtime or optional dependencies require a separate supply-chain review; manifest files selectors are unsupported or ambiguous; whole-package fallback requires review; package ignore rules require artifact review; package contains unsupported artifacts requiring review: .gitignore; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the file",
   "compatibility": {
-    "dsh": "^0.4.0-alpha.1",
+    "dsh": "^0.4.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
