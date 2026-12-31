@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "fa06e723524e3b1984a67084398c0d0f15b1bd7f",
-  "version": "1.14.4",
+  "commit": "054bc6415fb0e0f9e69066f002df8ce0915be76f",
+  "version": "1.14.60",
   "categories": [
     "tools"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-24T11:15:34.000Z",
-    "observedAt": "2026-12-30T08:24:19.000Z",
+    "updatedAt": "2026-12-31T04:57:34.000Z",
+    "observedAt": "2026-12-31T05:23:09.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-30T08:24:19.000Z",
-      "evidenceUrl": "https://github.com/seven282/oss-prompt-optimizer/commit/fa06e723524e3b1984a67084398c0d0f15b1bd7f",
+      "checkedAt": "2026-12-31T05:23:09.000Z",
+      "evidenceUrl": "https://github.com/seven282/oss-prompt-optimizer/commit/054bc6415fb0e0f9e69066f002df8ce0915be76f",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,23 +78,23 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "9014f606ce863963b6b19a467a33de16a32c1d7a7d96b8f1fad6fe92ecc7ba30",
+    "binding": "bc8375a897fbb88a09deb50f0addb41e1ff28eb141318a5b9d2d9d6a83cc5f3b",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
-    "state": "review-required",
+    "state": "incomplete",
     "sourceContract": "verified",
-    "coverage": "complete",
+    "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
+    "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
   },
   "entryIds": [
     "prompt-optimizer"
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime source contains the files permission signal; runtime source contains the credentials permission signal",
+  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; local module is missing from the distributable surface: lib/optimizer.js -> ./enhance.js; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
-    "dsh": "^0.2.0-rc.2 || ^0.2.1-rc.3 || ^0.2.2-rc.1 || ^0.3.0-rc.4",
+    "dsh": "^0.2.0-rc.2 || ^0.2.1-rc.3 || ^0.2.2-rc.1 || ^0.3.0-rc.4 || ^0.4.0-rc.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -109,8 +109,8 @@
       "0.2.2-rc.1": "compatible",
       "0.2.2-rc.5": "compatible",
       "0.3.0-rc.4": "compatible",
+      "0.4.0-rc.2": "compatible",
       "0.4.0-rc.1": "unknown",
-      "0.4.0-rc.2": "unknown",
       "0.4.1-alpha.1": "unknown"
     },
     "dshOperations": {
@@ -192,13 +192,13 @@
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.4.0-rc.1": {
+      "0.4.0-rc.2": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
         "rollback": "unknown"
       },
-      "0.4.0-rc.2": {
+      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
