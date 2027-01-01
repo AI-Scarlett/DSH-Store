@@ -22,7 +22,7 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "63fc7f2eeb4fdb5050d48bdaf2d6c599b036a1f2",
+  "commit": "772094e1cd99b8c7dab0be0de0a77b936164bd24",
   "version": "0.7.1",
   "categories": [
     "memory"
@@ -30,16 +30,16 @@
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-31T11:32:44.000Z",
-    "observedAt": "2026-12-31T15:43:24.000Z",
+    "updatedAt": "2027-01-01T03:13:07.000Z",
+    "observedAt": "2027-01-01T05:44:46.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-31T15:43:24.000Z",
-      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/63fc7f2eeb4fdb5050d48bdaf2d6c599b036a1f2",
+      "checkedAt": "2027-01-01T05:44:46.000Z",
+      "evidenceUrl": "https://github.com/PerryLink/dsh-memento/commit/772094e1cd99b8c7dab0be0de0a77b936164bd24",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,11 +78,11 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "c07d69154f13527a3d49d7edc64afb8929fcb33070f99ae89ceda832097bf741",
+    "binding": "87c63f711f15277134df9bb6dda0f74ca3419d312d3d1a3feeb3f2a8ce831478",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
-    "state": "incomplete",
+    "state": "review-required",
     "sourceContract": "verified",
-    "coverage": "incomplete",
+    "coverage": "complete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
     "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
@@ -92,7 +92,7 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; package contains unsupported artifacts requiring review: docs/assets/dsh-memento-demo.mp4; fixed-source scan is incomplete; unobserved capability signals are unknown; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
+  "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime source contains the credentials permission signal",
   "compatibility": {
     "dsh": ">=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "dshReleases": {
