@@ -23,24 +23,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "841634817080c7c0bd5606b7be54f579a45ada8b",
-  "version": "1.19.0",
+  "commit": "ddf717edfd6b95c50ffebdcdb13a1fe4d5de1dd4",
+  "version": "2.0.0",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-31T02:18:04.000Z",
-    "observedAt": "2026-12-31T05:23:09.000Z",
+    "updatedAt": "2027-01-01T14:44:51.000Z",
+    "observedAt": "2027-01-01T16:26:15.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-31T05:23:09.000Z",
-      "evidenceUrl": "https://github.com/Dely0/dsh-personal-workbench/commit/841634817080c7c0bd5606b7be54f579a45ada8b",
+      "checkedAt": "2027-01-01T16:26:15.000Z",
+      "evidenceUrl": "https://github.com/Dely0/dsh-personal-workbench/commit/ddf717edfd6b95c50ffebdcdb13a1fe4d5de1dd4",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -79,10 +79,10 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "3bba813446bc037d57a4075fc180ba74dddff890147b769e2d5c342967081b80",
+    "binding": "4976bb6da11d0143be627fc72b6c2b4ebe2072135eea40747fd7f23f4bd460cc",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
-    "sourceContract": "unverified",
+    "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
@@ -93,9 +93,9 @@
   ],
   "configOverrides": [],
   "status": "blocked",
-  "statusReason": "Automatic policy blocked installation: DSH compatibility is not explicitly declared; install lifecycle scripts are present: prepare; runtime or optional dependencies require a separate supply-chain review; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/types/client/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/client.js; package contains unsupported artifacts requiring review: LICENSE-K-Dense",
+  "statusReason": "Automatic policy blocked installation: install lifecycle scripts are present: prepare; runtime or optional dependencies require a separate supply-chain review; runtime artifact is missing from the distributable surface: ./lib/index.js; runtime artifact is missing from the distributable surface: ./lib/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/types/client/index.d.ts; runtime artifact is missing from the distributable surface: ./lib/client.js; package contains unsupported artifacts requiring review: LICENSE-K-Dense-scientific-agents, LICENSE-SheetJS, LICENSE-n",
   "compatibility": {
-    "dsh": null,
+    "dsh": "^0.1.5-rc.1 || ^0.2.0-rc.1 || ^0.3.0-rc.2 || ^0.4.0-rc.0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -105,7 +105,6 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.4.0-rc.1": "unknown",
       "0.4.0-rc.2": "unknown",
       "0.4.1-alpha.1": "unknown",
       "0.4.1-alpha.2": "unknown"
@@ -154,12 +153,6 @@
         "rollback": "unknown"
       },
       "0.1.2-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",

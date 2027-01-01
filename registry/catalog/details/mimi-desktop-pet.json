@@ -21,24 +21,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "28ca290910da9b0d1463c92663bc8a97f2ead546",
-  "version": "1.2.2",
+  "commit": "12c369df58ffef663f4b239f4105616885892008",
+  "version": "1.2.3",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2026-12-17T18:09:34.000Z",
-    "observedAt": "2026-12-17T20:21:01.000Z",
+    "updatedAt": "2027-01-01T14:30:52.000Z",
+    "observedAt": "2027-01-01T16:26:15.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2026-12-17T20:21:01.000Z",
-      "evidenceUrl": "https://github.com/mekos2772/dsh-plugin-mimi/commit/28ca290910da9b0d1463c92663bc8a97f2ead546",
+      "checkedAt": "2027-01-01T16:26:15.000Z",
+      "evidenceUrl": "https://github.com/mekos2772/dsh-plugin-mimi/commit/12c369df58ffef663f4b239f4105616885892008",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -77,14 +77,14 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "d37ab98b517720052ba8ae6c968fe2fd0fc6785ee07383e90aed1f743c004f3d",
+    "binding": "70353af982b414cb104d927baab730c91ae08c113eb03d3589374826bf4f334b",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "verified",
     "coverage": "incomplete",
     "capabilities": "review-required",
     "compatibility": "per-version-declaration",
-    "reviewRegistryDigest": "abeb035d34c43dc5821374625750452b7f46be867d91f7d818216d102cbe46f2"
+    "reviewRegistryDigest": "5f97e7ed1a0b44f1a208a6a1eb0a1fe171af1fdcf79196ee730c6288f956e56e"
   },
   "entryIds": [
     "mimi-pet"
@@ -93,7 +93,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: runtime or optional dependencies require a separate supply-chain review; manifest files selectors are unsupported or ambiguous; whole-package fallback requires review; package ignore rules require artifact review; distributable package tree exceeds the automatic review bound; package contains unsupported artifacts requiring review: .gitignore, pet/assets/characters/mimi/expansion_v1/presets.json.bak-20261030, pet/mimi_app/pyproject.toml; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require revi",
   "compatibility": {
-    "dsh": ">=0.1.7-rc.1 <0.4.0",
+    "dsh": ">=0.1.7-rc.1 <0.4.0 || >=0.3.0-rc.2 <0.4.0 || >=0.4.1-alpha.2 <0.5.0-0",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
@@ -103,10 +103,6 @@
       "0.1.2-alpha.3": "unknown",
       "0.1.2-alpha.4": "unknown",
       "0.1.2-alpha.5": "unknown",
-      "0.3.0-rc.2": "unknown",
-      "0.3.0-rc.3": "unknown",
-      "0.3.0-rc.4": "unknown",
-      "0.4.0-rc.1": "unknown",
       "0.4.0-rc.2": "unknown",
       "0.4.1-alpha.1": "unknown",
       "0.4.1-alpha.2": "unknown"
@@ -155,30 +151,6 @@
         "rollback": "unknown"
       },
       "0.1.2-alpha.5": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.2": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.3": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.3.0-rc.4": {
-        "install": "unknown",
-        "start": "unknown",
-        "uninstall": "unknown",
-        "rollback": "unknown"
-      },
-      "0.4.0-rc.1": {
         "install": "unknown",
         "start": "unknown",
         "uninstall": "unknown",
