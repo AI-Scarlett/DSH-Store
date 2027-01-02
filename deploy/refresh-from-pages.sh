@@ -312,6 +312,7 @@ required = {
     'marketplace/repair/index.html',
     'marketplace/repair/repair-manifest.json',
     'marketplace/about/index.html',
+    'marketplace/about/deepseek-harness-guide/index.html',
     'marketplace/dsh-plugins/index.html',
     'marketplace/robots.txt',
     'marketplace/index.md',
@@ -319,7 +320,6 @@ required = {
     'registry/catalog.json',
     'registry/candidates.json',
 }
-required.add('marketplace/about/deepseek-harness-guide/index.html')
 if domain == 'dsh-store.cn':
     required.add('marketplace/dsh-store-guide/index.html')
 if not required.issubset(files):

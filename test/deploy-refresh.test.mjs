@@ -27,6 +27,17 @@ test('domestic release health check uses the exact published guide route indepen
   assert.doesNotMatch(script, /domestic_public_check="usage-guide \$site_prefix\/dsh-store-guide\/"/)
 })
 
+test('international release manifest does not require the domestic-only store guide', async () => {
+  const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
+  const requiredStart = script.indexOf('required = {', script.indexOf('python3 - "$incoming/release-manifest.json"'))
+  const requiredEnd = script.indexOf("if not required.issubset(files):", requiredStart)
+  assert.ok(requiredStart >= 0 && requiredEnd > requiredStart)
+  const gate = script.slice(requiredStart, requiredEnd)
+  assert.match(gate, /'marketplace\/about\/deepseek-harness-guide\/index\.html'/)
+  assert.match(gate, /if domain == 'dsh-store\.cn':[\s\S]*required\.add\('marketplace\/dsh-store-guide\/index\.html'\)/)
+  assert.doesNotMatch(gate, /required\.add\('marketplace\/about\/deepseek-harness-guide\/index\.html'\)/)
+})
+
 test('server-managed article routes are validated and generated in the current Pages release', async () => {
   const script = await readFile(join(root, 'deploy/refresh-from-pages.sh'), 'utf8')
   assert.match(script, /build\.get\('serverArticles',\{\}\)\.get\('builder'\)/)
