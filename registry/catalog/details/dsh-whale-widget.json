@@ -22,24 +22,24 @@
   "manifestPath": "package.json",
   "installPath": null,
   "updatePolicy": "external-only",
-  "commit": "af3e409454577521f29092495315ee2bbfc85e66",
-  "version": "0.5.2",
+  "commit": "09bd7219d560432dc4f4dd20fe9b0391300b186d",
+  "version": "0.5.3",
   "categories": [
     "experimental"
   ],
   "featured": false,
   "installCount": null,
   "source": {
-    "updatedAt": "2027-01-02T13:14:47.000Z",
-    "observedAt": "2027-01-02T14:25:57.000Z",
+    "updatedAt": "2027-01-02T15:45:56.000Z",
+    "observedAt": "2027-01-02T16:30:53.000Z",
     "provenance": "github-commit"
   },
   "assurance": {
     "discovery": {
       "status": "verified",
       "method": "automated-fixed-source-recheck-v1",
-      "checkedAt": "2027-01-02T14:25:57.000Z",
-      "evidenceUrl": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget/commit/af3e409454577521f29092495315ee2bbfc85e66",
+      "checkedAt": "2027-01-02T16:30:53.000Z",
+      "evidenceUrl": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget/commit/09bd7219d560432dc4f4dd20fe9b0391300b186d",
       "dshRelease": null,
       "systems": [],
       "profiles": [],
@@ -78,7 +78,7 @@
   },
   "admission": {
     "engine": "bounded-source-v3",
-    "binding": "a5f4ba7372ae5dad7482ed36e49212a0b27ccac4dbe7f41bfe3bb1b3a6bddefd",
+    "binding": "b4eea7364d6e1b419b6578c40e066a36fcbe28fb2b57cde6062260dee6234321",
     "policyDigest": "3578986fe56466165ea24abf5ec522dc5a97086296653349ddcb9e20b8dd89f3",
     "state": "incomplete",
     "sourceContract": "unverified",
@@ -94,7 +94,7 @@
   "status": "blocked",
   "statusReason": "Automatic policy blocked installation: Node.js compatibility is not explicitly declared; package contains unsupported artifacts requiring review: assets/D1.mp3, assets/D2.mp3, assets/Ya1.mp3, assets/Ya2.mp3, assets/approve-default.wav; local module is missing from the distributable surface: lib/desktop/rhythm.mjs -> ./dsh-whale/asset/mods/audio-beat/index.js; fixed-source scan is incomplete; unobserved capability signals are unknown; fixed-source security warnings require review; runtime source contains the files permission signal; runtime source contains the network permission signal; runtime",
   "compatibility": {
-    "dsh": ">=0.2.3-alpha.2",
+    "dsh": "0.2.2-rc.5 || >=0.2.3-alpha.2",
     "dshReleases": {
       "rc.7": "unknown",
       "rc.8": "unknown",
